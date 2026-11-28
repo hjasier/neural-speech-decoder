@@ -1,0 +1,19 @@
+# Línea A: N mejores frases del trigrama en val (scripts/export_trigram_nbest.py),
+# para reordenarlas con un LLM (scripts/rescore_nbest.py).
+plan: configs/final/cola_replica.yaml
+variante: t12_causal
+semillas: [0, 1, 2, 3, 4]
+# Solo val: el reordenamiento elegido se evalúa en test una vez, en la Fase 5.
+split: val
+evaluacion: configs/entrenos_online/speech_online_evaluacion.yaml
+# Búsqueda de partida, la misma de la tabla de referencia; solo cambia nbest.
+lenguaje: configs/entrenos_online/speech_trigrama.yaml
+# Como en el reordenamiento con LLM de Willett et al.
+nbest: 100
+bootstrap:
+  remuestreos: 10000
+  confianza: 0.95
+  semilla: 20261127
+# Un .jsonl por semilla al terminarla; relanzar continúa con las que falten.
+salida: data/lineaA/nbest_trigrama_v1
+tabla: docs/resultados/lineaA_nbest_trigrama
