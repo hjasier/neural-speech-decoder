@@ -1,0 +1,7 @@
+# Línea B: baseline causal solo con T15, cinco semillas como la referencia de T12.
+# Se ejecuta con scripts/run_queue.py; las señales se preparan antes con
+# scripts/prepare_t15_data.py --config configs/final/t15_datos.yaml.
+semillas: [0, 1, 2, 3, 4]
+variantes:
+  t15_causal:
+    config: configs/final/t15_causal.yaml

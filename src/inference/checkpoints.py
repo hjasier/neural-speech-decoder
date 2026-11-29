@@ -26,11 +26,18 @@ def inference_format(cfg: dict[str, Any]) -> int:
 
 
 def streaming_spec(cfg: dict[str, Any]) -> dict[str, Any]:
-    """Describe las convenciones de señal, reinicio y cierre del formato causal."""
-    mode = normalization_spec(cfg)["modo"]
-    return {"feature_order": ["tx1_6v", "spikePow_6v"], "bin_seconds": BIN_SECONDS,
-            "normalization": {"train_fija": "fixed_train_per_session", "bloque": "per_block",
-                              "rodante": "rolling_previous_sentences"}[mode],
+    """Describe las convenciones de señal, reinicio y cierre del formato causal.
+
+    T15 trae sus rasgos ya normalizados por los autores (20 frases previas).
+    """
+    if cfg["datos"].get("corpus", "t12") == "t15":
+        order, normalization = ["t15_input_features"], "authors_previous_20_sentences"
+    else:
+        order = ["tx1_6v", "spikePow_6v"]
+        normalization = {"train_fija": "fixed_train_per_session", "bloque": "per_block",
+                         "rodante": "rolling_previous_sentences"}[normalization_spec(cfg)["modo"]]
+    return {"feature_order": order, "bin_seconds": BIN_SECONDS,
+            "normalization": normalization,
             "reset": "per_phrase",
             "initial_filter_history": "normalized_zeros", "finish": "discard_incomplete_windows"}
 

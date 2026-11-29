@@ -114,6 +114,11 @@ def run_job(job: Job, workspace: Path) -> int:
     temporary.replace(config_path)
     # Cada modo de normalización tiene su caché; se prepara una vez si falta.
     if not (Path(job.config["datos"]["preparados"]) / "manifest.json").is_file():
+        if job.config["datos"].get("corpus", "t12") != "t12":
+            # T15 se prepara aparte, con su propia configuración de datos.
+            print(f"[cola] {job.name}: faltan las señales; ejecuta scripts/prepare_t15_data.py.",
+                  file=sys.stderr, flush=True)
+            return 1
         prepare = [sys.executable, "scripts/prepare_speech_data.py", "--config", str(config_path)]
         print(f"[cola] {job.name}: preparando señales. {' '.join(prepare)}", flush=True)
         code = subprocess.run(prepare, cwd=ROOT, check=False).returncode

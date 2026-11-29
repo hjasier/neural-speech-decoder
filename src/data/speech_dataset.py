@@ -49,7 +49,15 @@ def read_label_manifest(cfg: dict[str, Any]) -> dict[str, Any]:
 
 
 def preparation_signature(cfg: dict[str, Any]) -> str:
-    """Identifica datos, orden de sesiones, etiquetas y normalización del caché."""
+    """Identifica datos, orden de sesiones, etiquetas y normalización del caché.
+
+    Con `datos.corpus: t15` devuelve la firma del manifiesto preparado de T15.
+    """
+    if cfg["datos"].get("corpus", "t12") != "t12":
+        from src.data.t15_dataset import is_t15, t15_preparation_signature
+
+        if is_t15(cfg):
+            return t15_preparation_signature(cfg)
     state = {
         "format_version": 1,
         "source": cfg["datos"]["raiz"],

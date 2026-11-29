@@ -158,3 +158,66 @@ def test_project_g2p_matches_authors_example() -> None:
     from scripts.prepare_t15_data import g2p_encoder
 
     assert " ".join(g2p_encoder(cfg)("Bring it closer.")) == SENTENCES["Bring it closer."]
+
+
+def _training_cfg(tmp_path: Path) -> dict:
+    """Perfil t15_causal reducido sobre los HDF5 sintéticos ya preparados."""
+    from src.data.speech_dataset import file_sha256
+
+    data_cfg = _cfg(tmp_path)
+    _dataset(tmp_path, data_cfg)
+    prepare_t15(data_cfg, encode=_fake_encoder)
+    cfg = yaml.safe_load(Path("configs/final/t15_causal.yaml").read_text(encoding="utf-8"))
+    cfg["datos"].update(preparados=data_cfg["datos"]["preparados"], batch_size=2,
+                        sesiones=["t15.2023.08.11", "t15.2023.08.13"])
+    cfg["protocolo"].update(manifiesto=data_cfg["datos"]["inventario"],
+                            sha256=file_sha256(Path(data_cfg["datos"]["inventario"])))
+    cfg["modelo"].update(entrada=4, capa_dia=3, capas=2, unidades=8, kernel=2, stride=1)
+    cfg["entrenamiento"].update(pasos=3, micro_batch_size=2, imprimir_cada=1)
+    cfg["entrenamiento"]["learning_rate"]["decay_pasos"] = 2
+    cfg["evaluacion"].update(cada_pasos=1, micro_batch_size=2)
+    cfg["ejecucion"].update(dispositivo="cpu", hilos_cpu=1)
+    cfg["salida"]["directorio"] = str(tmp_path / "checkpoints")
+    cfg.pop("reanudacion")
+    return cfg
+
+
+def test_t15_dataset_keeps_session_ids_and_rejects_test(tmp_path: Path) -> None:
+    from src.data.speech_dataset import preparation_signature
+    from src.data.t15_dataset import T15Dataset
+
+    cfg = _training_cfg(tmp_path)
+    train, val = T15Dataset(cfg, "train"), T15Dataset(cfg, "val")
+    assert (len(train), len(val)) == (5, 1)
+    assert [len(r) for r in train.session_indices] == [2, 3] and [len(r) for r in val.session_indices] == [0, 1]
+    sample = val[0]
+    assert sample.session_id == 1 and sample.block == 4 and sample.reference == "Bring it closer."
+    assert sample.features.shape == (30, 4) and sample.targets.tolist()[-1] == 39
+    manifest = json.loads((Path(cfg["datos"]["preparados"]) / "manifest.json").read_text(encoding="utf-8"))
+    assert preparation_signature(cfg) == manifest["signature"]
+    with pytest.raises(ValueError, match="test"):
+        T15Dataset(cfg, "test")
+    wrong = copy.deepcopy(cfg)
+    wrong["protocolo"]["sha256"] = "0" * 64
+    with pytest.raises(ValueError, match="SHA-256"):
+        T15Dataset(wrong, "train")
+    wrong = copy.deepcopy(cfg)
+    wrong["modelo"]["entrada"] = 8
+    with pytest.raises(ValueError, match="no corresponden"):
+        T15Dataset(wrong, "train")
+
+
+def test_t15_trains_and_selects_by_val(tmp_path: Path) -> None:
+    from types import SimpleNamespace
+
+    from src.inference.checkpoints import read_speech_checkpoint
+    from src.training.speech import ejecutar_habla
+
+    cfg = _training_cfg(tmp_path)
+    run = SimpleNamespace(id="t15_prueba", summary={}, log=lambda *_args, **_kwargs: None)
+    metrics = ejecutar_habla(cfg, run, checkpoint=None, solo_evaluar=False)
+    assert metrics["frases"] == 1 and metrics["completo"] == 1
+    state = read_speech_checkpoint(tmp_path / "checkpoints" / "t15_prueba" / "mejor_val.pt")
+    assert state["streaming"]["normalization"] == "authors_previous_20_sentences"
+    assert state["sessions"] == cfg["datos"]["sesiones"]
+    assert run.summary["seleccion/metrica"] == "val/per"

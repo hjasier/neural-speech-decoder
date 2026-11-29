@@ -36,7 +36,7 @@ class DatosSmoke(Dataset):
 def construir_loaders(
     cfg: dict, *, split_evaluacion: str | None = None
 ) -> tuple[DataLoader, DataLoader]:
-    """Devuelve train/evaluación; T12 con protocolo usa val y reserva test."""
+    """Devuelve train/evaluación; T12 con protocolo y T15 usan val y reservan test."""
     dcfg = cfg["datos"]
 
     if cfg["modelo"]["nombre"] == "speech_gru":
@@ -46,9 +46,13 @@ def construir_loaders(
             collate_speech,
         )
 
-        train_ds = SpeechDataset(cfg, "train")
+        from src.data.t15_dataset import T15Dataset, is_t15
+
+        # T15 usa la partición de los autores con la misma interfaz que T12.
+        dataset_class = T15Dataset if is_t15(cfg) else SpeechDataset
+        train_ds = dataset_class(cfg, "train")
         evaluation = split_evaluacion or ("val" if cfg.get("protocolo") else "test")
-        evaluation_ds = SpeechDataset(cfg, evaluation)
+        evaluation_ds = dataset_class(cfg, evaluation)
         sampler = SessionBatchSampler(
             train_ds.session_indices,
             dcfg["batch_size"],

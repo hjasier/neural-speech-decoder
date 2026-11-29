@@ -1,0 +1,171 @@
+# Línea B. Baseline causal solo con T15 (Card et al. 2024): misma receta que
+# t12_causal (5 GRU × 512, kernel 14, stride 4, 10.001 pasos, lote 64) con 512
+# rasgos de entrada. La capa por sesión proyecta 512 → 256, la misma dimensión que
+# en T12, para que el tronco sea idéntico al del modelo común; los autores usan
+# 512 → 512 y GRU de 768. Partición de los autores; selección por PER de val.
+# Las señales ya vienen normalizadas: no hay preprocesamiento.normalizacion.
+# Preparación: configs/final/t15_datos.yaml.
+experimento:
+  nombre: t15_causal
+  seed: 0
+datos:
+  corpus: t15
+  preparados: data/speech_2024_t15/preparados_v1
+  batch_size: 64
+  num_workers: 0
+  pin_memory: false
+  sesiones:
+  - t15.2023.08.11
+  - t15.2023.08.13
+  - t15.2023.08.18
+  - t15.2023.08.20
+  - t15.2023.08.25
+  - t15.2023.08.27
+  - t15.2023.09.01
+  - t15.2023.09.03
+  - t15.2023.09.24
+  - t15.2023.09.29
+  - t15.2023.10.01
+  - t15.2023.10.06
+  - t15.2023.10.08
+  - t15.2023.10.13
+  - t15.2023.10.15
+  - t15.2023.10.20
+  - t15.2023.10.22
+  - t15.2023.11.03
+  - t15.2023.11.04
+  - t15.2023.11.17
+  - t15.2023.11.19
+  - t15.2023.11.26
+  - t15.2023.12.03
+  - t15.2023.12.08
+  - t15.2023.12.10
+  - t15.2023.12.17
+  - t15.2023.12.29
+  - t15.2024.02.25
+  - t15.2024.03.03
+  - t15.2024.03.08
+  - t15.2024.03.15
+  - t15.2024.03.17
+  - t15.2024.04.25
+  - t15.2024.04.28
+  - t15.2024.05.10
+  - t15.2024.06.14
+  - t15.2024.07.19
+  - t15.2024.07.21
+  - t15.2024.07.28
+  - t15.2025.01.10
+  - t15.2025.01.12
+  - t15.2025.03.14
+  - t15.2025.03.16
+  - t15.2025.03.30
+  - t15.2025.04.13
+  fonemas:
+  - AA
+  - AE
+  - AH
+  - AO
+  - AW
+  - AY
+  - B
+  - CH
+  - D
+  - DH
+  - EH
+  - ER
+  - EY
+  - F
+  - G
+  - HH
+  - IH
+  - IY
+  - JH
+  - K
+  - L
+  - M
+  - N
+  - NG
+  - OW
+  - OY
+  - P
+  - R
+  - S
+  - SH
+  - T
+  - TH
+  - UH
+  - UW
+  - V
+  - W
+  - Y
+  - Z
+  - ZH
+  - SIL
+preprocesamiento:
+  suavizado:
+    modo: causal
+    sigma: 2.0
+    retardo_bins: 8
+    umbral: 0.0
+    longitud_impulso: 100
+    truncate: 4.0
+modelo:
+  nombre: speech_gru
+  entrada: 512
+  capa_dia: 256
+  capas: 5
+  unidades: 512
+  bidireccional: false
+  kernel: 14
+  stride: 4
+  dropout_entrada: 0.2
+  dropout_gru: 0.4
+entrenamiento:
+  pasos: 10001
+  micro_batch_size: 64
+  optimizador: adam_tensorflow
+  betas:
+  - 0.9
+  - 0.999
+  epsilon: 0.1
+  learning_rate:
+    inicio: 0.02
+    final: 0.0
+    decay_pasos: 10000
+    potencia: 1.0
+  clip_grad_norm: 10.0
+  l2: 1.0e-05
+  ruido:
+    blanco_sd: 1.0
+    offset_sd: 0.2
+  imprimir_cada: 10
+evaluacion:
+  micro_batch_size: 64
+  cada_pasos: 50
+  max_lotes: null
+ejecucion:
+  dispositivo: cuda
+  hilos_cpu: 2
+salida:
+  directorio: checkpoints/final/t15_causal
+wandb:
+  proyecto: tiiac-2026
+  entidad: null
+  modo: online
+  directorio: runs/tracking
+protocolo:
+  nombre: t15_particion_autores
+  metodo: particion_autores
+  manifiesto: docs/datasets/speech_2024_t15/particion_t15_autores.json
+  # SHA-256 del inventario escrito en la 4090 por prepare_t15_data.py.
+  sha256: 129961f6be37800ab3b4d781b13670c3324399f7973ed6b3deb8e89f0facf724
+  seleccion_checkpoint: per
+reanudacion:
+  cada_pasos: 250
+  max_pasos_sesion: null
+referencia_online:
+  paper: https://doi.org/10.1056/NEJMoa2314132
+  datos: https://doi.org/10.5061/dryad.dncjsxm85
+  entrenamiento: ctc_frases_completas
+  normalizacion: autores_z_20_frases_previas
+  alcance: fonemas_ctc
