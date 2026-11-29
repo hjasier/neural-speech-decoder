@@ -29,8 +29,21 @@ def streaming_spec(cfg: dict[str, Any]) -> dict[str, Any]:
     """Describe las convenciones de señal, reinicio y cierre del formato causal.
 
     T15 trae sus rasgos ya normalizados por los autores (20 frases previas).
+    El modelo común describe cada corpus por separado y el relleno con ceros.
     """
-    if cfg["datos"].get("corpus", "t12") == "t15":
+    corpus = cfg["datos"].get("corpus", "t12")
+    if corpus == "comun":
+        parts = {}
+        for name, component in cfg["datos"]["componentes"].items():
+            sub = {"datos": {"corpus": name}, "preprocesamiento": {
+                **cfg["preprocesamiento"], **component.get("preprocesamiento", {})}}
+            parts[name] = {key: value for key, value in streaming_spec(sub).items()
+                           if key in ("feature_order", "normalization")}
+            parts[name]["features"] = component["entrada"]
+        return {"corpora": parts, "padding": "zeros_to_model_input", "bin_seconds": BIN_SECONDS,
+                "reset": "per_phrase", "initial_filter_history": "normalized_zeros",
+                "finish": "discard_incomplete_windows"}
+    if corpus == "t15":
         order, normalization = ["t15_input_features"], "authors_previous_20_sentences"
     else:
         order = ["tx1_6v", "spikePow_6v"]

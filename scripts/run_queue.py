@@ -67,7 +67,8 @@ def queue_jobs(plan_path: Path) -> list[Job]:
             if dotted.split(".")[0] in ("experimento", "salida", "cola"):
                 raise ValueError("La cola fija semilla, nombre y salida; no se declaran en cambios.")
             _replace(base, dotted, value)
-        if (not base.get("protocolo") or base["protocolo"]["seleccion_checkpoint"] != "per"
+        if (not base.get("protocolo")
+                or base["protocolo"]["seleccion_checkpoint"] not in ("per", "per_media_corpus")
                 or base["evaluacion"]["max_lotes"] is not None):
             raise ValueError(f"La variante {variant} requiere protocolo y validación completa.")
         for seed in seeds:
@@ -112,8 +113,16 @@ def run_job(job: Job, workspace: Path) -> int:
     temporary = config_path.with_suffix(".yaml.tmp")
     temporary.write_text(yaml.safe_dump(job.config, sort_keys=False, allow_unicode=True), encoding="utf-8")
     temporary.replace(config_path)
+    # El modelo común usa las cachés ya preparadas de cada corpus.
+    if job.config["datos"].get("corpus") == "comun":
+        missing = [name for name, part in job.config["datos"]["componentes"].items()
+                   if not (Path(part["preparados"]) / "manifest.json").is_file()]
+        if missing:
+            print(f"[cola] {job.name}: faltan las señales de {', '.join(missing)}; prepara cada corpus "
+                  "con el perfil de su baseline.", file=sys.stderr, flush=True)
+            return 1
     # Cada modo de normalización tiene su caché; se prepara una vez si falta.
-    if not (Path(job.config["datos"]["preparados"]) / "manifest.json").is_file():
+    elif not (Path(job.config["datos"]["preparados"]) / "manifest.json").is_file():
         if job.config["datos"].get("corpus", "t12") != "t12":
             # T15 se prepara aparte, con su propia configuración de datos.
             print(f"[cola] {job.name}: faltan las señales; ejecuta scripts/prepare_t15_data.py.",

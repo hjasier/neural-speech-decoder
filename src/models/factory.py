@@ -40,6 +40,8 @@ def construir_modelo(cfg: dict) -> nn.Module:
             raise ValueError("El vocabulario de fonemas está vacío o tiene duplicados.")
         if mcfg["bidireccional"]:
             raise ValueError("El baseline TensorFlow replicado es unidireccional.")
+        from src.data.combined_dataset import is_combined, session_features
+
         return SpeechGRU(
             input_features=mcfg["entrada"],
             input_size=mcfg["capa_dia"],
@@ -53,6 +55,8 @@ def construir_modelo(cfg: dict) -> nn.Module:
             gru_dropout=mcfg["dropout_gru"],
             intermediate_layers=mcfg.get("salidas_intermedias", ()),
             layer_norm=mcfg.get("layer_norm", False),
+            # Modelo común: cada sesión usa solo los rasgos reales de su corpus.
+            session_features=session_features(cfg) if is_combined(cfg) else None,
         )
     if nombre == "mi_modelo":
         return ModeloSmoke()

@@ -25,10 +25,10 @@ T15_METHOD = "particion_autores"
 
 
 def is_t15(cfg: dict[str, Any]) -> bool:
-    """Indica si la configuración usa T15; sin `datos.corpus` es T12."""
+    """Indica si la configuración usa solo T15; sin `datos.corpus` es T12."""
     corpus = cfg["datos"].get("corpus", "t12")
-    if corpus not in ("t12", "t15"):
-        raise ValueError("datos.corpus debe ser t12 o t15.")
+    if corpus not in ("t12", "t15", "comun"):
+        raise ValueError("datos.corpus debe ser t12, t15 o comun.")
     return corpus == "t15"
 
 

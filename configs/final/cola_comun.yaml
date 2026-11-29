@@ -1,0 +1,7 @@
+# Línea B: modelo común T12 + T15, cinco semillas como los dos baselines.
+# Se ejecuta con scripts/run_queue.py; usa las señales ya preparadas de
+# t12_causal (rodante) y de T15 (scripts/prepare_t15_data.py).
+semillas: [0, 1, 2, 3, 4]
+variantes:
+  comun_t12_t15:
+    config: configs/final/comun_t12_t15.yaml
