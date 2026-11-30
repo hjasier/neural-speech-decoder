@@ -1,0 +1,48 @@
+# Línea A: reordenamiento con un LLM de las N mejores frases del trigrama.
+#   python scripts/rescore_nbest.py --config configs/final/reordenamiento_llm.yaml
+# Puntuación = acústica + ngrama·trigrama + llm·LLM base + condicionada·LLM con
+# LoRA dados los fonemas voraces + palabras·número de palabras. Solo val.
+experimento:
+  nombre: lineaA_reordenamiento_qwen3b
+  seed: 0
+# Salida de scripts/export_trigram_nbest.py (configs/final/nbest_trigrama.yaml).
+nbest: data/lineaA/nbest_trigrama_v1
+# Pares de val: fonemas voraces de cada semilla para la puntuación condicionada.
+pares: data/lineaA/pares_ajuste_cruzado_v1
+# Perfil del LLM: base, commit, dtype y formato fonemas → texto del adaptador.
+decodificador: configs/final/decodificador_llm_lora.yaml
+# Adaptador elegido por WER de val (run e8866dpm); null usa solo el LLM base.
+adaptador: checkpoints/lineaA/llm_qwen3b/e8866dpm/mejor_val
+puntuaciones:
+  llm: true
+  condicionada: true
+# Cómo ve la candidata el LLM base: el trigrama da minúsculas sin puntuación.
+texto_llm:
+  mayuscula_inicial: true
+  punto_final: true
+batch_size: 32
+# Producto cartesiano; (ngrama 1, llm 0, condicionada 0, palabras 0) va primero.
+# Willett et al. combinan trigrama y LLM con 0,5 cada uno.
+rejilla:
+  ngrama: [0.0, 0.25, 0.5, 0.75, 1.0]
+  llm: [0.0, 0.25, 0.5, 0.75, 1.0, 1.5]
+  condicionada: [0.0, 0.25, 0.5, 1.0, 1.5]
+  palabras: [-1.0, 0.0, 1.0, 2.0, 4.0]
+# Pliegues de sesiones de val: los pesos de cada pliegue se ajustan sin él.
+pliegues_sesion: 2
+bootstrap:
+  remuestreos: 10000
+  confianza: 0.95
+  semilla: 20261127
+ejecucion:
+  dispositivo: cuda
+  hilos_cpu: 2
+  bf16: true
+# Puntuaciones por semilla; relanzar con la misma firma reutiliza las guardadas.
+salida: runs/lineaA/reordenamiento_qwen3b
+tabla: docs/resultados/lineaA_reordenamiento_qwen3b
+wandb:
+  proyecto: tiiac-2026
+  entidad: null
+  modo: online
+  directorio: runs/tracking

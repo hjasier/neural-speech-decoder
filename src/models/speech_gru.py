@@ -25,6 +25,9 @@ class SpeechGRU(nn.Module):
     máscara compartida en el tiempo, como en Keras 2.7. Con layer_norm, la
     salida de cada GRU se normaliza por paso antes de la capa siguiente y de
     las cabezas; no está en el paper y no cambia el estado recurrente.
+    Con session_features (modelo común de varios corpus), cada sesión usa
+    solo sus primeros rasgos: el resto se enmascara a cero antes de su capa
+    de entrada, así que el relleno y el ruido sobre él no reciben gradiente.
     """
 
     def __init__(
@@ -42,6 +45,7 @@ class SpeechGRU(nn.Module):
         gru_dropout: float,
         intermediate_layers: Sequence[int] = (),
         layer_norm: bool = False,
+        session_features: Sequence[int] | None = None,
     ) -> None:
         """Construye el modelo con los tamaños y probabilidades del YAML."""
         super().__init__()
@@ -59,6 +63,12 @@ class SpeechGRU(nn.Module):
             raise ValueError("Las salidas intermedias deben ser capas anteriores a la final, únicas y ordenadas.")
         if type(layer_norm) is not bool:
             raise ValueError("layer_norm debe ser verdadero o falso.")
+        if session_features is not None:
+            session_features = tuple(session_features)
+            if (len(session_features) != num_sessions
+                    or any(type(width) is not int or not 0 < width <= input_features for width in session_features)):
+                raise ValueError("session_features necesita un ancho entre 1 y input_features por sesión.")
+        self.session_features = session_features
 
         self.input_features = input_features
         self.hidden_size = hidden_size
@@ -86,6 +96,14 @@ class SpeechGRU(nn.Module):
         self.initial_state = nn.Parameter(torch.empty(1, hidden_size))
         self.output_layer = nn.Linear(hidden_size, num_classes)
         self._initialize_parameters()
+        # Sin session_features no hay buffer: claves y pesos anteriores intactos.
+        if session_features is not None:
+            mask = torch.zeros(num_sessions, input_features)
+            for session, width in enumerate(session_features):
+                mask[session, :width] = 1.0
+            self.register_buffer("feature_mask", mask)
+        else:
+            self.feature_mask = None
         # Crear las cabezas después conserva la inicialización del tronco
         # y las claves originales cuando no se solicitan salidas adicionales.
         self.intermediate_heads = nn.ModuleDict({
@@ -101,11 +119,23 @@ class SpeechGRU(nn.Module):
 
     def _initialize_parameters(self) -> None:
         """Usa identidad, Glorot, ortogonal y sesgos cero como TensorFlow."""
-        for layer in self.input_layers:
-            if layer.in_features == layer.out_features:
-                nn.init.eye_(layer.weight)
+        widths = self.session_features or (self.input_features,) * self.num_sessions
+        for layer, width in zip(self.input_layers, widths, strict=True):
+            if width == layer.in_features:
+                if layer.in_features == layer.out_features:
+                    nn.init.eye_(layer.weight)
+                else:
+                    nn.init.xavier_uniform_(layer.weight)
             else:
-                nn.init.xavier_uniform_(layer.weight)
+                # Misma regla sobre las columnas reales; las rellenas quedan a cero.
+                weight = torch.empty(layer.out_features, width)
+                if width == layer.out_features:
+                    nn.init.eye_(weight)
+                else:
+                    nn.init.xavier_uniform_(weight)
+                with torch.no_grad():
+                    layer.weight.zero_()
+                    layer.weight[:, :width].copy_(weight)
             nn.init.zeros_(layer.bias)
 
         for layer in self.gru_layers:
@@ -145,6 +175,8 @@ class SpeechGRU(nn.Module):
         if bool(((session_ids < 0) | (session_ids >= self.num_sessions)).any()):
             raise ValueError("El índice de sesión no pertenece a este modelo.")
 
+        if self.feature_mask is not None:
+            features = features * self.feature_mask.index_select(0, session_ids)[:, None, :]
         weights = torch.stack([layer.weight for layer in self.input_layers])
         biases = torch.stack([layer.bias for layer in self.input_layers])
         weights = weights.index_select(0, session_ids)

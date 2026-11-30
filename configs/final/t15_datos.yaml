@@ -1,0 +1,126 @@
+# Línea B. Preparación de T15 (Card et al. 2024, NEJM), datos de Dryad
+# doi:10.5061/dryad.dncjsxm85, CC0, zip t15_copyTask_neuralData.zip.
+# Partición de los autores sin cambios; test no tiene etiquetas y solo se
+# inventaría. Las señales ya vienen z-normalizadas por los autores con las
+# 20 frases anteriores; no se vuelven a normalizar.
+#   python scripts/prepare_t15_data.py --config configs/final/t15_datos.yaml
+datos:
+  raiz: data/speech_2024_t15/hdf5_data_final
+  inventario: docs/datasets/speech_2024_t15/particion_t15_autores.json
+  preparados: data/speech_2024_t15/preparados_v1
+  splits:
+  - train
+  - val
+  # 256 electrodos × (cruces de umbral, potencia de banda), bins de 20 ms.
+  rasgos: 512
+  fonemas:
+  - AA
+  - AE
+  - AH
+  - AO
+  - AW
+  - AY
+  - B
+  - CH
+  - D
+  - DH
+  - EH
+  - ER
+  - EY
+  - F
+  - G
+  - HH
+  - IH
+  - IY
+  - JH
+  - K
+  - L
+  - M
+  - N
+  - NG
+  - OW
+  - OY
+  - P
+  - R
+  - S
+  - SH
+  - T
+  - TH
+  - UH
+  - UW
+  - V
+  - W
+  - Y
+  - Z
+  - ZH
+  - SIL
+t15:
+  fuente:
+    doi: 10.5061/dryad.dncjsxm85
+    archivo: t15_copyTask_neuralData.zip
+    sha256: fb828fa7ef937aca405d6912addc876f6747f75a8a1711f6d2052aacf34ec5b5
+    licencia: CC0-1.0
+  normalizacion: autores_z_20_frases_previas
+  # Orden de clases de los autores (LOGIT_TO_PHONEME de nejm-brain-to-text):
+  # blank 0, 39 fonemas ARPAbet, silencio 40. Se pasa a nuestros IDs por nombre;
+  # la comprobación con g2p confirma el orden sobre las frases reales.
+  blank: BLANK
+  clases:
+  - BLANK
+  - AA
+  - AE
+  - AH
+  - AO
+  - AW
+  - AY
+  - B
+  - CH
+  - D
+  - DH
+  - EH
+  - ER
+  - EY
+  - F
+  - G
+  - HH
+  - IH
+  - IY
+  - JH
+  - K
+  - L
+  - M
+  - N
+  - NG
+  - OW
+  - OY
+  - P
+  - R
+  - S
+  - SH
+  - T
+  - TH
+  - UH
+  - UW
+  - V
+  - W
+  - Y
+  - Z
+  - ZH
+  - SIL
+etiquetas:
+  silencio: SIL
+  max_fonemas: 500
+  recursos: data/speech_2023/recursos_g2p
+  recursos_nltk:
+  - archivo: corpora/cmudict.zip
+    url: https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/corpora/cmudict.zip
+    sha256: d07cca47fd72ad32ea9d8ad1219f85301eeaf4568f8b6b73747506a71fb5afd6
+  - archivo: taggers/averaged_perceptron_tagger.zip
+    url: https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/taggers/averaged_perceptron_tagger.zip
+    sha256: e1f13cf2532daadfd6f3bc481a49859f0b8ea6432ccdcd83e6a49a5f19008de9
+  - archivo: taggers/averaged_perceptron_tagger_eng.zip
+    url: https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/taggers/averaged_perceptron_tagger_eng.zip
+    sha256: 6025f530624335c67d6547d44757b357b4e79bae030a0383e9887a92c1718f0b
+verificacion:
+  # PER máximo entre nuestro g2p y las etiquetas de los autores, por split.
+  per_maximo_g2p: 0.05

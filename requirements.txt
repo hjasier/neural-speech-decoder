@@ -27,3 +27,15 @@ cloudpickle==3.1.2
 gdown==6.5.1
 filelock==4.2.6
 requests==2.34.2
+# Línea A: decodificador seq2seq de fonemas a texto (T5 preentrenado).
+transformers==4.46.3
+tokenizers==0.20.3
+safetensors==0.4.5
+huggingface-hub==0.26.2
+# Línea A: lectura del corpus de texto de los pares sintéticos (parquet).
+pyarrow==18.1.0
+# Línea A: adaptadores LoRA del LLM decodificador de texto.
+peft==0.13.2
+accelerate==1.1.1
+# Línea B: lectura de los HDF5 de T15 (Card et al. 2024).
+h5py==3.12.1

@@ -15,6 +15,7 @@ import numpy as np
 import torch
 from torch.utils.data import DataLoader
 
+from src.data.combined_dataset import selection_metric
 from src.data.speech_dataset import SessionBatchSampler, preparation_signature
 from src.utils.seed import capturar_azar, restaurar_azar
 
@@ -157,7 +158,8 @@ def read_training_checkpoint(path: Path, cfg: dict[str, Any]) -> dict[str, Any]:
     ):
         raise ValueError("Paso, muestreo o historial inconsistentes en el checkpoint.")
     if step:
-        selected = min(progress["history"], key=lambda point: point["per"])
+        key = selection_metric(cfg)
+        selected = min(progress["history"], key=lambda point: point[key])
         best = state["best_checkpoint"]
         last = state["last_checkpoint"]
         if (

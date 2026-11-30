@@ -49,7 +49,19 @@ def read_label_manifest(cfg: dict[str, Any]) -> dict[str, Any]:
 
 
 def preparation_signature(cfg: dict[str, Any]) -> str:
-    """Identifica datos, orden de sesiones, etiquetas y normalización del caché."""
+    """Identifica datos, orden de sesiones, etiquetas y normalización del caché.
+
+    Con `datos.corpus: t15` devuelve la firma del manifiesto preparado de T15;
+    con `comun`, la que combina las de cada componente.
+    """
+    if cfg["datos"].get("corpus", "t12") != "t12":
+        from src.data.combined_dataset import combined_preparation_signature, is_combined
+        from src.data.t15_dataset import is_t15, t15_preparation_signature
+
+        if is_combined(cfg):
+            return combined_preparation_signature(cfg)
+        if is_t15(cfg):
+            return t15_preparation_signature(cfg)
     state = {
         "format_version": 1,
         "source": cfg["datos"]["raiz"],
@@ -404,7 +416,11 @@ def collate_speech(samples: Sequence[SpeechSample]) -> SpeechBatch:
 
 
 class SessionBatchSampler(Sampler[list[int]]):
-    """Elige un día uniformemente por lote y recorre sus ensayos barajados."""
+    """Elige un día uniformemente por lote y recorre sus ensayos barajados.
+
+    Con `groups` (modelo común), elige primero un grupo de sesiones con su
+    probabilidad y después un día uniformemente dentro de él.
+    """
 
     def __init__(
         self,
@@ -414,11 +430,27 @@ class SessionBatchSampler(Sampler[list[int]]):
         generator: torch.Generator,
         *,
         resumable: bool = False,
+        groups: Sequence[tuple[float, Sequence[int]]] | None = None,
     ) -> None:
-        """Fija tamaño, número de lotes y un RNG creado en src/utils/seed.py."""
+        """Fija tamaño, número de lotes y un RNG creado en src/utils/seed.py.
+
+        `groups` contiene pares (probabilidad, posiciones de sesión); las
+        sesiones sin ensayos se ignoran, pero cada grupo debe conservar alguna.
+        """
         self.sessions = tuple(indices for indices in session_indices if len(indices))
         if not self.sessions or batch_size <= 0 or num_batches <= 0:
             raise ValueError("Se necesitan sesiones con datos y tamaños positivos.")
+        self.groups = None
+        if groups is not None:
+            days = {position: day for day, position in enumerate(
+                position for position, indices in enumerate(session_indices) if len(indices))}
+            self.groups = [
+                (float(weight), [days[position] for position in positions if position in days])
+                for weight, positions in groups
+            ]
+            if not self.groups or any(weight <= 0 or not members for weight, members in self.groups):
+                raise ValueError("Cada grupo necesita probabilidad positiva y alguna sesión con datos.")
+            self.group_weights = torch.tensor([weight for weight, _ in self.groups], dtype=torch.float64)
         self.batch_size = batch_size
         self.num_batches = num_batches
         self.generator = generator
@@ -441,9 +473,14 @@ class SessionBatchSampler(Sampler[list[int]]):
             self.permutations, self.cursors, self.completed_batches = {}, {}, 0
         permutations, cursors = self.permutations, self.cursors
         while self.completed_batches < self.num_batches:
-            day = int(
-                torch.randint(len(self.sessions), (), generator=self.generator).item()
-            )
+            if self.groups is None:
+                day = int(
+                    torch.randint(len(self.sessions), (), generator=self.generator).item()
+                )
+            else:
+                group = int(torch.multinomial(self.group_weights, 1, generator=self.generator).item())
+                members = self.groups[group][1]
+                day = members[int(torch.randint(len(members), (), generator=self.generator).item())]
             indices = self.sessions[day]
             batch: list[int] = []
             while len(batch) < self.batch_size:
@@ -472,6 +509,8 @@ class SessionBatchSampler(Sampler[list[int]]):
             },
             "cursors": dict(self.cursors),
             "generator": self.generator.get_state(),
+            **({"groups": [[weight, list(members)] for weight, members in self.groups]}
+               if self.groups is not None else {}),
         }
 
     def load_state_dict(self, state: dict[str, Any]) -> None:
@@ -484,6 +523,7 @@ class SessionBatchSampler(Sampler[list[int]]):
             or type(state["completed_batches"]) is not int
             or not 0 <= state["completed_batches"] <= self.num_batches
             or set(state["permutations"]) != set(state["cursors"])
+            or state.get("groups") != self.state_dict().get("groups")
         ):
             raise ValueError(
                 "Estado del muestreador incompatible con datos o presupuesto."

@@ -17,7 +17,9 @@ from src.data.speech_dataset import SpeechBatch
 from src.models.factory import construir_modelo
 from src.models.speech_gru import SpeechGRU
 from src.training.checkpoints import load_checkpoint
-from src.training.metrics import decode_ctc, phoneme_errors
+from src.training.metrics import (
+    add_corpus_errors, corpus_metrics, decode_ctc, empty_corpus_totals, phoneme_errors,
+)
 from src.utils.tracking import registrar
 
 
@@ -208,11 +210,15 @@ def evaluar_habla(
     smoother: GaussianSmoothing,
     device: torch.device,
 ) -> dict[str, float | int]:
-    """Evalúa sin ruido ni dropout; agrega CTC por frase y PER por fonema."""
+    """Evalúa sin ruido ni dropout; agrega CTC por frase y PER por fonema.
+
+    Con el dataset del modelo común añade el PER de cada corpus y su media.
+    """
     start = perf_counter()
     model.eval()
     criterion = _criterion(cfg)
     total_loss, errors, phones, trials = 0.0, 0, 0, 0
+    corpus_totals = empty_corpus_totals(loader.dataset)
     limit = cfg["evaluacion"]["max_lotes"]
     for index, batch in enumerate(loader):
         if limit is not None and index >= limit:
@@ -225,9 +231,16 @@ def evaluar_habla(
             logits = model(smoother(microbatch.features), microbatch.session_ids)
             losses = _ctc_losses(criterion, logits, lengths, microbatch)
             hypotheses = decode_ctc(logits, lengths, criterion.blank)
-            batch_errors, batch_phones = phoneme_errors(
-                hypotheses, microbatch.targets, microbatch.target_lengths
-            )
+            if corpus_totals is None:
+                batch_errors, batch_phones = phoneme_errors(
+                    hypotheses, microbatch.targets, microbatch.target_lengths
+                )
+            else:
+                references = microbatch.targets.detach().cpu().split(microbatch.target_lengths.tolist())
+                batch_errors, batch_phones = add_corpus_errors(
+                    corpus_totals, loader.dataset.session_corpus, microbatch.session_ids,
+                    references, hypotheses,
+                )
             total_loss += losses.sum().item()
             errors += batch_errors
             phones += batch_phones
@@ -242,6 +255,7 @@ def evaluar_habla(
         "fonemas": phones,
         "frases": trials,
         "completo": int(trials == len(loader.dataset)),
+        **(corpus_metrics(corpus_totals) if corpus_totals is not None else {}),
         "segundos": perf_counter() - start,
     }
 

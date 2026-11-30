@@ -11,6 +11,7 @@ import torch
 from torch import nn
 from torch.utils.data import DataLoader
 
+from src.data.combined_dataset import is_combined, protocol_hashes, selection_metric
 from src.data.preprocessing import GaussianSmoothing
 from src.data.speech_dataset import SpeechBatch
 from src.models.speech_gru import SpeechGRU
@@ -78,6 +79,8 @@ class SpeechTrainer:
                 }
             )
         self.split = "val" if self.cfg.get("protocolo") else "test"
+        # El modelo común elige por la media del PER de cada corpus.
+        self.selection = selection_metric(self.cfg)
         self.best_metrics, self.best_step = None, 0
         self.history = []
         self.criterion = speech._criterion(self.cfg)
@@ -311,7 +314,9 @@ class SpeechTrainer:
         )
         print(
             f"{self.split}: PER={self.metrics['per']:.2%}  CTC={self.metrics['ctc_loss']:.4f}  "
-            f"frases={self.metrics['frases']}  completo={bool(self.metrics['completo'])}",
+            f"frases={self.metrics['frases']}  completo={bool(self.metrics['completo'])}"
+            + "".join(f"  PER {key[4:]}={value:.2%}" for key, value in self.metrics.items()
+                      if key.startswith("per_")),
             flush=True,
         )
         checkpoint_options = (
@@ -331,7 +336,7 @@ class SpeechTrainer:
             self.history.append({"step": self.step, **self.metrics})
             if (
                 self.best_metrics is None
-                or self.metrics["per"] < self.best_metrics["per"]
+                or self.metrics[self.selection] < self.best_metrics[self.selection]
             ):
                 self.best_metrics, self.best_step = dict(self.metrics), self.step
                 self.best_exit_metrics = exit_metrics
@@ -439,10 +444,14 @@ class SpeechTrainer:
                 )
             self.run.summary.update(
                 {
-                    "seleccion/metrica": "val/per",
+                    "seleccion/metrica": f"val/{self.selection}",
                     "seleccion/paso": self.best_step,
                     "seleccion/empates": "primer checkpoint",
-                    "protocolo/sha256": self.cfg["protocolo"]["sha256"],
+                    **(
+                        {f"protocolo/sha256_{name}": value for name, value in protocol_hashes(self.cfg).items()}
+                        if is_combined(self.cfg)
+                        else {"protocolo/sha256": self.cfg["protocolo"]["sha256"]}
+                    ),
                     **{
                         f"val_mejor/{key}": value
                         for key, value in self.best_metrics.items()
@@ -451,7 +460,7 @@ class SpeechTrainer:
             )
             self._write_result(elapsed)
             print(
-                f"checkpoint seleccionado: {self.output / 'mejor_val.pt'} (val PER; paso {self.best_step})",
+                f"checkpoint seleccionado: {self.output / 'mejor_val.pt'} (val {'PER' if self.selection == 'per' else 'PER medio por corpus'}; paso {self.best_step})",
                 flush=True,
             )
             return self.best_metrics
