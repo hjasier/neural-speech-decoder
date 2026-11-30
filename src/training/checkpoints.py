@@ -8,7 +8,7 @@ from typing import Any
 
 import torch
 
-from src.data.speech_dataset import SpeechDataset, preparation_signature
+from src.data.speech_dataset import SpeechDataset, file_sha256, preparation_signature
 from src.inference.checkpoints import (
     inference_format, inference_signature, read_speech_checkpoint, streaming_spec,
 )
@@ -85,3 +85,62 @@ def load_checkpoint(
         raise ValueError("El checkpoint no corresponde al modelo, vocabulario o datos configurados.")
     model.load_state_dict(state["model_state"], strict=True)
     return state
+
+
+def resolve_initialization(cfg: dict[str, Any]) -> Path | None:
+    """Ruta de `entrenamiento.inicializacion.checkpoint`, o None si no se declara.
+
+    Admite el archivo o la carpeta de una semilla de la cola: en ese caso exige
+    un único `*/mejor_val.pt` dentro.
+    """
+    spec = cfg["entrenamiento"].get("inicializacion")
+    if spec is None:
+        return None
+    if not isinstance(spec, dict) or set(spec) != {"checkpoint"} or not isinstance(spec["checkpoint"], str):
+        raise ValueError("entrenamiento.inicializacion solo admite checkpoint, una ruta.")
+    path = Path(spec["checkpoint"])
+    if path.is_dir():
+        found = sorted(path.glob("*/mejor_val.pt"))
+        if len(found) != 1:
+            raise ValueError(f"Se esperaba un único */mejor_val.pt en {path}; hay {len(found)}.")
+        path = found[0]
+    if not path.is_file():
+        raise FileNotFoundError(f"No existe el checkpoint de inicialización {path}.")
+    return path
+
+
+def initialize_backbone(
+    path: Path, model: SpeechGRU, cfg: dict[str, Any], dataset: SpeechDataset,
+) -> dict[str, Any]:
+    """Copia el tronco GRU y la salida de otro participante; las capas por día son nuevas.
+
+    El origen debe tener la misma arquitectura salvo el número de rasgos de
+    entrada, el mismo vocabulario y suavizado, y ninguna sesión en común con
+    los datos actuales: es otra persona. Devuelve la procedencia para W&B.
+    """
+    state = read_speech_checkpoint(path)
+    source = state["config"]
+    architecture = [{key: value for key, value in modelo.items() if key != "entrada"}
+                    for modelo in (source["modelo"], cfg["modelo"])]
+    if (
+        architecture[0] != architecture[1]
+        or state["phones"] != cfg["datos"]["fonemas"]
+        or source["preprocesamiento"].get("suavizado") != cfg["preprocesamiento"].get("suavizado")
+        or set(state["sessions"]) & set(dataset.sessions)
+    ):
+        raise ValueError("El checkpoint de inicialización no es compatible: arquitectura, "
+                         "vocabulario o suavizado distintos, o sesiones compartidas.")
+    target = model.state_dict()
+    copied = {name: value for name, value in state["model_state"].items()
+              if not name.startswith("input_layers.") and name != "feature_mask"}
+    expected = {name for name in target if not name.startswith("input_layers.") and name != "feature_mask"}
+    if set(copied) != expected or any(copied[name].shape != target[name].shape for name in expected):
+        raise ValueError("Los pesos del tronco del checkpoint de inicialización no encajan en el modelo.")
+    model.load_state_dict({**target, **copied}, strict=True)
+    return {
+        "checkpoint": str(path),
+        "sha256": file_sha256(path),
+        "paso": state["step"],
+        "val_per": state.get("val_metrics", {}).get("per"),
+        "tensores": len(copied),
+    }

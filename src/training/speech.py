@@ -16,7 +16,7 @@ from src.data.preprocessing import GaussianSmoothing, build_smoother
 from src.data.speech_dataset import SpeechBatch
 from src.models.factory import construir_modelo
 from src.models.speech_gru import SpeechGRU
-from src.training.checkpoints import load_checkpoint
+from src.training.checkpoints import initialize_backbone, load_checkpoint, resolve_initialization
 from src.training.metrics import (
     add_corpus_errors, corpus_metrics, decode_ctc, empty_corpus_totals, phoneme_errors,
 )
@@ -525,6 +525,12 @@ def ejecutar_habla(
             checkpoint,
             state["step"],
         )
+    initialization = resolve_initialization(cfg)
+    if initialization is not None and resume_state is None:
+        # Al reanudar, los pesos vienen del estado de entrenamiento.
+        origin = initialize_backbone(initialization, model, cfg, train_loader.dataset)
+        run.summary.update({f"inicializacion/{key}": value for key, value in origin.items()})
+        print(f"inicialización: tronco y salida de {origin['checkpoint']} (paso {origin['paso']})", flush=True)
     output = Path(cfg["salida"]["directorio"]) / run.id
     if resume_state is not None:
         if solo_evaluar or resume_path is None:

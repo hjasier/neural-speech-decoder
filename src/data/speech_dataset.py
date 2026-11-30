@@ -167,6 +167,8 @@ class SpeechDataset(Dataset[SpeechSample]):
         Con `datos.pliegue`, train pierde los bloques del pliegue excluido y
         `pliegue` devuelve solo esos bloques; val y test no cambian.
         """
+        if cfg["datos"].get("frases_por_dia") is not None:
+            raise ValueError("datos.frases_por_dia solo está disponible para T15.")
         protocol = read_speech_protocol(cfg)
         self.fold = train_fold_spec(cfg)
         if self.fold is not None and (protocol is None or normalization_spec(cfg)["modo"] == "train_fija"):
