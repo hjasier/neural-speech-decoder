@@ -1,0 +1,14 @@
+# Línea B: control de pasos para el modelo común. t15_causal con 20.001 pasos y el
+# decaimiento estirado, como t12_causal_20k en la Fase 2; cinco semillas.
+# Separa en T15 el efecto de los pasos añadidos del de entrenar junto a T12.
+semillas: [0, 1, 2, 3, 4]
+variantes:
+  t15_causal_20k:
+    config: configs/final/t15_causal.yaml
+    cambios:
+      entrenamiento.pasos: 20001
+      entrenamiento.learning_rate:
+        inicio: 0.02
+        final: 0.0
+        decay_pasos: 20000
+        potencia: 1.0

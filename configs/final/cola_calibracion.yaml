@@ -1,0 +1,50 @@
+# Línea B: curva de calibración para una persona nueva. T15 hace de persona nueva
+# y se entrena con las k primeras frases de train de cada uno de sus 45 días
+# (datos.frases_por_dia), con dos brazos por punto:
+#   calib_cero_k*: t15_causal desde cero.
+#   calib_t12_k*:  el tronco GRU y la salida parten de t12_causal_20k de la misma
+#                  semilla; las capas por día de T15 son nuevas y se ajusta todo
+#                  el modelo con la misma receta (10.001 pasos).
+# Siempre se evalúa en el val completo de T15 y mejor_val.pt se elige por su PER.
+# El brazo desde cero con todas las frases es t15_causal (cola_t15), semillas 0–2:
+# no se repite. Tres semillas por punto: 33 runs.
+semillas: [0, 1, 2]
+variantes:
+  calib_cero_k2:
+    config: configs/final/t15_causal.yaml
+    cambios: {datos.frases_por_dia: 2}
+  calib_t12_k2:
+    config: configs/final/t15_causal.yaml
+    cambios: &t12_k2
+      datos.frases_por_dia: 2
+      entrenamiento.inicializacion:
+        checkpoint: checkpoints/final/t12_causal/t12_causal_20k/seed{semilla}
+  calib_cero_k5:
+    config: configs/final/t15_causal.yaml
+    cambios: {datos.frases_por_dia: 5}
+  calib_t12_k5:
+    config: configs/final/t15_causal.yaml
+    cambios: {<<: *t12_k2, datos.frases_por_dia: 5}
+  calib_cero_k10:
+    config: configs/final/t15_causal.yaml
+    cambios: {datos.frases_por_dia: 10}
+  calib_t12_k10:
+    config: configs/final/t15_causal.yaml
+    cambios: {<<: *t12_k2, datos.frases_por_dia: 10}
+  calib_cero_k20:
+    config: configs/final/t15_causal.yaml
+    cambios: {datos.frases_por_dia: 20}
+  calib_t12_k20:
+    config: configs/final/t15_causal.yaml
+    cambios: {<<: *t12_k2, datos.frases_por_dia: 20}
+  calib_cero_k50:
+    config: configs/final/t15_causal.yaml
+    cambios: {datos.frases_por_dia: 50}
+  calib_t12_k50:
+    config: configs/final/t15_causal.yaml
+    cambios: {<<: *t12_k2, datos.frases_por_dia: 50}
+  calib_t12_todas:
+    config: configs/final/t15_causal.yaml
+    cambios:
+      entrenamiento.inicializacion:
+        checkpoint: checkpoints/final/t12_causal/t12_causal_20k/seed{semilla}

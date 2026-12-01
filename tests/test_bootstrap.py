@@ -5,7 +5,7 @@ import yaml
 from pathlib import Path
 
 from scripts.summarize_speech_predictions import summarize_predictions
-from src.training.bootstrap import bootstrap_rate_interval
+from src.training.bootstrap import bootstrap_rate_interval, paired_rate_difference
 
 OPTIONS = {"resamples": 2000, "confidence": 0.95, "seed": 0}
 
@@ -44,3 +44,28 @@ def test_summary_separates_silent_sessions_listed_in_the_config() -> None:
     assert summary["silenciosa"]["wer"]["rate"] == pytest.approx(0.5)
     assert summary["global"]["wer"]["rate"] == pytest.approx(4 / 20)
     assert summary["global"]["per"]["rate"] == pytest.approx(0.1)
+
+
+# Si el sistema acierta justo una palabra más en cada frase, la diferencia no depende de qué frases salgan.
+def test_paired_difference_cancels_what_both_systems_share() -> None:
+    reference = [3, 9, 0, 5, 1] * 40
+    better = [max(value - 1, 0) for value in reference]
+    totals = [10] * 200
+    paired = paired_rate_difference(better, [reference], totals, **OPTIONS)
+    expected = (sum(better) - sum(reference)) / sum(totals)
+    assert paired["difference"] == pytest.approx(expected) and paired["negative_fraction"] == 1.0
+    assert paired["high"] - paired["low"] < 0.25 * (
+        bootstrap_rate_interval(better, totals, **OPTIONS)["high"] - bootstrap_rate_interval(better, totals, **OPTIONS)["low"])
+    same = [1] * 200
+    assert paired_rate_difference([0] * 200, [same], totals, **OPTIONS)["low"] == pytest.approx(-0.1)
+
+
+# Frente a varias semillas compara con la media de sus tasas, no con la mejor ni con la suma.
+def test_paired_difference_against_the_mean_of_several_systems() -> None:
+    totals = [10, 10]
+    result = paired_rate_difference([1, 1], [[2, 2], [0, 0]], totals, **OPTIONS)
+    assert result["difference"] == pytest.approx(0.0) and result["references"] == 2
+    with pytest.raises(ValueError):
+        paired_rate_difference([1, 1], [[2, 2, 2]], totals, **OPTIONS)
+    with pytest.raises(ValueError):
+        paired_rate_difference([1, 1], [[2, 2]], totals, **{**OPTIONS, "resamples": 0})

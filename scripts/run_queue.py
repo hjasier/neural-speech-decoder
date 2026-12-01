@@ -5,7 +5,8 @@
 
 Cada trabajo llama a run.py con una configuración derivada del perfil base:
 solo cambian la semilla, el nombre, el directorio de salida y las claves que el
-plan declara en `cambios`. Los trabajos terminados se saltan y los que dejaron
+plan declara en `cambios`, donde `{semilla}` se sustituye por la semilla del
+trabajo (por ejemplo, para partir del checkpoint de la misma semilla). Los trabajos terminados se saltan y los que dejaron
 un entrenamiento.pt se retoman con --reanudar, así que la cola se puede relanzar
 tras un corte. Si falta la carpeta de señales preparadas de un trabajo, se
 genera antes con scripts/prepare_speech_data.py; las etiquetas de fonemas deben
@@ -49,6 +50,17 @@ def _replace(cfg: dict[str, Any], dotted: str, value: Any) -> None:
     node[leaf] = copy.deepcopy(value)
 
 
+def _with_seed(value: Any, seed: int) -> Any:
+    """Sustituye `{semilla}` en los textos de un valor de `cambios`."""
+    if isinstance(value, str):
+        return value.replace("{semilla}", str(seed))
+    if isinstance(value, dict):
+        return {key: _with_seed(item, seed) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_with_seed(item, seed) for item in value]
+    return value
+
+
 def queue_jobs(plan_path: Path) -> list[Job]:
     """Valida el plan y devuelve los trabajos en orden: variante, luego semilla."""
     plan = yaml.safe_load(plan_path.read_text(encoding="utf-8"))
@@ -63,16 +75,17 @@ def queue_jobs(plan_path: Path) -> list[Job]:
                 or any(type(seed) is not int or not 0 <= seed < 2**32 for seed in seeds)):
             raise ValueError(f"La variante {variant} requiere semillas enteras únicas.")
         base = yaml.safe_load(Path(spec["config"]).read_text(encoding="utf-8"))
-        for dotted, value in spec.get("cambios", {}).items():
-            if dotted.split(".")[0] in ("experimento", "salida", "cola"):
-                raise ValueError("La cola fija semilla, nombre y salida; no se declaran en cambios.")
-            _replace(base, dotted, value)
-        if (not base.get("protocolo")
-                or base["protocolo"]["seleccion_checkpoint"] not in ("per", "per_media_corpus")
-                or base["evaluacion"]["max_lotes"] is not None):
-            raise ValueError(f"La variante {variant} requiere protocolo y validación completa.")
+        changes = spec.get("cambios", {})
+        if any(dotted.split(".")[0] in ("experimento", "salida", "cola") for dotted in changes):
+            raise ValueError("La cola fija semilla, nombre y salida; no se declaran en cambios.")
         for seed in seeds:
             cfg = copy.deepcopy(base)
+            for dotted, value in changes.items():
+                _replace(cfg, dotted, _with_seed(value, seed))
+            if (not cfg.get("protocolo")
+                    or cfg["protocolo"]["seleccion_checkpoint"] not in ("per", "per_media_corpus")
+                    or cfg["evaluacion"]["max_lotes"] is not None):
+                raise ValueError(f"La variante {variant} requiere protocolo y validación completa.")
             name = f"{variant}_seed{seed}"
             cfg["experimento"].update(seed=seed, nombre=name)
             cfg["salida"]["directorio"] = str(Path(base["salida"]["directorio"]) / variant / f"seed{seed}")

@@ -5,6 +5,11 @@ sesión, normalización y SpeechSample), así que el entrenamiento, el muestreo
 por sesión y la selección por val no cambian. La partición es la de los
 autores, fijada por el SHA-256 de su inventario en `protocolo`. Test no tiene
 etiquetas y no se abre.
+
+Con `datos.frases_por_dia: k` (curva de calibración), train conserva solo
+las k primeras frases de cada día en el orden de su archivo, o todas si tiene
+menos; val no
+cambia. Los subconjuntos de distintos k están anidados.
 """
 
 from __future__ import annotations
@@ -66,6 +71,14 @@ def read_t15_manifest(cfg: dict[str, Any]) -> dict[str, Any]:
     return manifest
 
 
+def train_sentences_per_day(cfg: dict[str, Any]) -> int | None:
+    """Frases de train por día de la curva de calibración, o None para todas."""
+    value = cfg["datos"].get("frases_por_dia")
+    if value is not None and (type(value) is not int or value <= 0):
+        raise ValueError("datos.frases_por_dia debe ser un entero positivo o null.")
+    return value
+
+
 def t15_preparation_signature(cfg: dict[str, Any]) -> str:
     """Firma de los datos preparados de T15, tras validar su manifiesto."""
     return read_t15_manifest(cfg)["signature"]
@@ -85,6 +98,8 @@ class T15Dataset(Dataset[SpeechSample]):
         if cfg["datos"].get("pliegue") is not None:
             raise ValueError("datos.pliegue no está disponible para T15.")
         manifest = read_t15_manifest(cfg)
+        per_day = train_sentences_per_day(cfg)
+        self._limit = per_day if split == "train" else None
         self.split = split
         self.source_split = split
         self.root = Path(cfg["datos"]["preparados"])
@@ -95,6 +110,7 @@ class T15Dataset(Dataset[SpeechSample]):
         self._rows: list[dict[str, Any]] = []
         self._arrays: dict[str, np.memmap] = {}
         self.session_indices: list[range] = []
+        self._expected = 0
         files = {(entry["split"], entry["session"]): entry for entry in manifest["files"]}
         for session_id, session in enumerate(self.sessions):
             start = len(self._rows)
@@ -104,7 +120,9 @@ class T15Dataset(Dataset[SpeechSample]):
             elif split == "train":
                 raise ValueError(f"Falta train de la sesión {session}.")
             self.session_indices.append(range(start, len(self._rows)))
-        if len(self) != manifest["totals"][split]:
+        if self._limit is None:
+            self._expected = manifest["totals"][split]
+        if len(self) != self._expected:
             raise ValueError("El número de frases no coincide con el manifiesto de T15.")
 
     def _add_session(self, cfg: dict[str, Any], entry: dict[str, Any], session_id: int) -> None:
@@ -120,6 +138,8 @@ class T15Dataset(Dataset[SpeechSample]):
                 or len(offsets) != len(records) + 1 or offsets[0] != 0 or offsets[-1] != len(array)):
             raise ValueError(f"Metadatos de T15 no válidos: {signals}")
         blank_id = len(cfg["datos"]["fonemas"])
+        kept = len(records) if self._limit is None else min(self._limit, len(records))
+        self._expected += kept
         for index, target in enumerate(records):
             length = offsets[index + 1] - offsets[index]
             ids = tuple(target["ids"])
@@ -128,6 +148,8 @@ class T15Dataset(Dataset[SpeechSample]):
             if (target["trial_index"] != index or not ids or any(not 0 <= value < blank_id for value in ids)
                     or minimum != target["minimum_ctc_steps"] or steps < minimum):
                 raise ValueError(f"Frase no compatible con CTC: {entry['split']}/{entry['session']}, índice {index}")
+            if index >= kept:
+                continue  # Se verifica, pero queda fuera de la curva de calibración.
             self._rows.append({
                 "path": entry["path"], "start": offsets[index], "stop": offsets[index + 1],
                 "targets": ids, "session_id": session_id, "reference": target["reference"],
