@@ -173,3 +173,38 @@ def test_logits_cache_is_reused_until_the_checkpoint_changes(tmp_path: Path, mon
     path.write_bytes(b"b")  # Otro checkpoint con el mismo nombre: se recalcula.
     ensemble_script._cached_logits(*arguments)
     assert len(calls) == 2
+
+
+def test_paired_comparison_reads_the_results_and_the_logits_cache(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import scripts.compare_ensemble_paired as paired_script
+
+    spec = yaml.safe_load(PROFILE.read_text())
+    spec.update(semillas=[0, 1], salida=str(tmp_path / "salida"), tabla=str(tmp_path / "tabla"), bootstrap=BOOTSTRAP)
+    config = tmp_path / "ensamblado.yaml"
+    config.write_text(yaml.safe_dump(spec))
+    members = ["t12_causal_20k_seed0", "t12_causal_20k_seed1"]
+    errors = {members[0]: [2, 1, 3, 0], members[1]: [1, 2, 2, 1], ENSEMBLE: [1, 1, 2, 0]}
+    (tmp_path / "salida").mkdir()
+    with (tmp_path / "salida" / "resultados.jsonl").open("w") as stream:
+        for member in [*members, ENSEMBLE]:
+            for search in ("partida", "ajustada"):
+                stream.write(json.dumps({"firma": "f", **_row(member, search, errors[member], [5] * 4)}) + "\n")
+    monkeypatch.setattr("sys.argv", ["compare_ensemble_paired.py", "--config", str(config)])
+    assert paired_script.main() == 0
+    summary = json.loads((tmp_path / "tabla_pareado.json").read_text())
+    assert "PER" not in summary["diferencias"]
+    assert summary["diferencias"]["WER partida"]["media de semillas"]["difference"] == pytest.approx(-0.1)
+    assert summary["diferencias"]["WER ajustada"][members[0]]["difference"] == pytest.approx(-0.1)
+    right = torch.tensor([[5.0, 0.0, 0.0], [0.0, 0.0, 5.0], [0.0, 5.0, 0.0]])
+    wrong = torch.tensor([[5.0, 0.0, 0.0], [0.0, 0.0, 5.0], [3.0, 0.0, 0.0]])  # menos segura: gana la otra
+    (tmp_path / "salida" / "logits").mkdir()
+    for member, logits in zip(members, (right, wrong)):
+        torch.save({"firma": "x", "items": [_item(0, logits)], "phones": ["A", "B"], "blank_id": 2},
+                   tmp_path / "salida" / "logits" / f"{member}.pt")
+    assert paired_script.main() == 0
+    summary = json.loads((tmp_path / "tabla_pareado.json").read_text())
+    assert summary["diferencias"]["PER"][members[1]]["difference"] == pytest.approx(-0.5)
+    assert "| media de semillas |" in (tmp_path / "tabla_pareado.md").read_text()
+    with (tmp_path / "salida" / "resultados.jsonl").open("a") as stream:
+        stream.write(json.dumps({"firma": "otra", **_row(ENSEMBLE, "partida", [0] * 4, [5] * 4)}) + "\n")
+    assert paired_script.main() == 2
