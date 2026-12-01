@@ -135,8 +135,9 @@ def test_worker_changes_search_between_sentences_without_reloading(
     finally:
         torch.set_num_threads(threads)
     replies = [json.loads(line) for line in capsys.readouterr().out.splitlines()][1:]
-    # Con una frase abierta se rechaza: esa frase seguiría con la búsqueda anterior.
-    assert [reply["ok"] for reply in replies] == [True, True, False, True, True, True, True, True, True]
+    # Con una frase abierta se acepta, pero solo vale para las siguientes: la abierta conserva
+    # su beam y su penalización de blank (la demo decodifica a la vez con dos búsquedas).
+    assert all(reply["ok"] for reply in replies)
     assert replies[4]["candidates"][0]["sentence"] == f"beam {BASE['beam']}"
     assert replies[8]["candidates"][0]["sentence"] == "beam 12.0"
     assert binding.penalties == [BASE["blank_penalty"], 1.5]

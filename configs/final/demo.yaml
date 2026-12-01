@@ -1,0 +1,68 @@
+# Demo final: una frase de test o val, transmitida por bloques de 80 ms, y los
+# cuatro sistemas evaluados en test escribiendo a la vez. Corre en la 4090:
+#   python scripts/demo_final.py
+# y se abre desde otro equipo con un túnel SSH al puerto del servidor.
+# GRU y trigrama en CPU, como en la evaluación; el LLM en la GPU.
+servidor:
+  host: 127.0.0.1
+  puerto: 8767
+# Mismo grafo completo que la evaluación de test.
+lenguaje: configs/entrenos_online/speech_trigrama.yaml
+hilos_cpu: 4
+# Splits que ofrece el selector; el primero es el de partida.
+frases: [test, val]
+# Semilla del muestreo de frases (se fija en src/utils/seed.py).
+seed: 0
+transmision:
+  bloque_bins: 4
+  max_bloques_pendientes: 64
+modelos:
+  replica:
+    plan: configs/final/cola_replica.yaml
+    variante: t12_causal
+  pasos_20k:
+    plan: configs/final/cola_fase2.yaml
+    variante: t12_causal_20k
+# Cambios sobre la búsqueda de partida, como en configs/final/test.yaml. La
+# ajustada pide 100 candidatas para el LLM: la primera es la misma frase que con
+# nbest 1 (comprobado en val: 25,23 % en las dos).
+busquedas:
+  partida: {}
+  ajustada:
+    blank_penalty: 2.70805020110221
+    nbest: 100
+# Columnas en pantalla. Los sistemas 1 y 2 muestran una semilla; las cifras de
+# test son las de la evaluación única (media de semillas en 1 y 2).
+cadenas:
+  - nombre: replica
+    titulo: "1 · Réplica"
+    detalle: "t12_causal, semilla 0 · búsqueda de partida"
+    modelo: replica
+    semillas: [0]
+    busqueda: partida
+    sistema_test: replica
+    reordenamiento: null
+  - nombre: pasos_20k
+    titulo: "2 · 20.000 pasos"
+    detalle: "t12_causal_20k, semilla 0 · búsqueda ajustada"
+    modelo: pasos_20k
+    semillas: [0]
+    busqueda: ajustada
+    sistema_test: pasos_20k
+    reordenamiento: null
+  - nombre: ensamblado
+    titulo: "3 · Ensamblado"
+    detalle: "5 semillas de 20k · búsqueda ajustada"
+    modelo: pasos_20k
+    semillas: [0, 1, 2, 3, 4]
+    busqueda: ajustada
+    sistema_test: ensamblado
+    reordenamiento:
+      nombre: ensamblado_llm
+      titulo: "4 · Ensamblado + LLM"
+      detalle: "Qwen2.5-3B con LoRA reordena las 100 mejores"
+      sistema_test: ensamblado_llm
+      perfil: configs/final/reordenamiento_llm_ensamblado.yaml
+      pesos: docs/resultados/lineaA_reordenamiento_ensamblado.json
+cifras_test: docs/resultados/t12_final_test.json
+salida: runs/demo_final
