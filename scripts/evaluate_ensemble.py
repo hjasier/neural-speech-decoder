@@ -196,6 +196,36 @@ def render_markdown(summary: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def load_setup(path: Path) -> dict[str, Any]:
+    """Perfil del ensamblado con su evaluación por bloques, su trigrama y sus checkpoints."""
+    evaluation_path, language_path = (Path(yaml.safe_load(path.read_text(encoding="utf-8"))[key])
+                                      for key in ("evaluacion", "lenguaje"))
+    language_spec = yaml.safe_load(language_path.read_text(encoding="utf-8"))
+    spec = ensemble_spec(path, language_spec["busqueda"])
+    evaluation = yaml.safe_load(evaluation_path.read_text(encoding="utf-8"))
+    evaluation["split"] = spec["split"]
+    return {"spec": spec, "base": language_spec["busqueda"], "language_spec": language_spec,
+            "language_path": language_path, "evaluation": evaluation, "jobs": tuning_jobs(spec)}
+
+
+def member_logits(setup: dict[str, Any]) -> tuple[dict[str, list[dict[str, Any]]], tuple[tuple[str, ...], int]]:
+    """Logits de cada semilla (de la caché si siguen valiendo) y su ensamblado, con el vocabulario común."""
+    evaluation, spec = setup["evaluation"], setup["spec"]
+    torch.backends.cuda.matmul.allow_tf32 = evaluation["permitir_tf32"]
+    torch.backends.cudnn.allow_tf32 = evaluation["permitir_tf32"]
+    torch.set_num_threads(evaluation["hilos_cpu"])
+    device = torch.device(evaluation["dispositivo"])
+    items, vocabularies = {}, set()
+    for job, checkpoint in setup["jobs"]:
+        items[job.name], vocabulary = _cached_logits(job, checkpoint, evaluation, spec["split"],
+                                                     Path(spec["salida"]) / "logits", device)
+        vocabularies.add(vocabulary)
+    if len(vocabularies) != 1:
+        raise ValueError("Las semillas no comparten vocabulario de fonemas.")
+    items[ENSEMBLE] = combine([items[job.name] for job, _ in setup["jobs"]])
+    return items, vocabularies.pop()
+
+
 def main() -> int:
     """Calcula o reutiliza los logits, decodifica lo que falte y escribe la tabla en W&B."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -203,17 +233,13 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true", help="muestra semillas y decodificaciones pendientes")
     args = parser.parse_args()
     try:
-        evaluation_path, language_path = (Path(yaml.safe_load(args.config.read_text(encoding="utf-8"))[key])
-                                          for key in ("evaluacion", "lenguaje"))
-        language_spec = yaml.safe_load(language_path.read_text(encoding="utf-8"))
-        base = language_spec["busqueda"]
-        spec = ensemble_spec(args.config, base)
-        evaluation = yaml.safe_load(evaluation_path.read_text(encoding="utf-8"))
-        evaluation["split"] = spec["split"]
-        jobs = tuning_jobs(spec)
+        setup = load_setup(args.config)
     except (OSError, ValueError, LookupError, TypeError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 2
+    spec, base, language_spec, evaluation, jobs = (setup[key] for key in
+                                                   ("spec", "base", "language_spec", "evaluation", "jobs"))
+    language_path = setup["language_path"]
     members = [job.name for job, _ in jobs]
     searches = list(spec["busquedas"])
     output = Path(spec["salida"])
@@ -233,22 +259,10 @@ def main() -> int:
             print(f"{job.name}: {checkpoint}")
         print(f"decodificaciones pendientes: {len(pending)} de {(len(members) + 1) * len(searches)}")
         return 0
-    torch.backends.cuda.matmul.allow_tf32 = evaluation["permitir_tf32"]
-    torch.backends.cudnn.allow_tf32 = evaluation["permitir_tf32"]
-    torch.set_num_threads(evaluation["hilos_cpu"])
-    device = torch.device(evaluation["dispositivo"])
     output.mkdir(parents=True, exist_ok=True)
     language = None
     try:
-        items, vocabularies = {}, set()
-        for job, checkpoint in jobs:
-            items[job.name], vocabulary = _cached_logits(job, checkpoint, evaluation, spec["split"],
-                                                         output / "logits", device)
-            vocabularies.add(vocabulary)
-        if len(vocabularies) != 1:
-            raise ValueError("Las semillas no comparten vocabulario de fonemas.")
-        (phones_vocabulary, blank_id), = vocabularies
-        items[ENSEMBLE] = combine([items[member] for member in members])
+        items, (phones_vocabulary, blank_id) = member_logits(setup)
         phones = {member: phone_errors(items[member], blank_id) for member in [*members, ENSEMBLE]}
         with results_path.open("a", encoding="utf-8") as stream:
             for member, search in pending:
