@@ -51,7 +51,9 @@ def nbest_spec(path: Path) -> dict[str, Any]:
     return spec
 
 
-def nbest_rows(language: TrigramDecoder, items: list[dict[str, Any]], job_name: str, seed: int) -> list[dict[str, Any]]:
+def nbest_rows(
+    language: TrigramDecoder, items: list[dict[str, Any]], job_name: str, seed: int | None,
+) -> list[dict[str, Any]]:
     """Candidatas de cada frase en el orden del WFST, con sus dos puntuaciones."""
     rows = []
     for item in items:
@@ -88,13 +90,13 @@ def summarize_rows(rows: list[dict[str, Any]], spec: dict[str, Any]) -> dict[str
             "primera_maximiza_suma": first_is_best / len(rows)}
 
 
-def render_markdown(summary: dict[str, Any]) -> str:
+def render_markdown(summary: dict[str, Any], search: str = "la búsqueda de partida") -> str:
     """Una fila por semilla; sin interpretación."""
     def percent(value: float) -> str:
         return f"{100 * value:.2f}".replace(".", ",")
 
     lines = ["# Línea A: N mejores frases del trigrama en val", "",
-             f"N = {summary['nbest']} con la búsqueda de partida. Primera: la que devuelve el trigrama. "
+             f"N = {summary['nbest']} con {search}. Primera: la que devuelve el trigrama. "
              "Oráculo: la candidata de menos errores, el mínimo alcanzable reordenando.", "",
              "| Semilla | WER primera (%) | WER oráculo (%) | Candidatas por frase | Primera = máx. acústica + trigrama |",
              "|---|---:|---:|---:|---:|"]
