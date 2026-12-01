@@ -208,3 +208,65 @@ def test_paired_comparison_reads_the_results_and_the_logits_cache(tmp_path: Path
     with (tmp_path / "salida" / "resultados.jsonl").open("a") as stream:
         stream.write(json.dumps({"firma": "otra", **_row(ENSEMBLE, "partida", [0] * 4, [5] * 4)}) + "\n")
     assert paired_script.main() == 2
+
+
+class _FakeNbest:
+    """Trigrama simulado con dos candidatas por frase."""
+
+    searches: list[dict] = []
+
+    def __init__(self, *_args: object, **_kwargs: object) -> None:
+        pass
+
+    def configure(self, search: dict) -> None:
+        self.searches.append(search)
+
+    def start(self) -> SimpleNamespace:
+        hypothesis = SimpleNamespace
+        return SimpleNamespace(push=lambda _logits: "", finish=lambda: "a b", candidates=[
+            hypothesis(sentence="a b", acoustic_score=-1.0, language_score=-2.0),
+            hypothesis(sentence="a", acoustic_score=-1.5, language_score=-1.0)])
+
+    def close(self) -> None:
+        pass
+
+
+# Las listas y los fonemas del ensamblado se leen con los mismos lectores que el reordenamiento de t12_causal.
+def test_ensemble_nbest_feeds_the_rescoring_readers(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import scripts.export_ensemble_nbest as nbest_script
+    from scripts.rescore_nbest import read_lists, rescoring_spec
+    from src.training.text_decoder import read_pair_split
+
+    profile = yaml.safe_load((ROOT / "configs/final/nbest_ensamblado.yaml").read_text())
+    profile.update(salida=str(tmp_path / "listas"), pares=str(tmp_path / "pares"), tabla=str(tmp_path / "tabla"),
+                   bootstrap=BOOTSTRAP)
+    config = tmp_path / "nbest.yaml"
+    config.write_text(yaml.safe_dump(profile))
+    right = torch.tensor([[5.0, 0.0, 0.0], [0.0, 0.0, 5.0], [0.0, 5.0, 0.0]])
+    items = {ENSEMBLE: [_item(0, right), _item(1, right)]}
+    checkpoint = tmp_path / "seed0.pt"
+    checkpoint.write_bytes(b"a")
+    setup = {"spec": {"busquedas": {"partida": {}, "ajustada": {"blank_penalty": 2.7}}, "salida": str(tmp_path)},
+             "base": dict(BASE), "language_spec": {}, "jobs": [(SimpleNamespace(name="seed0"), checkpoint)]}
+    monkeypatch.setattr(nbest_script, "load_setup", lambda _path: setup)
+    monkeypatch.setattr(nbest_script, "member_logits", lambda _setup: (items, (("A", "B"), 2)))
+    monkeypatch.setattr(nbest_script, "TrigramDecoder", _FakeNbest)
+    monkeypatch.setattr("sys.argv", ["export_ensemble_nbest.py", "--config", str(config)])
+    assert nbest_script.main() == 0
+    assert _FakeNbest.searches == [{**BASE, "blank_penalty": 2.7, "nbest": 100}]
+    lists, manifest = read_lists(tmp_path / "listas")
+    assert list(lists) == [ENSEMBLE] and len(lists[ENSEMBLE][0]["candidates"]) == 2
+    assert manifest["por_modelo"][ENSEMBLE]["wer_primera"]["rate"] == 0.0 and manifest["test_evaluated"] is False
+    pairs_manifest = json.loads((tmp_path / "pares" / "manifest.json").read_text())
+    pairs = read_pair_split(tmp_path / "pares", "val", pairs_manifest)
+    assert pairs[0]["model"] == ENSEMBLE and pairs[0]["phones"] == "A B"
+    # Relanzar reutiliza las listas: no vuelve a decodificar.
+    _FakeNbest.searches.clear()
+    assert nbest_script.main() == 0 and _FakeNbest.searches == []
+    # El perfil del reordenamiento solo cambia las rutas respecto al de t12_causal.
+    original = rescoring_spec(ROOT / "configs/final/reordenamiento_llm.yaml")
+    ensemble = rescoring_spec(ROOT / "configs/final/reordenamiento_llm_ensamblado.yaml")
+    changed = {key for key in original if original[key] != ensemble[key]}
+    assert changed == {"experimento", "nbest", "pares", "salida", "tabla"}
+    exported = yaml.safe_load((ROOT / "configs/final/nbest_ensamblado.yaml").read_text())
+    assert (ensemble["nbest"], ensemble["pares"]) == (exported["salida"], exported["pares"])

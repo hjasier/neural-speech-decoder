@@ -1,0 +1,17 @@
+# Línea A sobre el ensamblado: N mejores frases del trigrama en val con el
+# ensamblado de las cinco semillas de t12_causal_20k y la búsqueda ajustada,
+# más sus fonemas voraces para la puntuación condicionada del LLM.
+#   python scripts/export_ensemble_nbest.py --config configs/final/nbest_ensamblado.yaml
+# Reutiliza la caché de logits de scripts/evaluate_ensemble.py.
+ensamblado: configs/final/ensamblado.yaml
+# Nombre de una de las búsquedas del perfil del ensamblado.
+busqueda: ajustada
+# Como en el reordenamiento de t12_causal y en Willett et al.
+nbest: 100
+bootstrap:
+  remuestreos: 10000
+  confianza: 0.95
+  semilla: 20261127
+salida: data/lineaA/nbest_ensamblado_v1
+pares: data/lineaA/pares_ensamblado_v1
+tabla: docs/resultados/lineaA_nbest_ensamblado
