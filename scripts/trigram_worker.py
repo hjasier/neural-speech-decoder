@@ -71,9 +71,10 @@ def main() -> int:
                          "peak_rss_bytes": process_resource.getrusage(process_resource.RUSAGE_SELF).ru_maxrss * 1024})
                 continue
             if operation == "options":
-                # Cambia la búsqueda sin releer el grafo; una frase abierta conservaría la anterior.
-                if resource is None or flows:
-                    raise ValueError("La búsqueda solo cambia con el grafo cargado y sin frases abiertas.")
+                # Cambia la búsqueda sin releer el grafo; vale para las frases que se abran después.
+                # Cada frase abierta conserva su búsqueda y su penalización de blank.
+                if resource is None:
+                    raise ValueError("La búsqueda solo cambia con el grafo cargado.")
                 blank_penalty = request["options"]["blank_penalty"]
                 options = decode_options(request["options"])
                 respond({})
@@ -82,10 +83,10 @@ def main() -> int:
             if operation == "start":
                 if resource is None or identifier in flows:
                     raise ValueError("Grafo sin inicializar o identificador de frase repetido.")
-                flows[identifier] = lm_decoder.BrainSpeechDecoder(resource, options)
+                flows[identifier] = (lm_decoder.BrainSpeechDecoder(resource, options), blank_penalty)
                 respond({})
                 continue
-            decoder = flows[identifier]
+            decoder, flow_blank_penalty = flows[identifier]
             if operation == "abort":
                 del flows[identifier]
                 decoder = None
@@ -103,7 +104,7 @@ def main() -> int:
                 values = np.frombuffer(base64.b64decode(request["logits"], validate=True), dtype="<f4").reshape(shape).copy()
                 if not np.isfinite(values).all():
                     raise ValueError("Logits no finitos.")
-                lm_decoder.DecodeNumpy(decoder, values, np.zeros((1, shape[1]), dtype=np.float32), blank_penalty)
+                lm_decoder.DecodeNumpy(decoder, values, np.zeros((1, shape[1]), dtype=np.float32), flow_blank_penalty)
             elif operation == "finish":
                 decoder.FinishDecoding()
                 del flows[identifier]
