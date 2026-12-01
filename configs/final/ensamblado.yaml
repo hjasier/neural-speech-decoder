@@ -1,0 +1,25 @@
+# Fase 2: ensamblado de las cinco semillas de t12_causal_20k, la mejor variante
+# de la Fase 2 (WER de val 26,99 ± 0,39 % con la búsqueda de partida). Se promedian
+# las log-probabilidades por paso de los logits causales por bloques y se evalúan
+# en val con el PER voraz y el trigrama (scripts/evaluate_ensemble.py).
+plan: configs/final/cola_fase2.yaml
+variante: t12_causal_20k
+semillas: [0, 1, 2, 3, 4]
+# Solo val: el sistema elegido se evalúa en test una vez, en la Fase 5.
+split: val
+evaluacion: configs/entrenos_online/speech_online_evaluacion.yaml
+lenguaje: configs/entrenos_online/speech_trigrama.yaml
+# Cambios sobre la búsqueda de `lenguaje`. `partida` es la de las tablas de val;
+# `ajustada`, la elegida en la segunda ronda del ajuste (blank_penalty log 15;
+# acoustic_scale 0,8 y beam 18 ya son los de partida). No se ajusta nada más.
+busquedas:
+  partida: {}
+  ajustada:
+    blank_penalty: 2.70805020110221
+bootstrap:
+  remuestreos: 10000
+  confianza: 0.95
+  semilla: 20261201
+# Caché de logits por semilla y una decodificación por línea; relanzar continúa.
+salida: runs/final/ensamblado
+tabla: docs/resultados/t12_final_ensamblado

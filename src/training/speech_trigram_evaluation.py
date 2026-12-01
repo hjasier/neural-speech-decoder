@@ -185,7 +185,8 @@ def collect_final_logits(
         if not chunks:
             raise ValueError("El ensayo no produjo logits.")
         items.append({"session": trial.session, "source_trial_index": trial.trial_index,
-                      "reference_text": trial.reference_text, "logits": torch.cat(chunks)})
+                      "reference_text": trial.reference_text, "reference_ids": list(trial.reference_ids),
+                      "logits": torch.cat(chunks)})
     if len(items) != expected_trials or not items:
         raise ValueError("No se recorrió exactamente el split completo.")
     return items
