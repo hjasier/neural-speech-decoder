@@ -1,0 +1,23 @@
+/* Demo final: señal a todo el ancho y una columna por sistema. */
+main.final { width:min(1480px,calc(100% - 64px)); }
+.signal-pane.wide { border-right:0; border-bottom:1px solid var(--line); }
+.signal-pane.wide .signal-view { height:150px; }
+.signal-pane.wide .progress-label { margin-top:14px; }
+.split-choice { display:flex; align-items:center; gap:6px; font-size:13px; color:var(--muted); margin-right:6px; }
+.split-choice select { font:inherit; font-size:13px; color:var(--ink); background:#f2f7fa; border:1px solid #dce7ee; border-radius:7px; padding:8px 10px; }
+.systems { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
+.system { padding:22px 22px 18px; border-left:1px solid var(--line); display:flex; flex-direction:column; min-height:290px; }
+.system:first-child { border-left:0; }
+.system.llm { background:#fbfaf4; }
+.system header { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+.system h3 { font-size:14px; }
+.system .detail { font-size:11px; color:var(--muted); margin:6px 0 0; min-height:32px; }
+.system .text { font-family:Georgia,"Noto Serif",serif; font-size:clamp(19px,1.6vw,25px); line-height:1.38; margin:20px 0 14px; overflow-wrap:anywhere; flex:1; }
+.system .text.empty { color:#9aabb8; font-size:17px; }
+.system .note { font-size:11px; color:#8093a2; margin:0; min-height:16px; }
+.system .phones { font-size:10px; color:var(--muted); word-spacing:2px; margin:8px 0 0; max-height:58px; overflow:hidden; }
+.phase.rescoring { color:#7a5b12; background:#f8f0d8; }
+.reference { padding:14px 30px 16px; margin:0; border-top:1px solid var(--line); }
+.reference p { font-family:Georgia,"Noto Serif",serif; font-size:19px; }
+@media(max-width:1100px) { main.final { width:calc(100% - 32px); }.systems { grid-template-columns:repeat(2,minmax(0,1fr)); }.system:nth-child(3) { border-left:0; }.system:nth-child(n+3) { border-top:1px solid var(--line); } }
+@media(max-width:640px) { .systems { grid-template-columns:1fr; }.system { border-left:0; border-top:1px solid var(--line); }.system:first-child { border-top:0; }.split-choice { width:100%; } }
