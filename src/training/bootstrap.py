@@ -41,38 +41,42 @@ def bootstrap_rate_interval(
 
 
 def paired_rate_difference(
-    errors: Sequence[int], reference_errors: Sequence[Sequence[int]], totals: Sequence[int],
-    *, resamples: int, confidence: float, seed: int,
+    errors: Sequence[int] | Sequence[Sequence[int]], reference_errors: Sequence[int] | Sequence[Sequence[int]],
+    totals: Sequence[int], *, resamples: int, confidence: float, seed: int,
 ) -> dict[str, float | int]:
-    """Intervalo de la diferencia de tasas entre un sistema y la media de otros, frase a frase.
+    """Intervalo de la diferencia de tasas entre dos grupos de sistemas, frase a frase.
 
     Todos se evalúan sobre las mismas frases y comparten totales por frase, así
     que cada remuestreo elige las mismas frases para todos y la incertidumbre
-    común a ellos se cancela. La tasa de referencia es la media de las tasas
-    agregadas de cada sistema de reference_errors (uno o varios). Devuelve
-    también la fracción de remuestreos en que la diferencia es negativa.
+    común a ellos se cancela. Cada lado es un sistema (una fila de errores por
+    frase) o varios, y su tasa es la media de las tasas agregadas de sus
+    sistemas. Devuelve también la fracción de remuestreos en que la diferencia
+    es negativa.
     """
-    error_counts = np.asarray(errors, dtype=np.int64)
+    systems = np.atleast_2d(np.asarray(errors, dtype=np.int64))
     references = np.atleast_2d(np.asarray(reference_errors, dtype=np.int64))
     total_counts = np.asarray(totals, dtype=np.int64)
-    if (error_counts.ndim != 1 or total_counts.shape != error_counts.shape or references.ndim != 2
-            or references.shape[1] != len(error_counts) or not len(error_counts) or not len(references)
-            or (error_counts < 0).any() or (references < 0).any() or (total_counts <= 0).any()):
+    if (total_counts.ndim != 1 or systems.ndim != 2 or references.ndim != 2 or not len(total_counts)
+            or systems.shape[1] != len(total_counts) or references.shape[1] != len(total_counts)
+            or not len(systems) or not len(references)
+            or (systems < 0).any() or (references < 0).any() or (total_counts <= 0).any()):
         raise ValueError("Se necesitan las mismas frases en todos los sistemas, con totales positivos.")
     if type(resamples) is not int or resamples <= 0 or not 0 < confidence < 1:
         raise ValueError("remuestreos debe ser un entero positivo y la confianza estar entre cero y uno.")
     rng = crear_generador_numpy(seed)
+    trials = len(total_counts)
     differences = np.empty(resamples, dtype=np.float64)
     for start in range(0, resamples, 500):
         stop = min(start + 500, resamples)
-        chosen = rng.integers(len(error_counts), size=(stop - start, len(error_counts)))
+        chosen = rng.integers(trials, size=(stop - start, trials))
         denominator = total_counts[chosen].sum(axis=1)
+        system = systems[:, chosen].sum(axis=2).mean(axis=0)
         reference = references[:, chosen].sum(axis=2).mean(axis=0)
-        differences[start:stop] = (error_counts[chosen].sum(axis=1) - reference) / denominator
+        differences[start:stop] = (system - reference) / denominator
     tail = (1 - confidence) / 2
     low, high = np.quantile(differences, [tail, 1 - tail])
     total = total_counts.sum()
-    return {"difference": float((error_counts.sum() - references.sum(axis=1).mean()) / total),
+    return {"difference": float((systems.sum(axis=1).mean() - references.sum(axis=1).mean()) / total),
             "low": float(low), "high": float(high), "negative_fraction": float((differences < 0).mean()),
-            "references": len(references), "trials": len(error_counts), "confidence": confidence,
+            "systems": len(systems), "references": len(references), "trials": trials, "confidence": confidence,
             "resamples": resamples}
