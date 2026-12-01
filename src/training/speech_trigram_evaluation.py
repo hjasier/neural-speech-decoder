@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Iterable
-import re
 from typing import Any
 
 import torch
@@ -11,13 +10,9 @@ import torch
 from src.data.speech import BIN_SECONDS
 from src.inference.speech import OnlineSpeechDecoder
 from src.inference.trigram import TrigramDecoder
+from src.inference.words import word_tokens
 from src.training.metrics import edit_distance
 from src.training.speech_online_evaluation import OnlineTrial, _distribution, _evaluation_exits, _timed
-
-
-def word_tokens(text: str) -> list[str]:
-    """Usa la limpieza inglesa de las etiquetas: minúsculas, apóstrofos y guiones."""
-    return re.sub(r"[^a-zA-Z\- ']", "", text.strip()).replace("--", "").lower().split()
 
 
 def word_error_counts(reference: str, hypothesis: str) -> tuple[int, int]:
