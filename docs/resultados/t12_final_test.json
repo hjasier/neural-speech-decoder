@@ -1,0 +1,583 @@
+{
+  "split": "test",
+  "test_evaluated": true,
+  "frases": 880,
+  "palabras": 5498,
+  "fonemas": 24231,
+  "sistemas": {
+    "replica": {
+      "modelo": "replica",
+      "busqueda": "partida",
+      "ensamblado": false,
+      "reordenado": false,
+      "por_miembro": {
+        "t12_causal_seed0": {
+          "wer": {
+            "rate": 0.2586395052746453,
+            "low": 0.24180720924960766,
+            "high": 0.27570103659999884,
+            "errors": 1422,
+            "total": 5498,
+            "trials": 880,
+            "confidence": 0.95,
+            "resamples": 10000
+          },
+          "per": {
+            "rate": 0.2347406215178903,
+            "low": 0.22510865388917198,
+            "high": 0.24415085734213857,
+            "errors": 5688,
+            "total": 24231,
+            "trials": 880,
+            "confidence": 0.95,
+            "resamples": 10000
+          }
+        },
+        "t12_causal_seed1": {
+          "wer": {
+            "rate": 0.26664241542379047,
+            "low": 0.2502322977669955,
+            "high": 0.28326060800408404,
+            "errors": 1466,
+            "total": 5498,
+            "trials": 880,
+            "confidence": 0.95,
+            "resamples": 10000
+          },
+          "per": {
+            "rate": 0.24022945813214477,
+            "low": 0.23067424612208748,
+            "high": 0.24990864008678407,
+            "errors": 5821,
+            "total": 24231,
+            "trials": 880,
+            "confidence": 0.95,
+            "resamples": 10000
+          }
+        },
+        "t12_causal_seed2": {
+          "wer": {
+            "rate": 0.26973444889050563,
+            "low": 0.253318980983136,
+            "high": 0.2860105684091434,
+            "errors": 1483,
+            "total": 5498,
+            "trials": 880,
+            "confidence": 0.95,
+            "resamples": 10000
+          },
+          "per": {
+            "rate": 0.24377863067970781,
+            "low": 0.23452282233158403,
+            "high": 0.252893028061223,
+            "errors": 5907,
+            "total": 24231,
+            "trials": 880,
+            "confidence": 0.95,
+            "resamples": 10000
+          }
+        },
+        "t12_causal_seed3": {
+          "wer": {
+            "rate": 0.2784648963259367,
+            "low": 0.2616671702299405,
+            "high": 0.2956241507420579,
+            "errors": 1531,
+            "total": 5498,
+            "trials": 880,
+            "confidence": 0.95,
+            "resamples": 10000
+          },
+          "per": {
+            "rate": 0.24786430605422805,
+            "low": 0.23837133503302096,
+            "high": 0.2571559671291573,
+            "errors": 6006,
+            "total": 24231,
+            "trials": 880,
+            "confidence": 0.95,
+            "resamples": 10000
+          }
+        },
+        "t12_causal_seed4": {
+          "wer": {
+            "rate": 0.2728264823572208,
+            "low": 0.2563299441802908,
+            "high": 0.28927002637142,
+            "errors": 1500,
+            "total": 5498,
+            "trials": 880,
+            "confidence": 0.95,
+            "resamples": 10000
+          },
+          "per": {
+            "rate": 0.2483182699847303,
+            "low": 0.23883134545361642,
+            "high": 0.25759194112582495,
+            "errors": 6017,
+            "total": 24231,
+            "trials": 880,
+            "confidence": 0.95,
+            "resamples": 10000
+          }
+        }
+      },
+      "wer": {
+        "media": 0.2692615496544198,
+        "desviacion": 0.007370916831423768
+      },
+      "per": {
+        "media": 0.24298625727374024,
+        "desviacion": 0.005666657427326876
+      }
+    },
+    "pasos_20k": {
+      "modelo": "pasos_20k",
+      "busqueda": "ajustada",
+      "ensamblado": false,
+      "reordenado": false,
+      "por_miembro": {
+        "t12_causal_20k_seed0": {
+          "wer": {
+            "rate": 0.25281920698435795,
+            "low": 0.23679912901469788,
+            "high": 0.2689506261938958,
+            "errors": 1390,
+            "total": 5498,
+            "trials": 880,
+            "confidence": 0.95,
+            "resamples": 10000
+          },
+          "per": {
+            "rate": 0.22347406215178903,
+            "low": 0.21423905447059177,
+            "high": 0.23282195185796153,
+            "errors": 5415,
+            "total": 24231,
+            "trials": 880,
+            "confidence": 0.95,
+            "resamples": 10000
+          }
+        },
+        "t12_causal_20k_seed1": {
+          "wer": {
+            "rate": 0.2486358675882139,
+            "low": 0.23240337192444327,
+            "high": 0.2652841235521783,
+            "errors": 1367,
+            "total": 5498,
+            "trials": 880,
+            "confidence": 0.95,
+            "resamples": 10000
+          },
+          "per": {
+            "rate": 0.22656927076884983,
+            "low": 0.21666008958293131,
+            "high": 0.2363555098761543,
+            "errors": 5490,
+            "total": 24231,
+            "trials": 880,
+            "confidence": 0.95,
+            "resamples": 10000
+          }
+        },
+        "t12_causal_20k_seed2": {
+          "wer": {
+            "rate": 0.2544561658785013,
+            "low": 0.23813830448807546,
+            "high": 0.2709202239854228,
+            "errors": 1399,
+            "total": 5498,
+            "trials": 880,
+            "confidence": 0.95,
+            "resamples": 10000
+          },
+          "per": {
+            "rate": 0.22801370145681152,
+            "low": 0.21860808598498846,
+            "high": 0.2372536836050818,
+            "errors": 5525,
+            "total": 24231,
+            "trials": 880,
+            "confidence": 0.95,
+            "resamples": 10000
+          }
+        },
+        "t12_causal_20k_seed3": {
+          "wer": {
+            "rate": 0.25663877773735905,
+            "low": 0.24092190243346875,
+            "high": 0.2728760187628452,
+            "errors": 1411,
+            "total": 5498,
+            "trials": 880,
+            "confidence": 0.95,
+            "resamples": 10000
+          },
+          "per": {
+            "rate": 0.23201683793487682,
+            "low": 0.222561080543524,
+            "high": 0.24149675804790902,
+            "errors": 5622,
+            "total": 24231,
+            "trials": 880,
+            "confidence": 0.95,
+            "resamples": 10000
+          }
+        },
+        "t12_causal_20k_seed4": {
+          "wer": {
+            "rate": 0.26136777009821754,
+            "low": 0.2448976796708457,
+            "high": 0.2779592964931887,
+            "errors": 1437,
+            "total": 5498,
+            "trials": 880,
+            "confidence": 0.95,
+            "resamples": 10000
+          },
+          "per": {
+            "rate": 0.23090256283273491,
+            "low": 0.22112766287505556,
+            "high": 0.24074005045294872,
+            "errors": 5595,
+            "total": 24231,
+            "trials": 880,
+            "confidence": 0.95,
+            "resamples": 10000
+          }
+        }
+      },
+      "wer": {
+        "media": 0.25478355765732996,
+        "desviacion": 0.004705147371263741
+      },
+      "per": {
+        "media": 0.22819528702901243,
+        "desviacion": 0.003424195531186558
+      }
+    },
+    "ensamblado": {
+      "modelo": "pasos_20k",
+      "busqueda": "ajustada",
+      "ensamblado": true,
+      "reordenado": false,
+      "por_miembro": {
+        "pasos_20k_ensamblado": {
+          "wer": {
+            "rate": 0.23608584939978175,
+            "low": 0.2208977028218052,
+            "high": 0.2514651628875753,
+            "errors": 1298,
+            "total": 5498,
+            "trials": 880,
+            "confidence": 0.95,
+            "resamples": 10000
+          },
+          "per": {
+            "rate": 0.22310263711774173,
+            "low": 0.21403366425550566,
+            "high": 0.23233713457425437,
+            "errors": 5406,
+            "total": 24231,
+            "trials": 880,
+            "confidence": 0.95,
+            "resamples": 10000
+          }
+        }
+      },
+      "wer": {
+        "media": 0.23608584939978175,
+        "desviacion": null
+      },
+      "per": {
+        "media": 0.22310263711774173,
+        "desviacion": null
+      }
+    },
+    "ensamblado_llm": {
+      "modelo": "pasos_20k",
+      "busqueda": "ajustada",
+      "ensamblado": true,
+      "reordenado": true,
+      "por_miembro": {
+        "pasos_20k_ensamblado": {
+          "wer": {
+            "rate": 0.21662422699163333,
+            "low": 0.20130519238060282,
+            "high": 0.23224661074510605,
+            "errors": 1191,
+            "total": 5498,
+            "trials": 880,
+            "confidence": 0.95,
+            "resamples": 10000
+          },
+          "per": {
+            "rate": 0.22310263711774173,
+            "low": 0.21403366425550566,
+            "high": 0.23233713457425437,
+            "errors": 5406,
+            "total": 24231,
+            "trials": 880,
+            "confidence": 0.95,
+            "resamples": 10000
+          }
+        }
+      },
+      "wer": {
+        "media": 0.21662422699163333,
+        "desviacion": null
+      },
+      "per": {
+        "media": 0.22310263711774173,
+        "desviacion": null
+      }
+    }
+  },
+  "comparaciones": [
+    {
+      "sistema": "pasos_20k",
+      "frente_a": "replica",
+      "per": {
+        "difference": -0.014790970244727851,
+        "low": -0.017209517818576242,
+        "high": -0.012355324132162285,
+        "negative_fraction": 1.0,
+        "systems": 5,
+        "references": 5,
+        "trials": 880,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "wer": {
+        "difference": -0.014477991997089875,
+        "low": -0.02036533211831704,
+        "high": -0.008762694375232333,
+        "negative_fraction": 1.0,
+        "systems": 5,
+        "references": 5,
+        "trials": 880,
+        "confidence": 0.95,
+        "resamples": 10000
+      }
+    },
+    {
+      "sistema": "ensamblado",
+      "frente_a": "pasos_20k",
+      "per": {
+        "difference": -0.005092649911270671,
+        "low": -0.007988501827886086,
+        "high": -0.0021858552287994655,
+        "negative_fraction": 0.9998,
+        "systems": 1,
+        "references": 5,
+        "trials": 880,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "wer": {
+        "difference": -0.01869770825754819,
+        "low": -0.025571142579350524,
+        "high": -0.011961324192505509,
+        "negative_fraction": 1.0,
+        "systems": 1,
+        "references": 5,
+        "trials": 880,
+        "confidence": 0.95,
+        "resamples": 10000
+      }
+    },
+    {
+      "sistema": "ensamblado_llm",
+      "frente_a": "ensamblado",
+      "per": {
+        "difference": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "negative_fraction": 0.0,
+        "systems": 1,
+        "references": 1,
+        "trials": 880,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "wer": {
+        "difference": -0.01946162240814842,
+        "low": -0.027091067692515354,
+        "high": -0.01188273919164634,
+        "negative_fraction": 1.0,
+        "systems": 1,
+        "references": 1,
+        "trials": 880,
+        "confidence": 0.95,
+        "resamples": 10000
+      }
+    },
+    {
+      "sistema": "ensamblado_llm",
+      "frente_a": "replica",
+      "per": {
+        "difference": -0.01988362015599852,
+        "low": -0.02339819877062804,
+        "high": -0.016208410759183327,
+        "negative_fraction": 1.0,
+        "systems": 1,
+        "references": 5,
+        "trials": 880,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "wer": {
+        "difference": -0.052637322662786486,
+        "low": -0.061599427208065625,
+        "high": -0.04377331292301147,
+        "negative_fraction": 1.0,
+        "systems": 1,
+        "references": 5,
+        "trials": 880,
+        "confidence": 0.95,
+        "resamples": 10000
+      }
+    }
+  ],
+  "bootstrap": {
+    "remuestreos": 10000,
+    "confianza": 0.95,
+    "semilla": 20261202
+  },
+  "config": {
+    "split": "test",
+    "evaluacion": "configs/entrenos_online/speech_online_evaluacion.yaml",
+    "lenguaje": "configs/entrenos_online/speech_trigrama.yaml",
+    "busquedas": {
+      "partida": {},
+      "ajustada": {
+        "blank_penalty": 2.70805020110221
+      }
+    },
+    "modelos": {
+      "replica": {
+        "plan": "configs/final/cola_replica.yaml",
+        "variante": "t12_causal",
+        "semillas": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "pasos_20k": {
+        "plan": "configs/final/cola_fase2.yaml",
+        "variante": "t12_causal_20k",
+        "semillas": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    "sistemas": [
+      {
+        "nombre": "replica",
+        "modelo": "replica",
+        "busqueda": "partida",
+        "ensamblado": false,
+        "reordenamiento": null
+      },
+      {
+        "nombre": "pasos_20k",
+        "modelo": "pasos_20k",
+        "busqueda": "ajustada",
+        "ensamblado": false,
+        "reordenamiento": null
+      },
+      {
+        "nombre": "ensamblado",
+        "modelo": "pasos_20k",
+        "busqueda": "ajustada",
+        "ensamblado": true,
+        "reordenamiento": null
+      },
+      {
+        "nombre": "ensamblado_llm",
+        "modelo": "pasos_20k",
+        "busqueda": "ajustada",
+        "ensamblado": true,
+        "reordenamiento": {
+          "perfil": "configs/final/reordenamiento_llm_ensamblado.yaml",
+          "pesos": "docs/resultados/lineaA_reordenamiento_ensamblado.json"
+        }
+      }
+    ],
+    "comparaciones": [
+      [
+        "pasos_20k",
+        "replica"
+      ],
+      [
+        "ensamblado",
+        "pasos_20k"
+      ],
+      [
+        "ensamblado_llm",
+        "ensamblado"
+      ],
+      [
+        "ensamblado_llm",
+        "replica"
+      ]
+    ],
+    "bootstrap": {
+      "remuestreos": 10000,
+      "confianza": 0.95,
+      "semilla": 20261202
+    },
+    "salida": "runs/final/test",
+    "tabla": "docs/resultados/t12_final_test",
+    "wandb": {
+      "proyecto": "tiiac-2026",
+      "entidad": null,
+      "modo": "online",
+      "directorio": "runs/tracking"
+    }
+  },
+  "config_sha256": "848ad04754f4b7abf8f603cb11c0c52988455ff205aafdb472cc6f4ef6694f59",
+  "firma": "a3cfe4c987f00573813a0433229df7479a5502fe2eaea5eaa4c32354e2b0c014",
+  "results_sha256": "3dfcdd5598e515444b0977c75ca436d71b25acf66e25c13b2e58c09d6ce9d365",
+  "checkpoints": {
+    "replica": {
+      "t12_causal_seed0": "checkpoints/final/t12_causal/t12_causal/seed0/ddmfz9oq/mejor_val.pt",
+      "t12_causal_seed1": "checkpoints/final/t12_causal/t12_causal/seed1/a52ft9pz/mejor_val.pt",
+      "t12_causal_seed2": "checkpoints/final/t12_causal/t12_causal/seed2/boetvrq2/mejor_val.pt",
+      "t12_causal_seed3": "checkpoints/final/t12_causal/t12_causal/seed3/c0mu8nug/mejor_val.pt",
+      "t12_causal_seed4": "checkpoints/final/t12_causal/t12_causal/seed4/sy2g8c02/mejor_val.pt"
+    },
+    "pasos_20k": {
+      "t12_causal_20k_seed0": "checkpoints/final/t12_causal/t12_causal_20k/seed0/qxext9th/mejor_val.pt",
+      "t12_causal_20k_seed1": "checkpoints/final/t12_causal/t12_causal_20k/seed1/bn2e7fpn/mejor_val.pt",
+      "t12_causal_20k_seed2": "checkpoints/final/t12_causal/t12_causal_20k/seed2/lsjuhfl2/mejor_val.pt",
+      "t12_causal_20k_seed3": "checkpoints/final/t12_causal/t12_causal_20k/seed3/und4h7d0/mejor_val.pt",
+      "t12_causal_20k_seed4": "checkpoints/final/t12_causal/t12_causal_20k/seed4/ig6ap6dq/mejor_val.pt"
+    }
+  },
+  "reordenamiento": {
+    "ensamblado_llm": {
+      "weights": {
+        "ngrama": 0.5,
+        "llm": 0.75,
+        "condicionada": 0.25,
+        "palabras": -1.0
+      },
+      "nbest": 100,
+      "profile_sha256": "bafafbeb6a38d6611f38290df1f19dbf108dcf5632c0a4f2c32a7d41719c86fe",
+      "adapter": {
+        "adapter_config.json": "0bd2529c931e569a5028663979b366799fe4671986ad8d90a20fc9d5b6aba095",
+        "adapter_model.safetensors": "9cb17e8765f6b4327a0843823627928c3fb65019c3a954184a6ef59ae224df34"
+      }
+    }
+  },
+  "wandb_run_id": "ecvslfji"
+}

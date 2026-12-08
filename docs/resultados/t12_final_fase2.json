@@ -1,0 +1,1547 @@
+{
+  "scope": "cifras observadas en val; sin interpretación estadística ni uso de test",
+  "split": "val",
+  "protocolo": "t12_bloques_v2",
+  "confianza": "95 %",
+  "busqueda_trigrama": {
+    "max_active": 7000,
+    "min_active": 200,
+    "beam": 18.0,
+    "lattice_beam": 8.0,
+    "acoustic_scale": 0.8,
+    "blank_skip_threshold": 1.0,
+    "blank_penalty": 0.6931471805599453,
+    "length_penalty": 0.0,
+    "nbest": 1
+  },
+  "sources_sha256": {
+    "configs/final/referencia_fase2.yaml": "40b3a2c059205f99d9598afc683547487042520d6e455aee35c8cda3f58d5d38",
+    "configs/final/cola_fase2.yaml": "01e21613100615deec0c1ded6b4d32acd6ee2526915cb2be2a856a29fe07dc72"
+  },
+  "sin_entrenar": [],
+  "variantes": [
+    {
+      "variante": "t12_causal_mascara",
+      "normalizacion": "rodante",
+      "suavizado": "causal",
+      "unidades": 512,
+      "kernel": 14,
+      "semillas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "semillas_con_trigrama": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "per_val": {
+        "n": 5,
+        "media": 0.2572983014861996,
+        "desviacion": 0.0022580279454153585,
+        "min": 0.2547012435547467,
+        "max": 0.26025553533515317
+      },
+      "wer": {
+        "n": 5,
+        "media": 0.29932637251599864,
+        "desviacion": 0.005404260194632349,
+        "min": 0.29496463455708993,
+        "max": 0.30843718423711686
+      },
+      "per_bloques": {
+        "n": 5,
+        "media": 0.2572907188353048,
+        "desviacion": 0.0022747399775911122,
+        "min": 0.2546822869275099,
+        "max": 0.26027449196239005
+      }
+    },
+    {
+      "variante": "t12_causal_layernorm",
+      "normalizacion": "rodante",
+      "suavizado": "causal",
+      "unidades": 512,
+      "kernel": 14,
+      "semillas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "semillas_con_trigrama": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "per_val": {
+        "n": 5,
+        "media": 0.25985365483773126,
+        "desviacion": 0.004522107301326678,
+        "min": 0.25557324840764334,
+        "max": 0.26565817409766457
+      },
+      "wer": {
+        "n": 5,
+        "media": 0.28891882788817785,
+        "desviacion": 0.009214487787193148,
+        "min": 0.27812394745705626,
+        "max": 0.30186931626810376
+      },
+      "per_bloques": {
+        "n": 5,
+        "media": 0.25985744616317863,
+        "desviacion": 0.004543287040819299,
+        "min": 0.25557324840764334,
+        "max": 0.2656960873521383
+      }
+    },
+    {
+      "variante": "t12_causal_20k",
+      "normalizacion": "rodante",
+      "suavizado": "causal",
+      "unidades": 512,
+      "kernel": 14,
+      "semillas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "semillas_con_trigrama": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "per_val": {
+        "n": 5,
+        "media": 0.2343683651804671,
+        "desviacion": 0.0033284026452744253,
+        "min": 0.22863588110403396,
+        "max": 0.23650288140734
+      },
+      "wer": {
+        "n": 5,
+        "media": 0.26987201077803974,
+        "desviacion": 0.003893896810297022,
+        "min": 0.26397777029302794,
+        "max": 0.2741663859885483
+      },
+      "per_bloques": {
+        "n": 5,
+        "media": 0.23435699120412495,
+        "desviacion": 0.0033098021439633123,
+        "min": 0.22865483773127085,
+        "max": 0.23650288140734
+      }
+    }
+  ],
+  "trabajos": [
+    {
+      "trabajo": "t12_causal_mascara_seed0",
+      "variante": "t12_causal_mascara",
+      "seed": 0,
+      "normalizacion": "rodante",
+      "suavizado": "causal",
+      "unidades": 512,
+      "kernel": 14,
+      "run_id": "018azkme",
+      "resultado_sha256": "bb143cd463a59a1b3822b2a497699dedbc546fab2efe6be7c1e3b1e42f924464",
+      "paso_seleccionado": 9701,
+      "pasos": 10001,
+      "per_val": 0.2547012435547467,
+      "errores_fonemas": 13436,
+      "fonemas": 52752,
+      "frases": 1900,
+      "ctc_val": 25.56851283023232,
+      "segundos_entrenamiento": 334.2994439294562,
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "trigrama": {
+        "wandb_run_id": "gj3b0dxh",
+        "checkpoint_sha256": "a0fee792443e2db39db8591a54a7d7a2b5917cb8cae44eeb05abc0654ce2de0f",
+        "predicciones_sha256": "6653c07ebe8efd41ad06a1da1d1489b6ac4eaa10997f6c6d30708af41f11eebf",
+        "metricas_sha256": "764d7e2fb9ca9e2727463d981094915e2c5101e07416055eaba208b9edc8cab7",
+        "resumen_sha256": "cea58adf37070e0bb8b4a089dcfe86a614f772f3ff9d7f0126796a90c9c6e9c6",
+        "busqueda": {
+          "max_active": 7000,
+          "min_active": 200,
+          "beam": 18.0,
+          "lattice_beam": 8.0,
+          "acoustic_scale": 0.8,
+          "blank_skip_threshold": 1.0,
+          "blank_penalty": 0.6931471805599453,
+          "length_penalty": 0.0,
+          "nbest": 1
+        },
+        "rtf": 0.042874105097798244,
+        "wer": 0.29496463455708993,
+        "per": 0.2546822869275099,
+        "frases": 1900,
+        "errores_palabras": 3503,
+        "palabras": 11876,
+        "intervalos": {
+          "global": {
+            "per": {
+              "rate": 0.2546822869275099,
+              "low": 0.24844818982954045,
+              "high": 0.2608538334211038,
+              "trials": 1900
+            },
+            "wer": {
+              "rate": 0.29496463455708993,
+              "low": 0.28346384404850694,
+              "high": 0.30646801595215717,
+              "trials": 1900
+            }
+          },
+          "vocalizada": {
+            "per": {
+              "rate": 0.2556502147433641,
+              "low": 0.24859029283941572,
+              "high": 0.2625925383188515,
+              "trials": 1500
+            },
+            "wer": {
+              "rate": 0.29498741610738255,
+              "low": 0.28196969530889154,
+              "high": 0.3078279038599838,
+              "trials": 1500
+            }
+          },
+          "silenciosa": {
+            "per": {
+              "rate": 0.25061618850438727,
+              "low": 0.2374088728041405,
+              "high": 0.2640568333616251,
+              "trials": 400
+            },
+            "wer": {
+              "rate": 0.2948717948717949,
+              "low": 0.2705727950032336,
+              "high": 0.32008547008547006,
+              "trials": 400
+            }
+          }
+        },
+        "bootstrap": {
+          "remuestreos": 10000,
+          "confianza": 0.95,
+          "seed": 0
+        }
+      }
+    },
+    {
+      "trabajo": "t12_causal_mascara_seed1",
+      "variante": "t12_causal_mascara",
+      "seed": 1,
+      "normalizacion": "rodante",
+      "suavizado": "causal",
+      "unidades": 512,
+      "kernel": 14,
+      "run_id": "my7cxyd9",
+      "resultado_sha256": "8ed1eab66e4b4944f4e0e4c7633911b952fdd9197bc6c89a9a7aa09ac6145d01",
+      "paso_seleccionado": 9951,
+      "pasos": 10001,
+      "per_val": 0.26025553533515317,
+      "errores_fonemas": 13729,
+      "fonemas": 52752,
+      "frases": 1900,
+      "ctc_val": 25.962964349043997,
+      "segundos_entrenamiento": 345.10063542658463,
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "trigrama": {
+        "wandb_run_id": "chz3nor1",
+        "checkpoint_sha256": "6bad59534a0c7fc4ef5e6bb4723e2d0282b3e23546845618d489a512b12964a9",
+        "predicciones_sha256": "cf0855f4e9a71542211aa4a35e162c42118a7637ebd949f0c53d7f92242f8c36",
+        "metricas_sha256": "09aa7c6ab191d4c7ef8905b1251d007869f3a1df9235b9b9b072e1f539b45a38",
+        "resumen_sha256": "12ef591e64fa2d47b4748610a1b2f7d61b4980764c056cf7eeb41e71a069eeab",
+        "busqueda": {
+          "max_active": 7000,
+          "min_active": 200,
+          "beam": 18.0,
+          "lattice_beam": 8.0,
+          "acoustic_scale": 0.8,
+          "blank_skip_threshold": 1.0,
+          "blank_penalty": 0.6931471805599453,
+          "length_penalty": 0.0,
+          "nbest": 1
+        },
+        "rtf": 0.04329583822380272,
+        "wer": 0.30843718423711686,
+        "per": 0.26027449196239005,
+        "frases": 1900,
+        "errores_palabras": 3663,
+        "palabras": 11876,
+        "intervalos": {
+          "global": {
+            "per": {
+              "rate": 0.26027449196239005,
+              "low": 0.25395715637910615,
+              "high": 0.2664812413074684,
+              "trials": 1900
+            },
+            "wer": {
+              "rate": 0.30843718423711686,
+              "low": 0.29671074519208684,
+              "high": 0.32011042282077357,
+              "trials": 1900
+            }
+          },
+          "vocalizada": {
+            "per": {
+              "rate": 0.2609777277101082,
+              "low": 0.25393263979115044,
+              "high": 0.26800612366899856,
+              "trials": 1500
+            },
+            "wer": {
+              "rate": 0.30935402684563756,
+              "low": 0.2960735268130704,
+              "high": 0.3225337129140105,
+              "trials": 1500
+            }
+          },
+          "silenciosa": {
+            "per": {
+              "rate": 0.2573203194321207,
+              "low": 0.24411041867823965,
+              "high": 0.27086685840968844,
+              "trials": 400
+            },
+            "wer": {
+              "rate": 0.30470085470085473,
+              "low": 0.28009893287658744,
+              "high": 0.3296143287242512,
+              "trials": 400
+            }
+          }
+        },
+        "bootstrap": {
+          "remuestreos": 10000,
+          "confianza": 0.95,
+          "seed": 0
+        }
+      }
+    },
+    {
+      "trabajo": "t12_causal_mascara_seed2",
+      "variante": "t12_causal_mascara",
+      "seed": 2,
+      "normalizacion": "rodante",
+      "suavizado": "causal",
+      "unidades": 512,
+      "kernel": 14,
+      "run_id": "z40rpcsq",
+      "resultado_sha256": "8dd6d0d381f914345d09d4358763f7fbdf4b153bcaf521095773dcc1a71ce140",
+      "paso_seleccionado": 9801,
+      "pasos": 10001,
+      "per_val": 0.2589664846830452,
+      "errores_fonemas": 13661,
+      "fonemas": 52752,
+      "frases": 1900,
+      "ctc_val": 25.682167197779606,
+      "segundos_entrenamiento": 343.2512272002641,
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "trigrama": {
+        "wandb_run_id": "kh4bszqq",
+        "checkpoint_sha256": "96f1c71a210372065aa7c3ef96c989a807fc28c6d1ae373f39a0902107d2b2c4",
+        "predicciones_sha256": "6535f9a7206f29bed90680b6c716e3bf187cf8535225e08d2e6b2e240ff3a6ca",
+        "metricas_sha256": "30dcfb5180a0519dd527a8eede63d673d6b30ae086ad7ed2b88d10b678609773",
+        "resumen_sha256": "d40ca335262d4c3bb8d54b24afd929db3f8942ca26de305e078ba7657c948420",
+        "busqueda": {
+          "max_active": 7000,
+          "min_active": 200,
+          "beam": 18.0,
+          "lattice_beam": 8.0,
+          "acoustic_scale": 0.8,
+          "blank_skip_threshold": 1.0,
+          "blank_penalty": 0.6931471805599453,
+          "length_penalty": 0.0,
+          "nbest": 1
+        },
+        "rtf": 0.04334745633786667,
+        "wer": 0.2997642303805995,
+        "per": 0.2589664846830452,
+        "frases": 1900,
+        "errores_palabras": 3560,
+        "palabras": 11876,
+        "intervalos": {
+          "global": {
+            "per": {
+              "rate": 0.2589664846830452,
+              "low": 0.252680499625833,
+              "high": 0.2652161171551057,
+              "trials": 1900
+            },
+            "wer": {
+              "rate": 0.2997642303805995,
+              "low": 0.2881684037601962,
+              "high": 0.31171827813766495,
+              "trials": 1900
+            }
+          },
+          "vocalizada": {
+            "per": {
+              "rate": 0.2587246825787979,
+              "low": 0.2515655423668395,
+              "high": 0.265807443510862,
+              "trials": 1500
+            },
+            "wer": {
+              "rate": 0.2996015100671141,
+              "low": 0.2862119256025345,
+              "high": 0.31280991760396515,
+              "trials": 1500
+            }
+          },
+          "silenciosa": {
+            "per": {
+              "rate": 0.25998225377107365,
+              "low": 0.24652604503977077,
+              "high": 0.2734403852142052,
+              "trials": 400
+            },
+            "wer": {
+              "rate": 0.3004273504273504,
+              "low": 0.2751299826689775,
+              "high": 0.3269249889527176,
+              "trials": 400
+            }
+          }
+        },
+        "bootstrap": {
+          "remuestreos": 10000,
+          "confianza": 0.95,
+          "seed": 0
+        }
+      }
+    },
+    {
+      "trabajo": "t12_causal_mascara_seed3",
+      "variante": "t12_causal_mascara",
+      "seed": 3,
+      "normalizacion": "rodante",
+      "suavizado": "causal",
+      "unidades": 512,
+      "kernel": 14,
+      "run_id": "awrity3u",
+      "resultado_sha256": "43f3f199b6aae18b29d3bbbeb0750a9e908a2b582d5144d5d19ea1a3966d921d",
+      "paso_seleccionado": 9801,
+      "pasos": 10001,
+      "per_val": 0.25646420988777674,
+      "errores_fonemas": 13529,
+      "fonemas": 52752,
+      "frases": 1900,
+      "ctc_val": 25.558385491622122,
+      "segundos_entrenamiento": 344.121251223376,
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "trigrama": {
+        "wandb_run_id": "2nkb7gu9",
+        "checkpoint_sha256": "0b046fd9048bf2b58bccd55f03cd730d81922091def2a1fc812417b7aabd8b52",
+        "predicciones_sha256": "1dfd94f1e45e1427137242b30b16fc811614f734bb132d801c0196b6630fcfc1",
+        "metricas_sha256": "68792e12872eb505c4c008f71aa53f1de218d232193326807a1217101a25a7e1",
+        "resumen_sha256": "cd341a72873a4cd56d464e5b9d996aa1dafb1c48700e6e88b6734426783f5db9",
+        "busqueda": {
+          "max_active": 7000,
+          "min_active": 200,
+          "beam": 18.0,
+          "lattice_beam": 8.0,
+          "acoustic_scale": 0.8,
+          "blank_skip_threshold": 1.0,
+          "blank_penalty": 0.6931471805599453,
+          "length_penalty": 0.0,
+          "nbest": 1
+        },
+        "rtf": 0.04347364150140336,
+        "wer": 0.297490737622095,
+        "per": 0.25646420988777674,
+        "frases": 1900,
+        "errores_palabras": 3533,
+        "palabras": 11876,
+        "intervalos": {
+          "global": {
+            "per": {
+              "rate": 0.25646420988777674,
+              "low": 0.2501779524509008,
+              "high": 0.26257370638601674,
+              "trials": 1900
+            },
+            "wer": {
+              "rate": 0.297490737622095,
+              "low": 0.2858221161320827,
+              "high": 0.3090956302421582,
+              "trials": 1900
+            }
+          },
+          "vocalizada": {
+            "per": {
+              "rate": 0.25637776056701633,
+              "low": 0.24935477283021174,
+              "high": 0.2632536681640734,
+              "trials": 1500
+            },
+            "wer": {
+              "rate": 0.2976090604026846,
+              "low": 0.28431785849536445,
+              "high": 0.3104175042740345,
+              "trials": 1500
+            }
+          },
+          "silenciosa": {
+            "per": {
+              "rate": 0.2568273686286109,
+              "low": 0.243589678852757,
+              "high": 0.2702068564046172,
+              "trials": 400
+            },
+            "wer": {
+              "rate": 0.297008547008547,
+              "low": 0.2717662397894956,
+              "high": 0.3230837269479805,
+              "trials": 400
+            }
+          }
+        },
+        "bootstrap": {
+          "remuestreos": 10000,
+          "confianza": 0.95,
+          "seed": 0
+        }
+      }
+    },
+    {
+      "trabajo": "t12_causal_mascara_seed4",
+      "variante": "t12_causal_mascara",
+      "seed": 4,
+      "normalizacion": "rodante",
+      "suavizado": "causal",
+      "unidades": 512,
+      "kernel": 14,
+      "run_id": "uhkqn0uf",
+      "resultado_sha256": "57d18b0c0d11261534a1b2e45fb7f783dc51ab8c858b5efd62c5a75039e81fa8",
+      "paso_seleccionado": 9851,
+      "pasos": 10001,
+      "per_val": 0.25610403397027603,
+      "errores_fonemas": 13510,
+      "fonemas": 52752,
+      "frases": 1900,
+      "ctc_val": 25.715035143400492,
+      "segundos_entrenamiento": 344.5917740147561,
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "trigrama": {
+        "wandb_run_id": "l37i7bm2",
+        "checkpoint_sha256": "e93ea7ce402ac19cc6336ba5764b9f43f085db536ed012e15a74a2e832b8e4fb",
+        "predicciones_sha256": "348d401688a6ad77922d7c53144e49eda2e20de7c4d47b04e13eb10259254ddc",
+        "metricas_sha256": "adcaa4b37cfb279932cb7b8cbb54c10fe42881fa5ae609ec9fa9bb76f1eb0784",
+        "resumen_sha256": "6d42c123bd9c7fc61ee4efdd9cf2773f9e28d075f9a6bdee54bb42bfd1b0e270",
+        "busqueda": {
+          "max_active": 7000,
+          "min_active": 200,
+          "beam": 18.0,
+          "lattice_beam": 8.0,
+          "acoustic_scale": 0.8,
+          "blank_skip_threshold": 1.0,
+          "blank_penalty": 0.6931471805599453,
+          "length_penalty": 0.0,
+          "nbest": 1
+        },
+        "rtf": 0.043179081975252796,
+        "wer": 0.29597507578309196,
+        "per": 0.25606612071580226,
+        "frases": 1900,
+        "errores_palabras": 3515,
+        "palabras": 11876,
+        "intervalos": {
+          "global": {
+            "per": {
+              "rate": 0.25606612071580226,
+              "low": 0.24989636883913952,
+              "high": 0.26204022851925235,
+              "trials": 1900
+            },
+            "wer": {
+              "rate": 0.29597507578309196,
+              "low": 0.28434525154190077,
+              "high": 0.3075902168442252,
+              "trials": 1900
+            }
+          },
+          "vocalizada": {
+            "per": {
+              "rate": 0.25619000680607384,
+              "low": 0.2493249984417078,
+              "high": 0.26301515007205106,
+              "trials": 1500
+            },
+            "wer": {
+              "rate": 0.2986577181208054,
+              "low": 0.28541483187954786,
+              "high": 0.31183824569812474,
+              "trials": 1500
+            }
+          },
+          "silenciosa": {
+            "per": {
+              "rate": 0.25554569653948533,
+              "low": 0.24253911032272502,
+              "high": 0.2687572171323897,
+              "trials": 400
+            },
+            "wer": {
+              "rate": 0.28504273504273503,
+              "low": 0.25955440828290355,
+              "high": 0.3109211376402513,
+              "trials": 400
+            }
+          }
+        },
+        "bootstrap": {
+          "remuestreos": 10000,
+          "confianza": 0.95,
+          "seed": 0
+        }
+      }
+    },
+    {
+      "trabajo": "t12_causal_layernorm_seed0",
+      "variante": "t12_causal_layernorm",
+      "seed": 0,
+      "normalizacion": "rodante",
+      "suavizado": "causal",
+      "unidades": 512,
+      "kernel": 14,
+      "run_id": "ojkzcn7m",
+      "resultado_sha256": "c3658095065c10283ce2ada4180cd79a4bce17166783add5c67343ca693aa737",
+      "paso_seleccionado": 9401,
+      "pasos": 10001,
+      "per_val": 0.2575068243858053,
+      "errores_fonemas": 13584,
+      "fonemas": 52752,
+      "frases": 1900,
+      "ctc_val": 25.878174695466694,
+      "segundos_entrenamiento": 352.1562711552251,
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "trigrama": {
+        "wandb_run_id": "84qov4qv",
+        "checkpoint_sha256": "d4871c6a0f4a5d8ef467979a6d39b6b7b805dc61b80d2a7bb8c0ac2267016250",
+        "predicciones_sha256": "650fabc56294cfa6499d22f1193ee8968371d1ab80c5d6208c6a01559ebd95e0",
+        "metricas_sha256": "a7dc5cc3fe4fac1686158d97207a627c8cabf8f076703b1994fee95fb97b1cfa",
+        "resumen_sha256": "ca394008c1a80bb48884363678c80977a4624f46c1d1e65cffaf347d4cfdbdef",
+        "busqueda": {
+          "max_active": 7000,
+          "min_active": 200,
+          "beam": 18.0,
+          "lattice_beam": 8.0,
+          "acoustic_scale": 0.8,
+          "blank_skip_threshold": 1.0,
+          "blank_penalty": 0.6931471805599453,
+          "length_penalty": 0.0,
+          "nbest": 1
+        },
+        "rtf": 0.04261360305771636,
+        "wer": 0.2885651734590771,
+        "per": 0.2574689111313315,
+        "frases": 1900,
+        "errores_palabras": 3427,
+        "palabras": 11876,
+        "intervalos": {
+          "global": {
+            "per": {
+              "rate": 0.2574689111313315,
+              "low": 0.25105116767530544,
+              "high": 0.2637310132895529,
+              "trials": 1900
+            },
+            "wer": {
+              "rate": 0.2885651734590771,
+              "low": 0.27687318689862256,
+              "high": 0.30019238072637283,
+              "trials": 1900
+            }
+          },
+          "vocalizada": {
+            "per": {
+              "rate": 0.2585369288178554,
+              "low": 0.2514003875629017,
+              "high": 0.2657347742618408,
+              "trials": 1500
+            },
+            "wer": {
+              "rate": 0.28859060402684567,
+              "low": 0.2753472583599415,
+              "high": 0.30160578189319553,
+              "trials": 1500
+            }
+          },
+          "silenciosa": {
+            "per": {
+              "rate": 0.25298235236123434,
+              "low": 0.24029711733652304,
+              "high": 0.2659692008136826,
+              "trials": 400
+            },
+            "wer": {
+              "rate": 0.28846153846153844,
+              "low": 0.26308963902195787,
+              "high": 0.31446868642113734,
+              "trials": 400
+            }
+          }
+        },
+        "bootstrap": {
+          "remuestreos": 10000,
+          "confianza": 0.95,
+          "seed": 0
+        }
+      }
+    },
+    {
+      "trabajo": "t12_causal_layernorm_seed1",
+      "variante": "t12_causal_layernorm",
+      "seed": 1,
+      "normalizacion": "rodante",
+      "suavizado": "causal",
+      "unidades": 512,
+      "kernel": 14,
+      "run_id": "ngl532kt",
+      "resultado_sha256": "a5e1701cd36ddc07ad9d562e6f35f088bc6fe6fbf691d1db79724feb33be3a93",
+      "paso_seleccionado": 9751,
+      "pasos": 10001,
+      "per_val": 0.26565817409766457,
+      "errores_fonemas": 14014,
+      "fonemas": 52752,
+      "frases": 1900,
+      "ctc_val": 26.595033665707238,
+      "segundos_entrenamiento": 353.7175467500929,
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "trigrama": {
+        "wandb_run_id": "e8zom0m8",
+        "checkpoint_sha256": "813c52f5a4855d4d3c426d535e408ead3d4d2508d6f3f1e95f6b68471d227423",
+        "predicciones_sha256": "c333489a38053d3e6bedf624ddcf2882e3d2ae6a1c946399913ed452095af621",
+        "metricas_sha256": "bba344cc129c5f4ece17df465c45bb9b036cd8fc361147f438776b20be5523ad",
+        "resumen_sha256": "17beb1f902e7940e91a28f07e377374dd3b4d78613a1c4af4a7ec286b3c276be",
+        "busqueda": {
+          "max_active": 7000,
+          "min_active": 200,
+          "beam": 18.0,
+          "lattice_beam": 8.0,
+          "acoustic_scale": 0.8,
+          "blank_skip_threshold": 1.0,
+          "blank_penalty": 0.6931471805599453,
+          "length_penalty": 0.0,
+          "nbest": 1
+        },
+        "rtf": 0.044030104775681915,
+        "wer": 0.30186931626810376,
+        "per": 0.2656960873521383,
+        "frases": 1900,
+        "errores_palabras": 3585,
+        "palabras": 11876,
+        "intervalos": {
+          "global": {
+            "per": {
+              "rate": 0.2656960873521383,
+              "low": 0.2591779523806884,
+              "high": 0.2720375493992805,
+              "trials": 1900
+            },
+            "wer": {
+              "rate": 0.30186931626810376,
+              "low": 0.2901884052754737,
+              "high": 0.31362631019111104,
+              "trials": 1900
+            }
+          },
+          "vocalizada": {
+            "per": {
+              "rate": 0.266727686638973,
+              "low": 0.25955713352608534,
+              "high": 0.2738983044508827,
+              "trials": 1500
+            },
+            "wer": {
+              "rate": 0.303376677852349,
+              "low": 0.28998793811476264,
+              "high": 0.31659967307583803,
+              "trials": 1500
+            }
+          },
+          "silenciosa": {
+            "per": {
+              "rate": 0.2613625160209011,
+              "low": 0.24809390016123625,
+              "high": 0.27468290823810554,
+              "trials": 400
+            },
+            "wer": {
+              "rate": 0.29572649572649573,
+              "low": 0.2706324902255752,
+              "high": 0.3209506278649421,
+              "trials": 400
+            }
+          }
+        },
+        "bootstrap": {
+          "remuestreos": 10000,
+          "confianza": 0.95,
+          "seed": 0
+        }
+      }
+    },
+    {
+      "trabajo": "t12_causal_layernorm_seed2",
+      "variante": "t12_causal_layernorm",
+      "seed": 2,
+      "normalizacion": "rodante",
+      "suavizado": "causal",
+      "unidades": 512,
+      "kernel": 14,
+      "run_id": "jsjw57n2",
+      "resultado_sha256": "9ab00f82b0ff11f874f3bd9aaab6175be02fb999de243a5cc7750a5b289a3dcc",
+      "paso_seleccionado": 9901,
+      "pasos": 10001,
+      "per_val": 0.26372459811950255,
+      "errores_fonemas": 13912,
+      "fonemas": 52752,
+      "frases": 1900,
+      "ctc_val": 26.561652446546052,
+      "segundos_entrenamiento": 352.2295239479281,
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "trigrama": {
+        "wandb_run_id": "ork946h7",
+        "checkpoint_sha256": "2a7f35f9020f572d7780d4473c126c05482492578b21dbecbea3a493f3dade92",
+        "predicciones_sha256": "5dbbc03604a075367814a0b816522c5f1a052abfdc6631b21170d73852a54622",
+        "metricas_sha256": "3713f4d68683d3579bffeaadbe53fc26f6212a6d447b10b13dc8fdb2c30071f2",
+        "resumen_sha256": "7edcf6689cfbae3fa1c077ef209d55c1ec0164a92965a747a2e9d76f7562bc27",
+        "busqueda": {
+          "max_active": 7000,
+          "min_active": 200,
+          "beam": 18.0,
+          "lattice_beam": 8.0,
+          "acoustic_scale": 0.8,
+          "blank_skip_threshold": 1.0,
+          "blank_penalty": 0.6931471805599453,
+          "length_penalty": 0.0,
+          "nbest": 1
+        },
+        "rtf": 0.04377227917635979,
+        "wer": 0.2931963624115864,
+        "per": 0.26374355474673944,
+        "frases": 1900,
+        "errores_palabras": 3482,
+        "palabras": 11876,
+        "intervalos": {
+          "global": {
+            "per": {
+              "rate": 0.26374355474673944,
+              "low": 0.25742779684903333,
+              "high": 0.26993184914317137,
+              "trials": 1900
+            },
+            "wer": {
+              "rate": 0.2931963624115864,
+              "low": 0.2818894718496436,
+              "high": 0.30449980246017916,
+              "trials": 1900
+            }
+          },
+          "vocalizada": {
+            "per": {
+              "rate": 0.2641695416461311,
+              "low": 0.25712267764098296,
+              "high": 0.27123540648690964,
+              "trials": 1500
+            },
+            "wer": {
+              "rate": 0.29603607382550334,
+              "low": 0.2827721027156052,
+              "high": 0.309112395922037,
+              "trials": 1500
+            }
+          },
+          "silenciosa": {
+            "per": {
+              "rate": 0.26195405698511287,
+              "low": 0.24882319973220204,
+              "high": 0.2753784836865785,
+              "trials": 400
+            },
+            "wer": {
+              "rate": 0.2816239316239316,
+              "low": 0.25805016748740267,
+              "high": 0.306089013241917,
+              "trials": 400
+            }
+          }
+        },
+        "bootstrap": {
+          "remuestreos": 10000,
+          "confianza": 0.95,
+          "seed": 0
+        }
+      }
+    },
+    {
+      "trabajo": "t12_causal_layernorm_seed3",
+      "variante": "t12_causal_layernorm",
+      "seed": 3,
+      "normalizacion": "rodante",
+      "suavizado": "causal",
+      "unidades": 512,
+      "kernel": 14,
+      "run_id": "iyewyctv",
+      "resultado_sha256": "211d6b631ea659e9d58db74ae105847fbaf36b89af1611bdaf5707ba9f911af6",
+      "paso_seleccionado": 9951,
+      "pasos": 10001,
+      "per_val": 0.25557324840764334,
+      "errores_fonemas": 13482,
+      "fonemas": 52752,
+      "frases": 1900,
+      "ctc_val": 25.775948486328126,
+      "segundos_entrenamiento": 352.22876438801177,
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "trigrama": {
+        "wandb_run_id": "nvtg796m",
+        "checkpoint_sha256": "bce1650a1edcad2c25400bc5c9254b6252bacdd3ea853f7a477952ebc03d0399",
+        "predicciones_sha256": "4415ff9060dce011d31dc62e859fb752edad52e7a5fb3797b1afda7469be12de",
+        "metricas_sha256": "166dc0610399428a868e13234400eb99a04acb25b3b2214b8e7e00b912720706",
+        "resumen_sha256": "b0ebfe26b8b1f9633d103a7e5bef5bf3db765ed795c5d5b9a7e539ee9d96f925",
+        "busqueda": {
+          "max_active": 7000,
+          "min_active": 200,
+          "beam": 18.0,
+          "lattice_beam": 8.0,
+          "acoustic_scale": 0.8,
+          "blank_skip_threshold": 1.0,
+          "blank_penalty": 0.6931471805599453,
+          "length_penalty": 0.0,
+          "nbest": 1
+        },
+        "rtf": 0.04253724779760401,
+        "wer": 0.27812394745705626,
+        "per": 0.25557324840764334,
+        "frases": 1900,
+        "errores_palabras": 3303,
+        "palabras": 11876,
+        "intervalos": {
+          "global": {
+            "per": {
+              "rate": 0.25557324840764334,
+              "low": 0.24915542613646752,
+              "high": 0.26174310008341684,
+              "trials": 1900
+            },
+            "wer": {
+              "rate": 0.27812394745705626,
+              "low": 0.2665044725155212,
+              "high": 0.28957413629741086,
+              "trials": 1900
+            }
+          },
+          "vocalizada": {
+            "per": {
+              "rate": 0.255532868642775,
+              "low": 0.2484511621209717,
+              "high": 0.2625032075784456,
+              "trials": 1500
+            },
+            "wer": {
+              "rate": 0.2779991610738255,
+              "low": 0.26512352110927273,
+              "high": 0.29065863050445806,
+              "trials": 1500
+            }
+          },
+          "silenciosa": {
+            "per": {
+              "rate": 0.25574287686088926,
+              "low": 0.24263266362278213,
+              "high": 0.26908798178429955,
+              "trials": 400
+            },
+            "wer": {
+              "rate": 0.27863247863247864,
+              "low": 0.2545214094963674,
+              "high": 0.3032261548108409,
+              "trials": 400
+            }
+          }
+        },
+        "bootstrap": {
+          "remuestreos": 10000,
+          "confianza": 0.95,
+          "seed": 0
+        }
+      }
+    },
+    {
+      "trabajo": "t12_causal_layernorm_seed4",
+      "variante": "t12_causal_layernorm",
+      "seed": 4,
+      "normalizacion": "rodante",
+      "suavizado": "causal",
+      "unidades": 512,
+      "kernel": 14,
+      "run_id": "mjccfntj",
+      "resultado_sha256": "43816f12bf357c1169a1f6ad36b756bb9dbaa8d88e778658178bb0939313e131",
+      "paso_seleccionado": 9751,
+      "pasos": 10001,
+      "per_val": 0.25680542917804067,
+      "errores_fonemas": 13547,
+      "fonemas": 52752,
+      "frases": 1900,
+      "ctc_val": 26.140857897306745,
+      "segundos_entrenamiento": 353.5646092046518,
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "trigrama": {
+        "wandb_run_id": "faewi8jb",
+        "checkpoint_sha256": "e75052b33096205033a7b8680170b7d44466f27563138cf9a073802e9e05dac0",
+        "predicciones_sha256": "8dbab43925554ce0752a8cb20cc1964460ce7534e1ef83e95af5c70d2fcba821",
+        "metricas_sha256": "bd12eafb742fea133c330726225770928aa0b0e7c5cb56816176fc9b0dff03b8",
+        "resumen_sha256": "1a88a2a828427bb0d2d5b45a69ec644e270395bbd4fbbdd1dc70a5861e258c28",
+        "busqueda": {
+          "max_active": 7000,
+          "min_active": 200,
+          "beam": 18.0,
+          "lattice_beam": 8.0,
+          "acoustic_scale": 0.8,
+          "blank_skip_threshold": 1.0,
+          "blank_penalty": 0.6931471805599453,
+          "length_penalty": 0.0,
+          "nbest": 1
+        },
+        "rtf": 0.04286854623027248,
+        "wer": 0.28283933984506565,
+        "per": 0.25680542917804067,
+        "frases": 1900,
+        "errores_palabras": 3359,
+        "palabras": 11876,
+        "intervalos": {
+          "global": {
+            "per": {
+              "rate": 0.25680542917804067,
+              "low": 0.25049479201596087,
+              "high": 0.2628357793739278,
+              "trials": 1900
+            },
+            "wer": {
+              "rate": 0.28283933984506565,
+              "low": 0.27141153046412764,
+              "high": 0.294227311088059,
+              "trials": 1900
+            }
+          },
+          "vocalizada": {
+            "per": {
+              "rate": 0.2562604144664273,
+              "low": 0.2494474001443416,
+              "high": 0.2631205713110349,
+              "trials": 1500
+            },
+            "wer": {
+              "rate": 0.2828229865771812,
+              "low": 0.2699893468481819,
+              "high": 0.2956380513188278,
+              "trials": 1500
+            }
+          },
+          "silenciosa": {
+            "per": {
+              "rate": 0.259094942324756,
+              "low": 0.24581603238639255,
+              "high": 0.27270948948424917,
+              "trials": 400
+            },
+            "wer": {
+              "rate": 0.2829059829059829,
+              "low": 0.258314976199058,
+              "high": 0.3077251479213098,
+              "trials": 400
+            }
+          }
+        },
+        "bootstrap": {
+          "remuestreos": 10000,
+          "confianza": 0.95,
+          "seed": 0
+        }
+      }
+    },
+    {
+      "trabajo": "t12_causal_20k_seed0",
+      "variante": "t12_causal_20k",
+      "seed": 0,
+      "normalizacion": "rodante",
+      "suavizado": "causal",
+      "unidades": 512,
+      "kernel": 14,
+      "run_id": "qxext9th",
+      "resultado_sha256": "69b6c9dd835d353660f839f2c547a0ab76a97bdd6c7473a3bb99ecc76ef21321",
+      "paso_seleccionado": 19251,
+      "pasos": 20001,
+      "per_val": 0.22863588110403396,
+      "errores_fonemas": 12061,
+      "fonemas": 52752,
+      "frases": 1900,
+      "ctc_val": 25.377752043071546,
+      "segundos_entrenamiento": 679.944561490789,
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "trigrama": {
+        "wandb_run_id": "mrtrisr6",
+        "checkpoint_sha256": "2bfbb8ae8c0fe3593607a6b782a054803107f14a32aa9571d589a6ea982016f4",
+        "predicciones_sha256": "509a016b5136b75136d5367158036b23300d9b10741755b0f236d02cd121272f",
+        "metricas_sha256": "273e64c875473d87b3ed3883ba0ecda067a5d0d1c9f467dfe29a57373e023b9b",
+        "resumen_sha256": "9684f2677521b42d722a4592abd4de98db537be270f153f71763066426fc0bba",
+        "busqueda": {
+          "max_active": 7000,
+          "min_active": 200,
+          "beam": 18.0,
+          "lattice_beam": 8.0,
+          "acoustic_scale": 0.8,
+          "blank_skip_threshold": 1.0,
+          "blank_penalty": 0.6931471805599453,
+          "length_penalty": 0.0,
+          "nbest": 1
+        },
+        "rtf": 0.03615194594136241,
+        "wer": 0.26397777029302794,
+        "per": 0.22865483773127085,
+        "frases": 1900,
+        "errores_palabras": 3135,
+        "palabras": 11876,
+        "intervalos": {
+          "global": {
+            "per": {
+              "rate": 0.22865483773127085,
+              "low": 0.22214480442647005,
+              "high": 0.23505031229004233,
+              "trials": 1900
+            },
+            "wer": {
+              "rate": 0.26397777029302794,
+              "low": 0.2528763461576885,
+              "high": 0.27520783084538075,
+              "trials": 1900
+            }
+          },
+          "vocalizada": {
+            "per": {
+              "rate": 0.2280973503250487,
+              "low": 0.22077940484361538,
+              "high": 0.2355461113675786,
+              "trials": 1500
+            },
+            "wer": {
+              "rate": 0.2634228187919463,
+              "low": 0.25057652089652793,
+              "high": 0.27622998729015286,
+              "trials": 1500
+            }
+          },
+          "silenciosa": {
+            "per": {
+              "rate": 0.23099674652469684,
+              "low": 0.21764249201625327,
+              "high": 0.24481845483525017,
+              "trials": 400
+            },
+            "wer": {
+              "rate": 0.26623931623931624,
+              "low": 0.24211378471210732,
+              "high": 0.29087889229288866,
+              "trials": 400
+            }
+          }
+        },
+        "bootstrap": {
+          "remuestreos": 10000,
+          "confianza": 0.95,
+          "seed": 0
+        }
+      }
+    },
+    {
+      "trabajo": "t12_causal_20k_seed1",
+      "variante": "t12_causal_20k",
+      "seed": 1,
+      "normalizacion": "rodante",
+      "suavizado": "causal",
+      "unidades": 512,
+      "kernel": 14,
+      "run_id": "bn2e7fpn",
+      "resultado_sha256": "cdc64d40f3aeabe9b3ebac6a318f6d8535566d59108fe78d9bff3d36a9de04bd",
+      "paso_seleccionado": 19851,
+      "pasos": 20001,
+      "per_val": 0.23644601152562936,
+      "errores_fonemas": 12473,
+      "fonemas": 52752,
+      "frases": 1900,
+      "ctc_val": 25.472987413908307,
+      "segundos_entrenamiento": 683.6501831458881,
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "trigrama": {
+        "wandb_run_id": "ew1c6g1e",
+        "checkpoint_sha256": "3c295d2ca89b890932b2c7a0bef97a9aec0d252e883a66a930bf8180b54c4fa4",
+        "predicciones_sha256": "2e4088a899fe5550ce630dac01c02827cbf64f7637bcb4163fd6590ae8cf854c",
+        "metricas_sha256": "dff15a1fff149499234484147b914c135387ec3b85379ba91dfb2685cd87a7cb",
+        "resumen_sha256": "34b77c2be537ccb075721cc8d10d1032467cad8d0b0db44ce60cf577fb25c99b",
+        "busqueda": {
+          "max_active": 7000,
+          "min_active": 200,
+          "beam": 18.0,
+          "lattice_beam": 8.0,
+          "acoustic_scale": 0.8,
+          "blank_skip_threshold": 1.0,
+          "blank_penalty": 0.6931471805599453,
+          "length_penalty": 0.0,
+          "nbest": 1
+        },
+        "rtf": 0.037497434167456836,
+        "wer": 0.2686931626810374,
+        "per": 0.2364080982711556,
+        "frases": 1900,
+        "errores_palabras": 3191,
+        "palabras": 11876,
+        "intervalos": {
+          "global": {
+            "per": {
+              "rate": 0.2364080982711556,
+              "low": 0.22989751253365684,
+              "high": 0.2428185388090098,
+              "trials": 1900
+            },
+            "wer": {
+              "rate": 0.2686931626810374,
+              "low": 0.2576514252229558,
+              "high": 0.27970427017055466,
+              "trials": 1900
+            }
+          },
+          "vocalizada": {
+            "per": {
+              "rate": 0.23586566218404562,
+              "low": 0.22858014126387852,
+              "high": 0.24308510540266373,
+              "trials": 1500
+            },
+            "wer": {
+              "rate": 0.2677223154362416,
+              "low": 0.25492616253157035,
+              "high": 0.2804016821222101,
+              "trials": 1500
+            }
+          },
+          "silenciosa": {
+            "per": {
+              "rate": 0.23868677905944988,
+              "low": 0.22476195701284066,
+              "high": 0.2531443873003726,
+              "trials": 400
+            },
+            "wer": {
+              "rate": 0.2726495726495726,
+              "low": 0.24937019736632338,
+              "high": 0.29727420103280655,
+              "trials": 400
+            }
+          }
+        },
+        "bootstrap": {
+          "remuestreos": 10000,
+          "confianza": 0.95,
+          "seed": 0
+        }
+      }
+    },
+    {
+      "trabajo": "t12_causal_20k_seed2",
+      "variante": "t12_causal_20k",
+      "seed": 2,
+      "normalizacion": "rodante",
+      "suavizado": "causal",
+      "unidades": 512,
+      "kernel": 14,
+      "run_id": "lsjuhfl2",
+      "resultado_sha256": "3dff395ba61a81f962210265af168226c63ebf2fb7660646c1464b5c010d97b4",
+      "paso_seleccionado": 20001,
+      "pasos": 20001,
+      "per_val": 0.23650288140734,
+      "errores_fonemas": 12476,
+      "fonemas": 52752,
+      "frases": 1900,
+      "ctc_val": 25.59958830180921,
+      "segundos_entrenamiento": 683.3114411705174,
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "trigrama": {
+        "wandb_run_id": "9rivlrq1",
+        "checkpoint_sha256": "609ecf8f63745d5405e2e3451ff6c8a51afe175dbc6b9bf758472e56749dd548",
+        "predicciones_sha256": "0ba0659b32ca2dafc7985861bf4fec2c0b26d7af86a7a62ec25c92b4704d8a28",
+        "metricas_sha256": "ed34b5d6f3ade2b504f56e73e43daa4fd3c9f006038c35ca2eddbbac57af00ad",
+        "resumen_sha256": "4576381e6b691ebd3c666386876a9593f79b191724febadb0c11e672bd2c0d38",
+        "busqueda": {
+          "max_active": 7000,
+          "min_active": 200,
+          "beam": 18.0,
+          "lattice_beam": 8.0,
+          "acoustic_scale": 0.8,
+          "blank_skip_threshold": 1.0,
+          "blank_penalty": 0.6931471805599453,
+          "length_penalty": 0.0,
+          "nbest": 1
+        },
+        "rtf": 0.03791325300915092,
+        "wer": 0.2723139104075446,
+        "per": 0.23650288140734,
+        "frases": 1900,
+        "errores_palabras": 3234,
+        "palabras": 11876,
+        "intervalos": {
+          "global": {
+            "per": {
+              "rate": 0.23650288140734,
+              "low": 0.22984243417912587,
+              "high": 0.24289214292276096,
+              "trials": 1900
+            },
+            "wer": {
+              "rate": 0.2723139104075446,
+              "low": 0.2609135239172231,
+              "high": 0.28365583498571034,
+              "trials": 1900
+            }
+          },
+          "vocalizada": {
+            "per": {
+              "rate": 0.23680443098875825,
+              "low": 0.22967755662684108,
+              "high": 0.24413439833585482,
+              "trials": 1500
+            },
+            "wer": {
+              "rate": 0.2741191275167785,
+              "low": 0.26114420050884984,
+              "high": 0.2870022626533313,
+              "trials": 1500
+            }
+          },
+          "silenciosa": {
+            "per": {
+              "rate": 0.2352361234348812,
+              "low": 0.22195856232857947,
+              "high": 0.2486916970651781,
+              "trials": 400
+            },
+            "wer": {
+              "rate": 0.26495726495726496,
+              "low": 0.24038440975192474,
+              "high": 0.2902960391996733,
+              "trials": 400
+            }
+          }
+        },
+        "bootstrap": {
+          "remuestreos": 10000,
+          "confianza": 0.95,
+          "seed": 0
+        }
+      }
+    },
+    {
+      "trabajo": "t12_causal_20k_seed3",
+      "variante": "t12_causal_20k",
+      "seed": 3,
+      "normalizacion": "rodante",
+      "suavizado": "causal",
+      "unidades": 512,
+      "kernel": 14,
+      "run_id": "und4h7d0",
+      "resultado_sha256": "fdbf3eb115c9656851d74fa2cad149b9f870f3416d11605980a3fbff004b046e",
+      "paso_seleccionado": 19451,
+      "pasos": 20001,
+      "per_val": 0.2359720958447073,
+      "errores_fonemas": 12448,
+      "fonemas": 52752,
+      "frases": 1900,
+      "ctc_val": 25.184355179636103,
+      "segundos_entrenamiento": 682.5269587987568,
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "trigrama": {
+        "wandb_run_id": "zwikbmb0",
+        "checkpoint_sha256": "1e4b0493e1bdeaab27b606814018154e076a64b1204f20daa86c4316a980090c",
+        "predicciones_sha256": "6754a17583904d18fe61a796514b524c46ab08f3d57cd89b7d874311312e0b0d",
+        "metricas_sha256": "022ef89d27aadf0df5c1a015670da3babee5bdebc8f7a6a3c0323dba9d3247f8",
+        "resumen_sha256": "a1532d66786b564cfebab70f62a2b05075fc7534a60fdb3cf8e21d738f847784",
+        "busqueda": {
+          "max_active": 7000,
+          "min_active": 200,
+          "beam": 18.0,
+          "lattice_beam": 8.0,
+          "acoustic_scale": 0.8,
+          "blank_skip_threshold": 1.0,
+          "blank_penalty": 0.6931471805599453,
+          "length_penalty": 0.0,
+          "nbest": 1
+        },
+        "rtf": 0.03774568628042072,
+        "wer": 0.2702088245200404,
+        "per": 0.23593418259023355,
+        "frases": 1900,
+        "errores_palabras": 3209,
+        "palabras": 11876,
+        "intervalos": {
+          "global": {
+            "per": {
+              "rate": 0.23593418259023355,
+              "low": 0.22933101465592956,
+              "high": 0.2424338857182274,
+              "trials": 1900
+            },
+            "wer": {
+              "rate": 0.2702088245200404,
+              "low": 0.2590411098782761,
+              "high": 0.28150518756640447,
+              "trials": 1900
+            }
+          },
+          "vocalizada": {
+            "per": {
+              "rate": 0.2362646389260485,
+              "low": 0.22898843056528723,
+              "high": 0.24349837551193831,
+              "trials": 1500
+            },
+            "wer": {
+              "rate": 0.2709731543624161,
+              "low": 0.2584408751118359,
+              "high": 0.2836535646969941,
+              "trials": 1500
+            }
+          },
+          "silenciosa": {
+            "per": {
+              "rate": 0.23454599230996748,
+              "low": 0.2205881610969312,
+              "high": 0.24901504603439617,
+              "trials": 400
+            },
+            "wer": {
+              "rate": 0.2670940170940171,
+              "low": 0.2436000039192336,
+              "high": 0.2921399911962572,
+              "trials": 400
+            }
+          }
+        },
+        "bootstrap": {
+          "remuestreos": 10000,
+          "confianza": 0.95,
+          "seed": 0
+        }
+      }
+    },
+    {
+      "trabajo": "t12_causal_20k_seed4",
+      "variante": "t12_causal_20k",
+      "seed": 4,
+      "normalizacion": "rodante",
+      "suavizado": "causal",
+      "unidades": 512,
+      "kernel": 14,
+      "run_id": "ig6ap6dq",
+      "resultado_sha256": "4c5e1c0bc878bc58ec2e0751a75bff705702d61820b8b0d5ee41db7643f39686",
+      "paso_seleccionado": 18951,
+      "pasos": 20001,
+      "per_val": 0.23428495602062482,
+      "errores_fonemas": 12359,
+      "fonemas": 52752,
+      "frases": 1900,
+      "ctc_val": 25.289116114566202,
+      "segundos_entrenamiento": 682.1822819579393,
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "trigrama": {
+        "wandb_run_id": "213f7gon",
+        "checkpoint_sha256": "d9861b501ec7f07647d6bce2426307c7e8ea44c8fa3c9be2a1811f3be4ea4baf",
+        "predicciones_sha256": "b6c7e7871b6475f02dab0304fdc2a2bbc8f85cfe89c26d1cb1d8bfbb6d00fa6d",
+        "metricas_sha256": "d69d9a1daa477d52fb8440be6b5eab2da2f5878de5e7ee03ebe4ec2fc09383c7",
+        "resumen_sha256": "b0c9a799aa2516d13413a8a8ab3ba54a86be3ca25e5aee61f29ac1c4db8f0b89",
+        "busqueda": {
+          "max_active": 7000,
+          "min_active": 200,
+          "beam": 18.0,
+          "lattice_beam": 8.0,
+          "acoustic_scale": 0.8,
+          "blank_skip_threshold": 1.0,
+          "blank_penalty": 0.6931471805599453,
+          "length_penalty": 0.0,
+          "nbest": 1
+        },
+        "rtf": 0.038019255480996876,
+        "wer": 0.2741663859885483,
+        "per": 0.23428495602062482,
+        "frases": 1900,
+        "errores_palabras": 3256,
+        "palabras": 11876,
+        "intervalos": {
+          "global": {
+            "per": {
+              "rate": 0.23428495602062482,
+              "low": 0.22792014664710628,
+              "high": 0.2405503637453508,
+              "trials": 1900
+            },
+            "wer": {
+              "rate": 0.2741663859885483,
+              "low": 0.26257499017558333,
+              "high": 0.28548768608833835,
+              "trials": 1900
+            }
+          },
+          "vocalizada": {
+            "per": {
+              "rate": 0.23405853223497383,
+              "low": 0.2268176026933983,
+              "high": 0.24124551807365066,
+              "trials": 1500
+            },
+            "wer": {
+              "rate": 0.2742239932885906,
+              "low": 0.2612157230695253,
+              "high": 0.28703034868698596,
+              "trials": 1500
+            }
+          },
+          "silenciosa": {
+            "per": {
+              "rate": 0.2352361234348812,
+              "low": 0.22223281406161735,
+              "high": 0.24870098850152242,
+              "trials": 400
+            },
+            "wer": {
+              "rate": 0.27393162393162396,
+              "low": 0.25,
+              "high": 0.29850167215733253,
+              "trials": 400
+            }
+          }
+        },
+        "bootstrap": {
+          "remuestreos": 10000,
+          "confianza": 0.95,
+          "seed": 0
+        }
+      }
+    }
+  ]
+}

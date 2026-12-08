@@ -1,0 +1,5583 @@
+{
+  "split": "val",
+  "test_evaluated": false,
+  "pesos_elegidos": {
+    "ngrama": 0.75,
+    "llm": 0.5,
+    "condicionada": 0.5,
+    "palabras": -1.0
+  },
+  "wer_elegida": 0.24991579656449983,
+  "wer_partida": 0.2807510946446615,
+  "pesos_por_pliegue": [
+    {
+      "ngrama": 0.75,
+      "llm": 0.5,
+      "condicionada": 0.5,
+      "palabras": -1.0
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.5,
+      "condicionada": 0.5,
+      "palabras": -1.0
+    }
+  ],
+  "por_modelo": {
+    "t12_causal_seed0": {
+      "primera": {
+        "rate": 0.2701246210845403,
+        "low": 0.25892364311701294,
+        "high": 0.28155188340178217,
+        "errors": 3208,
+        "total": 11876,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "oraculo": {
+        "rate": 0.12622094981475243,
+        "low": 0.11791545479193184,
+        "high": 0.13492671925135213,
+        "errors": 1499,
+        "total": 11876,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "ajustada": {
+        "rate": 0.23955877399797912,
+        "low": 0.2283485705461339,
+        "high": 0.25098147923425607,
+        "errors": 2845,
+        "total": 11876,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "pliegues": {
+        "rate": 0.23955877399797912,
+        "low": 0.2283485705461339,
+        "high": 0.25098147923425607,
+        "errors": 2845,
+        "total": 11876,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      }
+    },
+    "t12_causal_seed1": {
+      "primera": {
+        "rate": 0.2876389356685753,
+        "low": 0.2762239803485066,
+        "high": 0.2990760668005922,
+        "errors": 3416,
+        "total": 11876,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "oraculo": {
+        "rate": 0.13565173459077132,
+        "low": 0.12688764969944452,
+        "high": 0.1447152063063755,
+        "errors": 1611,
+        "total": 11876,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "ajustada": {
+        "rate": 0.2537049511620074,
+        "low": 0.2422070826773487,
+        "high": 0.26556773570646675,
+        "errors": 3013,
+        "total": 11876,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "pliegues": {
+        "rate": 0.2537049511620074,
+        "low": 0.2422070826773487,
+        "high": 0.26556773570646675,
+        "errors": 3013,
+        "total": 11876,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      }
+    },
+    "t12_causal_seed2": {
+      "primera": {
+        "rate": 0.28502862916807004,
+        "low": 0.2734942369904637,
+        "high": 0.2970731455659929,
+        "errors": 3385,
+        "total": 11876,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "oraculo": {
+        "rate": 0.1343886830582688,
+        "low": 0.12567618980573003,
+        "high": 0.14338656811489303,
+        "errors": 1596,
+        "total": 11876,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "ajustada": {
+        "rate": 0.2516840687100034,
+        "low": 0.24044246180878115,
+        "high": 0.2632420118210315,
+        "errors": 2989,
+        "total": 11876,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "pliegues": {
+        "rate": 0.2516840687100034,
+        "low": 0.24044246180878115,
+        "high": 0.2632420118210315,
+        "errors": 2989,
+        "total": 11876,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      }
+    },
+    "t12_causal_seed3": {
+      "primera": {
+        "rate": 0.283512967329067,
+        "low": 0.2720479995740398,
+        "high": 0.2952200530444392,
+        "errors": 3367,
+        "total": 11876,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "oraculo": {
+        "rate": 0.13455708992926912,
+        "low": 0.12585404932035704,
+        "high": 0.143788617939904,
+        "errors": 1598,
+        "total": 11876,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "ajustada": {
+        "rate": 0.2529471202425059,
+        "low": 0.24187854635997802,
+        "high": 0.26463632691481004,
+        "errors": 3004,
+        "total": 11876,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "pliegues": {
+        "rate": 0.2529471202425059,
+        "low": 0.24187854635997802,
+        "high": 0.26463632691481004,
+        "errors": 3004,
+        "total": 11876,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      }
+    },
+    "t12_causal_seed4": {
+      "primera": {
+        "rate": 0.2838497810710677,
+        "low": 0.2726206557313079,
+        "high": 0.29550788613639956,
+        "errors": 3371,
+        "total": 11876,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "oraculo": {
+        "rate": 0.13480970023576963,
+        "low": 0.12627753565850966,
+        "high": 0.14376929215513118,
+        "errors": 1601,
+        "total": 11876,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "ajustada": {
+        "rate": 0.2516840687100034,
+        "low": 0.2407343312009094,
+        "high": 0.26277437445913515,
+        "errors": 2989,
+        "total": 11876,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "pliegues": {
+        "rate": 0.2516840687100034,
+        "low": 0.2407343312009094,
+        "high": 0.26277437445913515,
+        "errors": 2989,
+        "total": 11876,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      }
+    }
+  },
+  "media_modelos": {
+    "primera": 0.28203098686426403,
+    "oraculo": 0.13312563152576626,
+    "ajustada": 0.2499157965644998,
+    "pliegues": 0.2499157965644998
+  },
+  "desviacion_modelos": {
+    "primera": 0.006850196597884628,
+    "oraculo": 0.003890253397279063,
+    "ajustada": 0.005853804425525328,
+    "pliegues": 0.005853804425525328
+  },
+  "rejilla": [
+    {
+      "ngrama": 1.0,
+      "llm": 0.0,
+      "condicionada": 0.0,
+      "palabras": 0.0,
+      "wer": 0.2807510946446615
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.0,
+      "condicionada": 0.0,
+      "palabras": -1.0,
+      "wer": 0.33723475917817447
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.0,
+      "condicionada": 0.0,
+      "palabras": 0.0,
+      "wer": 0.3409060289659818
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.0,
+      "condicionada": 0.0,
+      "palabras": 1.0,
+      "wer": 0.34637925227349275
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.0,
+      "condicionada": 0.0,
+      "palabras": 2.0,
+      "wer": 0.3506904681711014
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.0,
+      "condicionada": 0.0,
+      "palabras": 4.0,
+      "wer": 0.3592623779050185
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.0,
+      "condicionada": 0.25,
+      "palabras": -1.0,
+      "wer": 0.30542270124621085
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.0,
+      "condicionada": 0.25,
+      "palabras": 0.0,
+      "wer": 0.30751094644661503
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.0,
+      "condicionada": 0.25,
+      "palabras": 1.0,
+      "wer": 0.30998652745031996
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.0,
+      "condicionada": 0.25,
+      "palabras": 2.0,
+      "wer": 0.3136746379252274
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.0,
+      "condicionada": 0.25,
+      "palabras": 4.0,
+      "wer": 0.3205961603233412
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.0,
+      "condicionada": 0.5,
+      "palabras": -1.0,
+      "wer": 0.2905523745368811
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.0,
+      "condicionada": 0.5,
+      "palabras": 0.0,
+      "wer": 0.2916638598854833
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.0,
+      "condicionada": 0.5,
+      "palabras": 1.0,
+      "wer": 0.29316268103738635
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.0,
+      "condicionada": 0.5,
+      "palabras": 2.0,
+      "wer": 0.2949141124957898
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.0,
+      "condicionada": 0.5,
+      "palabras": 4.0,
+      "wer": 0.29981475244189965
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.0,
+      "condicionada": 1.0,
+      "palabras": -1.0,
+      "wer": 0.2793533176153587
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.0,
+      "condicionada": 1.0,
+      "palabras": 0.0,
+      "wer": 0.2800943078477602
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.0,
+      "condicionada": 1.0,
+      "palabras": 1.0,
+      "wer": 0.28073425395756146
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.0,
+      "condicionada": 1.0,
+      "palabras": 2.0,
+      "wer": 0.2816268103738633
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.0,
+      "condicionada": 1.0,
+      "palabras": 4.0,
+      "wer": 0.28344560458066687
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.0,
+      "condicionada": 1.5,
+      "palabras": -1.0,
+      "wer": 0.27537891545975074
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.0,
+      "condicionada": 1.5,
+      "palabras": 0.0,
+      "wer": 0.2758167733243516
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.0,
+      "condicionada": 1.5,
+      "palabras": 1.0,
+      "wer": 0.2762209498147524
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.0,
+      "condicionada": 1.5,
+      "palabras": 2.0,
+      "wer": 0.27652408218255303
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.0,
+      "condicionada": 1.5,
+      "palabras": 4.0,
+      "wer": 0.27771977096665545
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.25,
+      "condicionada": 0.0,
+      "palabras": -1.0,
+      "wer": 0.3107780397440216
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.25,
+      "condicionada": 0.0,
+      "palabras": 0.0,
+      "wer": 0.3141966992253284
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.25,
+      "condicionada": 0.0,
+      "palabras": 1.0,
+      "wer": 0.3189626136746379
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.25,
+      "condicionada": 0.0,
+      "palabras": 2.0,
+      "wer": 0.3253789154597508
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.25,
+      "condicionada": 0.0,
+      "palabras": 4.0,
+      "wer": 0.3362748400134726
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.25,
+      "condicionada": 0.25,
+      "palabras": -1.0,
+      "wer": 0.2853654429100707
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.25,
+      "condicionada": 0.25,
+      "palabras": 0.0,
+      "wer": 0.28736948467497475
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.25,
+      "condicionada": 0.25,
+      "palabras": 1.0,
+      "wer": 0.28997979117547995
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.25,
+      "condicionada": 0.25,
+      "palabras": 2.0,
+      "wer": 0.2937521050858875
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.25,
+      "condicionada": 0.25,
+      "palabras": 4.0,
+      "wer": 0.3017345907713035
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.25,
+      "condicionada": 0.5,
+      "palabras": -1.0,
+      "wer": 0.2767430111148535
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.25,
+      "condicionada": 0.5,
+      "palabras": 0.0,
+      "wer": 0.2778544964634557
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.25,
+      "condicionada": 0.5,
+      "palabras": 1.0,
+      "wer": 0.2791343886830583
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.25,
+      "condicionada": 0.5,
+      "palabras": 2.0,
+      "wer": 0.28105422701246213
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.25,
+      "condicionada": 0.5,
+      "palabras": 4.0,
+      "wer": 0.2862074772650724
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.25,
+      "condicionada": 1.0,
+      "palabras": -1.0,
+      "wer": 0.2712529471202425
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.25,
+      "condicionada": 1.0,
+      "palabras": 0.0,
+      "wer": 0.2719770966655439
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.25,
+      "condicionada": 1.0,
+      "palabras": 1.0,
+      "wer": 0.2727349275850455
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.25,
+      "condicionada": 1.0,
+      "palabras": 2.0,
+      "wer": 0.2734253957561468
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.25,
+      "condicionada": 1.0,
+      "palabras": 4.0,
+      "wer": 0.27547995958235094
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.25,
+      "condicionada": 1.5,
+      "palabras": -1.0,
+      "wer": 0.27078140788144156
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.25,
+      "condicionada": 1.5,
+      "palabras": 0.0,
+      "wer": 0.27101717750084203
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.25,
+      "condicionada": 1.5,
+      "palabras": 1.0,
+      "wer": 0.27142135399124284
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.25,
+      "condicionada": 1.5,
+      "palabras": 2.0,
+      "wer": 0.2719770966655439
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.25,
+      "condicionada": 1.5,
+      "palabras": 4.0,
+      "wer": 0.2729033344560458
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.5,
+      "condicionada": 0.0,
+      "palabras": -1.0,
+      "wer": 0.2902997642303806
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.5,
+      "condicionada": 0.0,
+      "palabras": 0.0,
+      "wer": 0.2935668575277871
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.5,
+      "condicionada": 0.0,
+      "palabras": 1.0,
+      "wer": 0.29797911754799594
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.5,
+      "condicionada": 0.0,
+      "palabras": 2.0,
+      "wer": 0.3037891545975076
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.5,
+      "condicionada": 0.0,
+      "palabras": 4.0,
+      "wer": 0.3168912091613338
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.5,
+      "condicionada": 0.25,
+      "palabras": -1.0,
+      "wer": 0.2715897608622432
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.5,
+      "condicionada": 0.25,
+      "palabras": 0.0,
+      "wer": 0.2734590771303469
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.5,
+      "condicionada": 0.25,
+      "palabras": 1.0,
+      "wer": 0.2756315257662513
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.5,
+      "condicionada": 0.25,
+      "palabras": 2.0,
+      "wer": 0.2793533176153587
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.5,
+      "condicionada": 0.25,
+      "palabras": 4.0,
+      "wer": 0.28758841360727516
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.5,
+      "condicionada": 0.5,
+      "palabras": -1.0,
+      "wer": 0.2655439541933311
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.5,
+      "condicionada": 0.5,
+      "palabras": 0.0,
+      "wer": 0.26694173122263387
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.5,
+      "condicionada": 0.5,
+      "palabras": 1.0,
+      "wer": 0.26839003031323677
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.5,
+      "condicionada": 0.5,
+      "palabras": 2.0,
+      "wer": 0.27002357696194007
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.5,
+      "condicionada": 0.5,
+      "palabras": 4.0,
+      "wer": 0.2752105085887504
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.5,
+      "condicionada": 1.0,
+      "palabras": -1.0,
+      "wer": 0.2651060963287302
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.5,
+      "condicionada": 1.0,
+      "palabras": 0.0,
+      "wer": 0.2657965644998316
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.5,
+      "condicionada": 1.0,
+      "palabras": 1.0,
+      "wer": 0.26652071404513306
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.5,
+      "condicionada": 1.0,
+      "palabras": 2.0,
+      "wer": 0.2674132704614348
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.5,
+      "condicionada": 1.0,
+      "palabras": 4.0,
+      "wer": 0.2696025597844392
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.5,
+      "condicionada": 1.5,
+      "palabras": -1.0,
+      "wer": 0.2656955203772314
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.5,
+      "condicionada": 1.5,
+      "palabras": 0.0,
+      "wer": 0.26623442236443245
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.5,
+      "condicionada": 1.5,
+      "palabras": 1.0,
+      "wer": 0.2665880767935332
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.5,
+      "condicionada": 1.5,
+      "palabras": 2.0,
+      "wer": 0.267009093971034
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.5,
+      "condicionada": 1.5,
+      "palabras": 4.0,
+      "wer": 0.2680363758841361
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.75,
+      "condicionada": 0.0,
+      "palabras": -1.0,
+      "wer": 0.2786460087571573
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.75,
+      "condicionada": 0.0,
+      "palabras": 0.0,
+      "wer": 0.2816941731222634
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.75,
+      "condicionada": 0.0,
+      "palabras": 1.0,
+      "wer": 0.2861569552037723
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.75,
+      "condicionada": 0.0,
+      "palabras": 2.0,
+      "wer": 0.291478612327383
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.75,
+      "condicionada": 0.0,
+      "palabras": 4.0,
+      "wer": 0.30375547322330754
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.75,
+      "condicionada": 0.25,
+      "palabras": -1.0,
+      "wer": 0.2635735938026271
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.75,
+      "condicionada": 0.25,
+      "palabras": 0.0,
+      "wer": 0.2651060963287302
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.75,
+      "condicionada": 0.25,
+      "palabras": 1.0,
+      "wer": 0.2676153587066352
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.75,
+      "condicionada": 0.25,
+      "palabras": 2.0,
+      "wer": 0.27068036375884136
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.75,
+      "condicionada": 0.25,
+      "palabras": 4.0,
+      "wer": 0.2785281239474571
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.75,
+      "condicionada": 0.5,
+      "palabras": -1.0,
+      "wer": 0.25936342202761875
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.75,
+      "condicionada": 0.5,
+      "palabras": 0.0,
+      "wer": 0.2604412260020209
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.75,
+      "condicionada": 0.5,
+      "palabras": 1.0,
+      "wer": 0.2617379589087235
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.75,
+      "condicionada": 0.5,
+      "palabras": 2.0,
+      "wer": 0.2634051869316268
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.75,
+      "condicionada": 0.5,
+      "palabras": 4.0,
+      "wer": 0.26798585382283596
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.75,
+      "condicionada": 1.0,
+      "palabras": -1.0,
+      "wer": 0.26032334119232065
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.75,
+      "condicionada": 1.0,
+      "palabras": 0.0,
+      "wer": 0.2608622431795217
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.75,
+      "condicionada": 1.0,
+      "palabras": 1.0,
+      "wer": 0.2613001010441226
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.75,
+      "condicionada": 1.0,
+      "palabras": 2.0,
+      "wer": 0.26187268440552375
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.75,
+      "condicionada": 1.0,
+      "palabras": 4.0,
+      "wer": 0.26412933647692827
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.75,
+      "condicionada": 1.5,
+      "palabras": -1.0,
+      "wer": 0.262007409902324
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.75,
+      "condicionada": 1.5,
+      "palabras": 0.0,
+      "wer": 0.26232738295722463
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.75,
+      "condicionada": 1.5,
+      "palabras": 1.0,
+      "wer": 0.26283260357022564
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.75,
+      "condicionada": 1.5,
+      "palabras": 2.0,
+      "wer": 0.26311889525092624
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 0.75,
+      "condicionada": 1.5,
+      "palabras": 4.0,
+      "wer": 0.26436510609632874
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.0,
+      "condicionada": 0.0,
+      "palabras": -1.0,
+      "wer": 0.2756315257662513
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.0,
+      "condicionada": 0.0,
+      "palabras": 0.0,
+      "wer": 0.2774671606601549
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.0,
+      "condicionada": 0.0,
+      "palabras": 1.0,
+      "wer": 0.28155944762546314
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.0,
+      "condicionada": 0.0,
+      "palabras": 2.0,
+      "wer": 0.28528123947457057
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.0,
+      "condicionada": 0.0,
+      "palabras": 4.0,
+      "wer": 0.2953351296732907
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.0,
+      "condicionada": 0.25,
+      "palabras": -1.0,
+      "wer": 0.2604580666891209
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.0,
+      "condicionada": 0.25,
+      "palabras": 0.0,
+      "wer": 0.26187268440552375
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.0,
+      "condicionada": 0.25,
+      "palabras": 1.0,
+      "wer": 0.2641461771640283
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.0,
+      "condicionada": 0.25,
+      "palabras": 2.0,
+      "wer": 0.26657123610643313
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.0,
+      "condicionada": 0.25,
+      "palabras": 4.0,
+      "wer": 0.27276860895924554
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.0,
+      "condicionada": 0.5,
+      "palabras": -1.0,
+      "wer": 0.2557426743011115
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.0,
+      "condicionada": 0.5,
+      "palabras": 0.0,
+      "wer": 0.25666891209161335
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.0,
+      "condicionada": 0.5,
+      "palabras": 1.0,
+      "wer": 0.2578814415628158
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.0,
+      "condicionada": 0.5,
+      "palabras": 2.0,
+      "wer": 0.2593128999663186
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.0,
+      "condicionada": 0.5,
+      "palabras": 4.0,
+      "wer": 0.26372515998652746
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.0,
+      "condicionada": 1.0,
+      "palabras": -1.0,
+      "wer": 0.2570562478949141
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.0,
+      "condicionada": 1.0,
+      "palabras": 0.0,
+      "wer": 0.257494105759515
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.0,
+      "condicionada": 1.0,
+      "palabras": 1.0,
+      "wer": 0.25811721118221626
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.0,
+      "condicionada": 1.0,
+      "palabras": 2.0,
+      "wer": 0.2587908386662176
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.0,
+      "condicionada": 1.0,
+      "palabras": 4.0,
+      "wer": 0.2603907039407208
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.0,
+      "condicionada": 1.5,
+      "palabras": -1.0,
+      "wer": 0.2593971034018188
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.0,
+      "condicionada": 1.5,
+      "palabras": 0.0,
+      "wer": 0.25971707645671943
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.0,
+      "condicionada": 1.5,
+      "palabras": 1.0,
+      "wer": 0.2601380936342203
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.0,
+      "condicionada": 1.5,
+      "palabras": 2.0,
+      "wer": 0.260474907376221
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.0,
+      "condicionada": 1.5,
+      "palabras": 4.0,
+      "wer": 0.261519029976423
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.5,
+      "condicionada": 0.0,
+      "palabras": -1.0,
+      "wer": 0.2796901313573594
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.5,
+      "condicionada": 0.0,
+      "palabras": 0.0,
+      "wer": 0.2805490063994611
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.5,
+      "condicionada": 0.0,
+      "palabras": 1.0,
+      "wer": 0.28236780060626476
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.5,
+      "condicionada": 0.0,
+      "palabras": 2.0,
+      "wer": 0.284506567867969
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.5,
+      "condicionada": 0.0,
+      "palabras": 4.0,
+      "wer": 0.2906534186594813
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.5,
+      "condicionada": 0.25,
+      "palabras": -1.0,
+      "wer": 0.26313573593802625
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.5,
+      "condicionada": 0.25,
+      "palabras": 0.0,
+      "wer": 0.2641124957898282
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.5,
+      "condicionada": 0.25,
+      "palabras": 1.0,
+      "wer": 0.2653418659481307
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.5,
+      "condicionada": 0.25,
+      "palabras": 2.0,
+      "wer": 0.26663859885483326
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.5,
+      "condicionada": 0.25,
+      "palabras": 4.0,
+      "wer": 0.2710508588750421
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.5,
+      "condicionada": 0.5,
+      "palabras": -1.0,
+      "wer": 0.2556079488043112
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.5,
+      "condicionada": 0.5,
+      "palabras": 0.0,
+      "wer": 0.25658470865611316
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.5,
+      "condicionada": 0.5,
+      "palabras": 1.0,
+      "wer": 0.25737622094981477
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.5,
+      "condicionada": 0.5,
+      "palabras": 2.0,
+      "wer": 0.2581003704951162
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.5,
+      "condicionada": 0.5,
+      "palabras": 4.0,
+      "wer": 0.26167059616032334
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.5,
+      "condicionada": 1.0,
+      "palabras": -1.0,
+      "wer": 0.25533849781071066
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.5,
+      "condicionada": 1.0,
+      "palabras": 0.0,
+      "wer": 0.25587739979791174
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.5,
+      "condicionada": 1.0,
+      "palabras": 1.0,
+      "wer": 0.25628157628831255
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.5,
+      "condicionada": 1.0,
+      "palabras": 2.0,
+      "wer": 0.2570562478949141
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.5,
+      "condicionada": 1.0,
+      "palabras": 4.0,
+      "wer": 0.25842034355001686
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.5,
+      "condicionada": 1.5,
+      "palabras": -1.0,
+      "wer": 0.2561300101044123
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.5,
+      "condicionada": 1.5,
+      "palabras": 0.0,
+      "wer": 0.2565341865948131
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.5,
+      "condicionada": 1.5,
+      "palabras": 1.0,
+      "wer": 0.25710676995621423
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.5,
+      "condicionada": 1.5,
+      "palabras": 2.0,
+      "wer": 0.257477265072415
+    },
+    {
+      "ngrama": 0.0,
+      "llm": 1.5,
+      "condicionada": 1.5,
+      "palabras": 4.0,
+      "wer": 0.258504546985517
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.0,
+      "condicionada": 0.0,
+      "palabras": -1.0,
+      "wer": 0.31734590771303467
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.0,
+      "condicionada": 0.0,
+      "palabras": 0.0,
+      "wer": 0.3214381946783429
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.0,
+      "condicionada": 0.0,
+      "palabras": 1.0,
+      "wer": 0.32711350623105423
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.0,
+      "condicionada": 0.0,
+      "palabras": 2.0,
+      "wer": 0.3338497810710677
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.0,
+      "condicionada": 0.0,
+      "palabras": 4.0,
+      "wer": 0.345486695857191
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.0,
+      "condicionada": 0.25,
+      "palabras": -1.0,
+      "wer": 0.2898113843044796
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.0,
+      "condicionada": 0.25,
+      "palabras": 0.0,
+      "wer": 0.2918491074435837
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.0,
+      "condicionada": 0.25,
+      "palabras": 1.0,
+      "wer": 0.2937857864600876
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.0,
+      "condicionada": 0.25,
+      "palabras": 2.0,
+      "wer": 0.2976928258672954
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.0,
+      "condicionada": 0.25,
+      "palabras": 4.0,
+      "wer": 0.3061131694173122
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.0,
+      "condicionada": 0.5,
+      "palabras": -1.0,
+      "wer": 0.2788312563152577
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.0,
+      "condicionada": 0.5,
+      "palabras": 0.0,
+      "wer": 0.2802627147187605
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.0,
+      "condicionada": 0.5,
+      "palabras": 1.0,
+      "wer": 0.28135735938026274
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.0,
+      "condicionada": 0.5,
+      "palabras": 2.0,
+      "wer": 0.2831929942741664
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.0,
+      "condicionada": 0.5,
+      "palabras": 4.0,
+      "wer": 0.2877399797911755
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.0,
+      "condicionada": 1.0,
+      "palabras": -1.0,
+      "wer": 0.2728022903334456
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.0,
+      "condicionada": 1.0,
+      "palabras": 0.0,
+      "wer": 0.2734422364432469
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.0,
+      "condicionada": 1.0,
+      "palabras": 1.0,
+      "wer": 0.2741663859885483
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.0,
+      "condicionada": 1.0,
+      "palabras": 2.0,
+      "wer": 0.27494105759514986
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.0,
+      "condicionada": 1.0,
+      "palabras": 4.0,
+      "wer": 0.27652408218255303
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.0,
+      "condicionada": 1.5,
+      "palabras": -1.0,
+      "wer": 0.2715560794880431
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.0,
+      "condicionada": 1.5,
+      "palabras": 0.0,
+      "wer": 0.2719602559784439
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.0,
+      "condicionada": 1.5,
+      "palabras": 1.0,
+      "wer": 0.27248231727854494
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.0,
+      "condicionada": 1.5,
+      "palabras": 2.0,
+      "wer": 0.2729033344560458
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.0,
+      "condicionada": 1.5,
+      "palabras": 4.0,
+      "wer": 0.27388009430784777
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.25,
+      "condicionada": 0.0,
+      "palabras": -1.0,
+      "wer": 0.2899461098012799
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.25,
+      "condicionada": 0.0,
+      "palabras": 0.0,
+      "wer": 0.2944088918827888
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.25,
+      "condicionada": 0.0,
+      "palabras": 1.0,
+      "wer": 0.2989558773997979
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.25,
+      "condicionada": 0.0,
+      "palabras": 2.0,
+      "wer": 0.30613001010441226
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.25,
+      "condicionada": 0.0,
+      "palabras": 4.0,
+      "wer": 0.32106769956214215
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.25,
+      "condicionada": 0.25,
+      "palabras": -1.0,
+      "wer": 0.2716739642977434
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.25,
+      "condicionada": 0.25,
+      "palabras": 0.0,
+      "wer": 0.2734422364432469
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.25,
+      "condicionada": 0.25,
+      "palabras": 1.0,
+      "wer": 0.27588413607275175
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.25,
+      "condicionada": 0.25,
+      "palabras": 2.0,
+      "wer": 0.2791343886830583
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.25,
+      "condicionada": 0.25,
+      "palabras": 4.0,
+      "wer": 0.28822835971707644
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.25,
+      "condicionada": 0.5,
+      "palabras": -1.0,
+      "wer": 0.26662175816773326
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.25,
+      "condicionada": 0.5,
+      "palabras": 0.0,
+      "wer": 0.26778376557763556
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.25,
+      "condicionada": 0.5,
+      "palabras": 1.0,
+      "wer": 0.26923206466823846
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.25,
+      "condicionada": 0.5,
+      "palabras": 2.0,
+      "wer": 0.2710340181879421
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.25,
+      "condicionada": 0.5,
+      "palabras": 4.0,
+      "wer": 0.2756146850791512
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.25,
+      "condicionada": 1.0,
+      "palabras": -1.0,
+      "wer": 0.26529134388683057
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.25,
+      "condicionada": 1.0,
+      "palabras": 0.0,
+      "wer": 0.26623442236443245
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.25,
+      "condicionada": 1.0,
+      "palabras": 1.0,
+      "wer": 0.26682384641293366
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.25,
+      "condicionada": 1.0,
+      "palabras": 2.0,
+      "wer": 0.2676153587066352
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.25,
+      "condicionada": 1.0,
+      "palabras": 4.0,
+      "wer": 0.269484674974739
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.25,
+      "condicionada": 1.5,
+      "palabras": -1.0,
+      "wer": 0.26613337824183225
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.25,
+      "condicionada": 1.5,
+      "palabras": 0.0,
+      "wer": 0.26662175816773326
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.25,
+      "condicionada": 1.5,
+      "palabras": 1.0,
+      "wer": 0.26705961603233414
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.25,
+      "condicionada": 1.5,
+      "palabras": 2.0,
+      "wer": 0.26766588076793535
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.25,
+      "condicionada": 1.5,
+      "palabras": 4.0,
+      "wer": 0.2685584371842371
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.5,
+      "condicionada": 0.0,
+      "palabras": -1.0,
+      "wer": 0.2756146850791512
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.5,
+      "condicionada": 0.0,
+      "palabras": 0.0,
+      "wer": 0.27876389356685755
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.5,
+      "condicionada": 0.0,
+      "palabras": 1.0,
+      "wer": 0.2833950825193668
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.5,
+      "condicionada": 0.0,
+      "palabras": 2.0,
+      "wer": 0.28962613674637927
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.5,
+      "condicionada": 0.0,
+      "palabras": 4.0,
+      "wer": 0.3041933310879084
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.5,
+      "condicionada": 0.25,
+      "palabras": -1.0,
+      "wer": 0.2602896598181206
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.5,
+      "condicionada": 0.25,
+      "palabras": 0.0,
+      "wer": 0.26229370158302456
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.5,
+      "condicionada": 0.25,
+      "palabras": 1.0,
+      "wer": 0.26502189289323
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.5,
+      "condicionada": 0.25,
+      "palabras": 2.0,
+      "wer": 0.2680363758841361
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.5,
+      "condicionada": 0.25,
+      "palabras": 4.0,
+      "wer": 0.27649040080835297
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.5,
+      "condicionada": 0.5,
+      "palabras": -1.0,
+      "wer": 0.25826877736611653
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.5,
+      "condicionada": 0.5,
+      "palabras": 0.0,
+      "wer": 0.2593465813405187
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.5,
+      "condicionada": 0.5,
+      "palabras": 1.0,
+      "wer": 0.26098012798922193
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.5,
+      "condicionada": 0.5,
+      "palabras": 2.0,
+      "wer": 0.26261367463792523
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.5,
+      "condicionada": 0.5,
+      "palabras": 4.0,
+      "wer": 0.2668912091613338
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.5,
+      "condicionada": 1.0,
+      "palabras": -1.0,
+      "wer": 0.26060963287302125
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.5,
+      "condicionada": 1.0,
+      "palabras": 0.0,
+      "wer": 0.26104749073762207
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.5,
+      "condicionada": 1.0,
+      "palabras": 1.0,
+      "wer": 0.2617547995958235
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.5,
+      "condicionada": 1.0,
+      "palabras": 2.0,
+      "wer": 0.26261367463792523
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.5,
+      "condicionada": 1.0,
+      "palabras": 4.0,
+      "wer": 0.2647524418996295
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.5,
+      "condicionada": 1.5,
+      "palabras": -1.0,
+      "wer": 0.2619063657797238
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.5,
+      "condicionada": 1.5,
+      "palabras": 0.0,
+      "wer": 0.2623610643314247
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.5,
+      "condicionada": 1.5,
+      "palabras": 1.0,
+      "wer": 0.26301785112832604
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.5,
+      "condicionada": 1.5,
+      "palabras": 2.0,
+      "wer": 0.2636072751768272
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.5,
+      "condicionada": 1.5,
+      "palabras": 4.0,
+      "wer": 0.2644156281576288
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.75,
+      "condicionada": 0.0,
+      "palabras": -1.0,
+      "wer": 0.26998989558774
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.75,
+      "condicionada": 0.0,
+      "palabras": 0.0,
+      "wer": 0.2726507241495453
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.75,
+      "condicionada": 0.0,
+      "palabras": 1.0,
+      "wer": 0.27578309195015155
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.75,
+      "condicionada": 0.0,
+      "palabras": 2.0,
+      "wer": 0.28061636914786126
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.75,
+      "condicionada": 0.0,
+      "palabras": 4.0,
+      "wer": 0.29237116874368474
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.75,
+      "condicionada": 0.25,
+      "palabras": -1.0,
+      "wer": 0.25511956887841025
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.75,
+      "condicionada": 0.25,
+      "palabras": 0.0,
+      "wer": 0.25668575277871336
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.75,
+      "condicionada": 0.25,
+      "palabras": 1.0,
+      "wer": 0.25845402492421693
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.75,
+      "condicionada": 0.25,
+      "palabras": 2.0,
+      "wer": 0.2614516672280229
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.75,
+      "condicionada": 0.25,
+      "palabras": 4.0,
+      "wer": 0.26850791512293704
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.75,
+      "condicionada": 0.5,
+      "palabras": -1.0,
+      "wer": 0.25389019872010776
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.75,
+      "condicionada": 0.5,
+      "palabras": 0.0,
+      "wer": 0.2547995958235096
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.75,
+      "condicionada": 0.5,
+      "palabras": 1.0,
+      "wer": 0.2558100370495116
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.75,
+      "condicionada": 0.5,
+      "palabras": 2.0,
+      "wer": 0.2572583361401145
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.75,
+      "condicionada": 0.5,
+      "palabras": 4.0,
+      "wer": 0.2614011451667228
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.75,
+      "condicionada": 1.0,
+      "palabras": -1.0,
+      "wer": 0.256500505220613
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.75,
+      "condicionada": 1.0,
+      "palabras": 0.0,
+      "wer": 0.2570394072078141
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.75,
+      "condicionada": 1.0,
+      "palabras": 1.0,
+      "wer": 0.257477265072415
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.75,
+      "condicionada": 1.0,
+      "palabras": 2.0,
+      "wer": 0.2582856180532166
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.75,
+      "condicionada": 1.0,
+      "palabras": 4.0,
+      "wer": 0.25986864264061976
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.75,
+      "condicionada": 1.5,
+      "palabras": -1.0,
+      "wer": 0.25936342202761875
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.75,
+      "condicionada": 1.5,
+      "palabras": 0.0,
+      "wer": 0.25968339508251936
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.75,
+      "condicionada": 1.5,
+      "palabras": 1.0,
+      "wer": 0.26032334119232065
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.75,
+      "condicionada": 1.5,
+      "palabras": 2.0,
+      "wer": 0.2605759514988212
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 0.75,
+      "condicionada": 1.5,
+      "palabras": 4.0,
+      "wer": 0.2617042775345234
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.0,
+      "condicionada": 0.0,
+      "palabras": -1.0,
+      "wer": 0.27076456719434155
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.0,
+      "condicionada": 0.0,
+      "palabras": 0.0,
+      "wer": 0.27263388346244527
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.0,
+      "condicionada": 0.0,
+      "palabras": 1.0,
+      "wer": 0.2747558100370495
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.0,
+      "condicionada": 0.0,
+      "palabras": 2.0,
+      "wer": 0.2776692489053553
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.0,
+      "condicionada": 0.0,
+      "palabras": 4.0,
+      "wer": 0.2874200067362748
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.0,
+      "condicionada": 0.25,
+      "palabras": -1.0,
+      "wer": 0.2560289659818121
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.0,
+      "condicionada": 0.25,
+      "palabras": 0.0,
+      "wer": 0.2575614685079151
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.0,
+      "condicionada": 0.25,
+      "palabras": 1.0,
+      "wer": 0.2588076793533176
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.0,
+      "condicionada": 0.25,
+      "palabras": 2.0,
+      "wer": 0.2608959245537218
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.0,
+      "condicionada": 0.25,
+      "palabras": 4.0,
+      "wer": 0.2664533512967329
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.0,
+      "condicionada": 0.5,
+      "palabras": -1.0,
+      "wer": 0.25262714718760526
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.0,
+      "condicionada": 0.5,
+      "palabras": 0.0,
+      "wer": 0.2536039070394072
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.0,
+      "condicionada": 0.5,
+      "palabras": 1.0,
+      "wer": 0.2545975075783092
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.0,
+      "condicionada": 0.5,
+      "palabras": 2.0,
+      "wer": 0.2558100370495116
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.0,
+      "condicionada": 0.5,
+      "palabras": 4.0,
+      "wer": 0.2594307847760189
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.0,
+      "condicionada": 1.0,
+      "palabras": -1.0,
+      "wer": 0.2538228359717076
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.0,
+      "condicionada": 1.0,
+      "palabras": 0.0,
+      "wer": 0.25441226002020884
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.0,
+      "condicionada": 1.0,
+      "palabras": 1.0,
+      "wer": 0.2552879757494106
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.0,
+      "condicionada": 1.0,
+      "palabras": 2.0,
+      "wer": 0.2558100370495116
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.0,
+      "condicionada": 1.0,
+      "palabras": 4.0,
+      "wer": 0.2575783091950152
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.0,
+      "condicionada": 1.5,
+      "palabras": -1.0,
+      "wer": 0.25720781407881443
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.0,
+      "condicionada": 1.5,
+      "palabras": 0.0,
+      "wer": 0.257494105759515
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.0,
+      "condicionada": 1.5,
+      "palabras": 1.0,
+      "wer": 0.25801616705961605
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.0,
+      "condicionada": 1.5,
+      "palabras": 2.0,
+      "wer": 0.2586055911081172
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.0,
+      "condicionada": 1.5,
+      "palabras": 4.0,
+      "wer": 0.2595991916470192
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.5,
+      "condicionada": 0.0,
+      "palabras": -1.0,
+      "wer": 0.2806837318962614
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.5,
+      "condicionada": 0.0,
+      "palabras": 0.0,
+      "wer": 0.28097002357696194
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.5,
+      "condicionada": 0.0,
+      "palabras": 1.0,
+      "wer": 0.2819131020545638
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.5,
+      "condicionada": 0.0,
+      "palabras": 2.0,
+      "wer": 0.2836982148871674
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.5,
+      "condicionada": 0.0,
+      "palabras": 4.0,
+      "wer": 0.2888009430784776
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.5,
+      "condicionada": 0.25,
+      "palabras": -1.0,
+      "wer": 0.2639104075446278
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.5,
+      "condicionada": 0.25,
+      "palabras": 0.0,
+      "wer": 0.26426406197372854
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.5,
+      "condicionada": 0.25,
+      "palabras": 1.0,
+      "wer": 0.2655944762546312
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.5,
+      "condicionada": 0.25,
+      "palabras": 2.0,
+      "wer": 0.2671101380936342
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.5,
+      "condicionada": 0.25,
+      "palabras": 4.0,
+      "wer": 0.2698888514651398
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.5,
+      "condicionada": 0.5,
+      "palabras": -1.0,
+      "wer": 0.25692152239811383
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.5,
+      "condicionada": 0.5,
+      "palabras": 0.0,
+      "wer": 0.2571909733917144
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.5,
+      "condicionada": 0.5,
+      "palabras": 1.0,
+      "wer": 0.25742674301111484
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.5,
+      "condicionada": 0.5,
+      "palabras": 2.0,
+      "wer": 0.25875715729201754
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.5,
+      "condicionada": 0.5,
+      "palabras": 4.0,
+      "wer": 0.2612495789828225
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.5,
+      "condicionada": 1.0,
+      "palabras": -1.0,
+      "wer": 0.2538059952846076
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.5,
+      "condicionada": 1.0,
+      "palabras": 0.0,
+      "wer": 0.2541428090266083
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.5,
+      "condicionada": 1.0,
+      "palabras": 1.0,
+      "wer": 0.25473223307510945
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.5,
+      "condicionada": 1.0,
+      "palabras": 2.0,
+      "wer": 0.255506904681711
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.5,
+      "condicionada": 1.0,
+      "palabras": 4.0,
+      "wer": 0.25708992926911417
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.5,
+      "condicionada": 1.5,
+      "palabras": -1.0,
+      "wer": 0.2560289659818121
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.5,
+      "condicionada": 1.5,
+      "palabras": 0.0,
+      "wer": 0.2563320983496127
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.5,
+      "condicionada": 1.5,
+      "palabras": 1.0,
+      "wer": 0.25676995621421356
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.5,
+      "condicionada": 1.5,
+      "palabras": 2.0,
+      "wer": 0.2572920175143146
+    },
+    {
+      "ngrama": 0.25,
+      "llm": 1.5,
+      "condicionada": 1.5,
+      "palabras": 4.0,
+      "wer": 0.258487706298417
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.0,
+      "condicionada": 0.0,
+      "palabras": -1.0,
+      "wer": 0.2976086224317952
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.0,
+      "condicionada": 0.0,
+      "palabras": 0.0,
+      "wer": 0.3011451667228023
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.0,
+      "condicionada": 0.0,
+      "palabras": 1.0,
+      "wer": 0.3072078140788144
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.0,
+      "condicionada": 0.0,
+      "palabras": 2.0,
+      "wer": 0.3144493095318289
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.0,
+      "condicionada": 0.0,
+      "palabras": 4.0,
+      "wer": 0.3308689794543617
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.0,
+      "condicionada": 0.25,
+      "palabras": -1.0,
+      "wer": 0.2763388346244527
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.0,
+      "condicionada": 0.25,
+      "palabras": 0.0,
+      "wer": 0.27814078814415627
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.0,
+      "condicionada": 0.25,
+      "palabras": 1.0,
+      "wer": 0.28001010441226004
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.0,
+      "condicionada": 0.25,
+      "palabras": 2.0,
+      "wer": 0.2831593128999663
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.0,
+      "condicionada": 0.25,
+      "palabras": 4.0,
+      "wer": 0.2917480633209835
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.0,
+      "condicionada": 0.5,
+      "palabras": -1.0,
+      "wer": 0.2693667901650387
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.0,
+      "condicionada": 0.5,
+      "palabras": 0.0,
+      "wer": 0.2702425058942405
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.0,
+      "condicionada": 0.5,
+      "palabras": 1.0,
+      "wer": 0.2715392388009431
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.0,
+      "condicionada": 0.5,
+      "palabras": 2.0,
+      "wer": 0.27339171438194676
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.0,
+      "condicionada": 0.5,
+      "palabras": 4.0,
+      "wer": 0.277500842034355
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.0,
+      "condicionada": 1.0,
+      "palabras": -1.0,
+      "wer": 0.26712697878073427
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.0,
+      "condicionada": 1.0,
+      "palabras": 0.0,
+      "wer": 0.2679016503873358
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.0,
+      "condicionada": 1.0,
+      "palabras": 1.0,
+      "wer": 0.26860895924553724
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.0,
+      "condicionada": 1.0,
+      "palabras": 2.0,
+      "wer": 0.2693667901650387
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.0,
+      "condicionada": 1.0,
+      "palabras": 4.0,
+      "wer": 0.27081508925564163
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.0,
+      "condicionada": 1.5,
+      "palabras": -1.0,
+      "wer": 0.2676490400808353
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.0,
+      "condicionada": 1.5,
+      "palabras": 0.0,
+      "wer": 0.2683563489390367
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.0,
+      "condicionada": 1.5,
+      "palabras": 1.0,
+      "wer": 0.2687436847423375
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.0,
+      "condicionada": 1.5,
+      "palabras": 2.0,
+      "wer": 0.26913102054563826
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.0,
+      "condicionada": 1.5,
+      "palabras": 4.0,
+      "wer": 0.2701919838329404
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.25,
+      "condicionada": 0.0,
+      "palabras": -1.0,
+      "wer": 0.2750926237790502
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.25,
+      "condicionada": 0.0,
+      "palabras": 0.0,
+      "wer": 0.27771977096665545
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.25,
+      "condicionada": 0.0,
+      "palabras": 1.0,
+      "wer": 0.283496126641967
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.25,
+      "condicionada": 0.0,
+      "palabras": 2.0,
+      "wer": 0.2900976759851802
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.25,
+      "condicionada": 0.0,
+      "palabras": 4.0,
+      "wer": 0.30646682384641294
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.25,
+      "condicionada": 0.25,
+      "palabras": -1.0,
+      "wer": 0.2618053216571236
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.25,
+      "condicionada": 0.25,
+      "palabras": 0.0,
+      "wer": 0.26323678006062645
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.25,
+      "condicionada": 0.25,
+      "palabras": 1.0,
+      "wer": 0.2652071404513304
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.25,
+      "condicionada": 0.25,
+      "palabras": 2.0,
+      "wer": 0.26812057931963623
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.25,
+      "condicionada": 0.25,
+      "palabras": 4.0,
+      "wer": 0.2770461434826541
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.25,
+      "condicionada": 0.5,
+      "palabras": -1.0,
+      "wer": 0.2587403166049175
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.25,
+      "condicionada": 0.5,
+      "palabras": 0.0,
+      "wer": 0.25988548332771977
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.25,
+      "condicionada": 0.5,
+      "palabras": 1.0,
+      "wer": 0.26138430447962274
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.25,
+      "condicionada": 0.5,
+      "palabras": 2.0,
+      "wer": 0.2630683731896261
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.25,
+      "condicionada": 0.5,
+      "palabras": 4.0,
+      "wer": 0.2671101380936342
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.25,
+      "condicionada": 1.0,
+      "palabras": -1.0,
+      "wer": 0.26133378241832267
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.25,
+      "condicionada": 1.0,
+      "palabras": 0.0,
+      "wer": 0.26188952509262375
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.25,
+      "condicionada": 1.0,
+      "palabras": 1.0,
+      "wer": 0.2627652408218255
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.25,
+      "condicionada": 1.0,
+      "palabras": 2.0,
+      "wer": 0.2633883462445268
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.25,
+      "condicionada": 1.0,
+      "palabras": 4.0,
+      "wer": 0.26542606938363084
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.25,
+      "condicionada": 1.5,
+      "palabras": -1.0,
+      "wer": 0.2632030986864264
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.25,
+      "condicionada": 1.5,
+      "palabras": 0.0,
+      "wer": 0.26367463792522733
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.25,
+      "condicionada": 1.5,
+      "palabras": 1.0,
+      "wer": 0.26412933647692827
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.25,
+      "condicionada": 1.5,
+      "palabras": 2.0,
+      "wer": 0.2647187605254294
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.25,
+      "condicionada": 1.5,
+      "palabras": 4.0,
+      "wer": 0.2658807679353318
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.5,
+      "condicionada": 0.0,
+      "palabras": -1.0,
+      "wer": 0.26572920175143144
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.5,
+      "condicionada": 0.0,
+      "palabras": 0.0,
+      "wer": 0.2685584371842371
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.5,
+      "condicionada": 0.0,
+      "palabras": 1.0,
+      "wer": 0.27160660154934324
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.5,
+      "condicionada": 0.0,
+      "palabras": 2.0,
+      "wer": 0.2773997979117548
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.5,
+      "condicionada": 0.0,
+      "palabras": 4.0,
+      "wer": 0.29223644324688447
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.5,
+      "condicionada": 0.25,
+      "palabras": -1.0,
+      "wer": 0.2531492084877063
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.5,
+      "condicionada": 0.25,
+      "palabras": 0.0,
+      "wer": 0.25442910070730884
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.5,
+      "condicionada": 0.25,
+      "palabras": 1.0,
+      "wer": 0.2564163017851128
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.5,
+      "condicionada": 0.25,
+      "palabras": 2.0,
+      "wer": 0.25907713034691815
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.5,
+      "condicionada": 0.25,
+      "palabras": 4.0,
+      "wer": 0.26672280229033346
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.5,
+      "condicionada": 0.5,
+      "palabras": -1.0,
+      "wer": 0.25276187268440553
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.5,
+      "condicionada": 0.5,
+      "palabras": 0.0,
+      "wer": 0.2535365442910071
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.5,
+      "condicionada": 0.5,
+      "palabras": 1.0,
+      "wer": 0.2547659144493095
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.5,
+      "condicionada": 0.5,
+      "palabras": 2.0,
+      "wer": 0.2560963287302122
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.5,
+      "condicionada": 0.5,
+      "palabras": 4.0,
+      "wer": 0.2603401818794207
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.5,
+      "condicionada": 1.0,
+      "palabras": -1.0,
+      "wer": 0.2565341865948131
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.5,
+      "condicionada": 1.0,
+      "palabras": 0.0,
+      "wer": 0.2569046817110138
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.5,
+      "condicionada": 1.0,
+      "palabras": 1.0,
+      "wer": 0.2574435836982149
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.5,
+      "condicionada": 1.0,
+      "palabras": 2.0,
+      "wer": 0.2582856180532166
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.5,
+      "condicionada": 1.0,
+      "palabras": 4.0,
+      "wer": 0.25988548332771977
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.5,
+      "condicionada": 1.5,
+      "palabras": -1.0,
+      "wer": 0.25998652745031997
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.5,
+      "condicionada": 1.5,
+      "palabras": 0.0,
+      "wer": 0.26040754462782084
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.5,
+      "condicionada": 1.5,
+      "palabras": 1.0,
+      "wer": 0.2607780397440216
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.5,
+      "condicionada": 1.5,
+      "palabras": 2.0,
+      "wer": 0.261502189289323
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.5,
+      "condicionada": 1.5,
+      "palabras": 4.0,
+      "wer": 0.2624452677669249
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.75,
+      "condicionada": 0.0,
+      "palabras": -1.0,
+      "wer": 0.26717750084203434
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.75,
+      "condicionada": 0.0,
+      "palabras": 0.0,
+      "wer": 0.2687773661165376
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.75,
+      "condicionada": 0.0,
+      "palabras": 1.0,
+      "wer": 0.2711519029976423
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.75,
+      "condicionada": 0.0,
+      "palabras": 2.0,
+      "wer": 0.2741832266756484
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.75,
+      "condicionada": 0.0,
+      "palabras": 4.0,
+      "wer": 0.28533176153587064
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.75,
+      "condicionada": 0.25,
+      "palabras": -1.0,
+      "wer": 0.2520545638262041
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.75,
+      "condicionada": 0.25,
+      "palabras": 0.0,
+      "wer": 0.2533344560458067
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.75,
+      "condicionada": 0.25,
+      "palabras": 1.0,
+      "wer": 0.2552542943752105
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.75,
+      "condicionada": 0.25,
+      "palabras": 2.0,
+      "wer": 0.25732569888851464
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.75,
+      "condicionada": 0.25,
+      "palabras": 4.0,
+      "wer": 0.26303469181542605
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.75,
+      "condicionada": 0.5,
+      "palabras": -1.0,
+      "wer": 0.2503199730549006
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.75,
+      "condicionada": 0.5,
+      "palabras": 0.0,
+      "wer": 0.25117884809700236
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.75,
+      "condicionada": 0.5,
+      "palabras": 1.0,
+      "wer": 0.2523071741327046
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.75,
+      "condicionada": 0.5,
+      "palabras": 2.0,
+      "wer": 0.2538059952846076
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.75,
+      "condicionada": 0.5,
+      "palabras": 4.0,
+      "wer": 0.25730885820141464
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.75,
+      "condicionada": 1.0,
+      "palabras": -1.0,
+      "wer": 0.2540586055911081
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.75,
+      "condicionada": 1.0,
+      "palabras": 0.0,
+      "wer": 0.2544459413944089
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.75,
+      "condicionada": 1.0,
+      "palabras": 1.0,
+      "wer": 0.2549680026945099
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.75,
+      "condicionada": 1.0,
+      "palabras": 2.0,
+      "wer": 0.2557931963624116
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.75,
+      "condicionada": 1.0,
+      "palabras": 4.0,
+      "wer": 0.25762883125631525
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.75,
+      "condicionada": 1.5,
+      "palabras": -1.0,
+      "wer": 0.2576456719434153
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.75,
+      "condicionada": 1.5,
+      "palabras": 0.0,
+      "wer": 0.25803300774671606
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.75,
+      "condicionada": 1.5,
+      "palabras": 1.0,
+      "wer": 0.25831929942741666
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.75,
+      "condicionada": 1.5,
+      "palabras": 2.0,
+      "wer": 0.25887504210171774
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 0.75,
+      "condicionada": 1.5,
+      "palabras": 4.0,
+      "wer": 0.25998652745031997
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.0,
+      "condicionada": 0.0,
+      "palabras": -1.0,
+      "wer": 0.2715392388009431
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.0,
+      "condicionada": 0.0,
+      "palabras": 0.0,
+      "wer": 0.2722970697204446
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.0,
+      "condicionada": 0.0,
+      "palabras": 1.0,
+      "wer": 0.27391377568204783
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.0,
+      "condicionada": 0.0,
+      "palabras": 2.0,
+      "wer": 0.27659144493095317
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.0,
+      "condicionada": 0.0,
+      "palabras": 4.0,
+      "wer": 0.2842034355001684
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.0,
+      "condicionada": 0.25,
+      "palabras": -1.0,
+      "wer": 0.2551869316268104
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.0,
+      "condicionada": 0.25,
+      "palabras": 0.0,
+      "wer": 0.25606264735601214
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.0,
+      "condicionada": 0.25,
+      "palabras": 1.0,
+      "wer": 0.2574435836982149
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.0,
+      "condicionada": 0.25,
+      "palabras": 2.0,
+      "wer": 0.2592286965308185
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.0,
+      "condicionada": 0.25,
+      "palabras": 4.0,
+      "wer": 0.2636914786123274
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.0,
+      "condicionada": 0.5,
+      "palabras": -1.0,
+      "wer": 0.2517009093971034
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.0,
+      "condicionada": 0.5,
+      "palabras": 0.0,
+      "wer": 0.2521556079488043
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.0,
+      "condicionada": 0.5,
+      "palabras": 1.0,
+      "wer": 0.2536039070394072
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.0,
+      "condicionada": 0.5,
+      "palabras": 2.0,
+      "wer": 0.25453014482990904
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.0,
+      "condicionada": 0.5,
+      "palabras": 4.0,
+      "wer": 0.25751094644661504
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.0,
+      "condicionada": 1.0,
+      "palabras": -1.0,
+      "wer": 0.25257662512630513
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.0,
+      "condicionada": 1.0,
+      "palabras": 0.0,
+      "wer": 0.2532165712361064
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.0,
+      "condicionada": 1.0,
+      "palabras": 1.0,
+      "wer": 0.25378915459750756
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.0,
+      "condicionada": 1.0,
+      "palabras": 2.0,
+      "wer": 0.2545638262041091
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.0,
+      "condicionada": 1.0,
+      "palabras": 4.0,
+      "wer": 0.25628157628831255
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.0,
+      "condicionada": 1.5,
+      "palabras": -1.0,
+      "wer": 0.2561468507915123
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.0,
+      "condicionada": 1.5,
+      "palabras": 0.0,
+      "wer": 0.2567025934658134
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.0,
+      "condicionada": 1.5,
+      "palabras": 1.0,
+      "wer": 0.25720781407881443
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.0,
+      "condicionada": 1.5,
+      "palabras": 2.0,
+      "wer": 0.2577972381273156
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.0,
+      "condicionada": 1.5,
+      "palabras": 4.0,
+      "wer": 0.25867295385651734
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.5,
+      "condicionada": 0.0,
+      "palabras": -1.0,
+      "wer": 0.2834624452677669
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.5,
+      "condicionada": 0.0,
+      "palabras": 0.0,
+      "wer": 0.2838497810710677
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.5,
+      "condicionada": 0.0,
+      "palabras": 1.0,
+      "wer": 0.2844055237453688
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.5,
+      "condicionada": 0.0,
+      "palabras": 2.0,
+      "wer": 0.285500168406871
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.5,
+      "condicionada": 0.0,
+      "palabras": 4.0,
+      "wer": 0.2891882788817784
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.5,
+      "condicionada": 0.25,
+      "palabras": -1.0,
+      "wer": 0.265981812057932
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.5,
+      "condicionada": 0.25,
+      "palabras": 0.0,
+      "wer": 0.2662512630515325
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.5,
+      "condicionada": 0.25,
+      "palabras": 1.0,
+      "wer": 0.26682384641293366
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.5,
+      "condicionada": 0.25,
+      "palabras": 2.0,
+      "wer": 0.26768272145503536
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.5,
+      "condicionada": 0.25,
+      "palabras": 4.0,
+      "wer": 0.2707140451330414
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.5,
+      "condicionada": 0.5,
+      "palabras": -1.0,
+      "wer": 0.25821825530481646
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.5,
+      "condicionada": 0.5,
+      "palabras": 0.0,
+      "wer": 0.2586392724823173
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.5,
+      "condicionada": 0.5,
+      "palabras": 1.0,
+      "wer": 0.259498147524419
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.5,
+      "condicionada": 0.5,
+      "palabras": 2.0,
+      "wer": 0.2598349612664197
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.5,
+      "condicionada": 0.5,
+      "palabras": 4.0,
+      "wer": 0.26237790501852476
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.5,
+      "condicionada": 1.0,
+      "palabras": -1.0,
+      "wer": 0.25461434826540924
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.5,
+      "condicionada": 1.0,
+      "palabras": 0.0,
+      "wer": 0.25471539238800944
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.5,
+      "condicionada": 1.0,
+      "palabras": 1.0,
+      "wer": 0.2551027281913102
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.5,
+      "condicionada": 1.0,
+      "palabras": 2.0,
+      "wer": 0.25606264735601214
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.5,
+      "condicionada": 1.0,
+      "palabras": 4.0,
+      "wer": 0.25761199056921524
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.5,
+      "condicionada": 1.5,
+      "palabras": -1.0,
+      "wer": 0.2557426743011115
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.5,
+      "condicionada": 1.5,
+      "palabras": 0.0,
+      "wer": 0.2560458066689121
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.5,
+      "condicionada": 1.5,
+      "palabras": 1.0,
+      "wer": 0.256500505220613
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.5,
+      "condicionada": 1.5,
+      "palabras": 2.0,
+      "wer": 0.25688784102391377
+    },
+    {
+      "ngrama": 0.5,
+      "llm": 1.5,
+      "condicionada": 1.5,
+      "palabras": 4.0,
+      "wer": 0.25803300774671606
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.0,
+      "condicionada": 0.0,
+      "palabras": -1.0,
+      "wer": 0.28368137420006734
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.0,
+      "condicionada": 0.0,
+      "palabras": 0.0,
+      "wer": 0.2862916807005726
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.0,
+      "condicionada": 0.0,
+      "palabras": 1.0,
+      "wer": 0.29181542606938365
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.0,
+      "condicionada": 0.0,
+      "palabras": 2.0,
+      "wer": 0.29772650724149546
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.0,
+      "condicionada": 0.0,
+      "palabras": 4.0,
+      "wer": 0.3161502189289323
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.0,
+      "condicionada": 0.25,
+      "palabras": -1.0,
+      "wer": 0.2656955203772314
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.0,
+      "condicionada": 0.25,
+      "palabras": 0.0,
+      "wer": 0.26702593465813407
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.0,
+      "condicionada": 0.25,
+      "palabras": 1.0,
+      "wer": 0.26872684405523745
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.0,
+      "condicionada": 0.25,
+      "palabras": 2.0,
+      "wer": 0.2715392388009431
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.0,
+      "condicionada": 0.25,
+      "palabras": 4.0,
+      "wer": 0.2800437857864601
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.0,
+      "condicionada": 0.5,
+      "palabras": -1.0,
+      "wer": 0.261502189289323
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.0,
+      "condicionada": 0.5,
+      "palabras": 0.0,
+      "wer": 0.2623442236443247
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.0,
+      "condicionada": 0.5,
+      "palabras": 1.0,
+      "wer": 0.26394408891882787
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.0,
+      "condicionada": 0.5,
+      "palabras": 2.0,
+      "wer": 0.2650555742674301
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.0,
+      "condicionada": 0.5,
+      "palabras": 4.0,
+      "wer": 0.268979454361738
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.0,
+      "condicionada": 1.0,
+      "palabras": -1.0,
+      "wer": 0.26249578982822497
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.0,
+      "condicionada": 1.0,
+      "palabras": 0.0,
+      "wer": 0.26313573593802625
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.0,
+      "condicionada": 1.0,
+      "palabras": 1.0,
+      "wer": 0.26384304479622767
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.0,
+      "condicionada": 1.0,
+      "palabras": 2.0,
+      "wer": 0.2646345570899293
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.0,
+      "condicionada": 1.0,
+      "palabras": 4.0,
+      "wer": 0.2663017851128326
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.0,
+      "condicionada": 1.5,
+      "palabras": -1.0,
+      "wer": 0.2643145840350286
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.0,
+      "condicionada": 1.5,
+      "palabras": 0.0,
+      "wer": 0.2646008757157292
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.0,
+      "condicionada": 1.5,
+      "palabras": 1.0,
+      "wer": 0.26502189289323
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.0,
+      "condicionada": 1.5,
+      "palabras": 2.0,
+      "wer": 0.26567867969013137
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.0,
+      "condicionada": 1.5,
+      "palabras": 4.0,
+      "wer": 0.2666891209161334
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.25,
+      "condicionada": 0.0,
+      "palabras": -1.0,
+      "wer": 0.26788480970023576
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.25,
+      "condicionada": 0.0,
+      "palabras": 0.0,
+      "wer": 0.2703098686426406
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.25,
+      "condicionada": 0.0,
+      "palabras": 1.0,
+      "wer": 0.27443583698214885
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.25,
+      "condicionada": 0.0,
+      "palabras": 2.0,
+      "wer": 0.2800437857864601
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.25,
+      "condicionada": 0.0,
+      "palabras": 4.0,
+      "wer": 0.29477938699898953
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.25,
+      "condicionada": 0.25,
+      "palabras": -1.0,
+      "wer": 0.25511956887841025
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.25,
+      "condicionada": 0.25,
+      "palabras": 0.0,
+      "wer": 0.255995284607612
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.25,
+      "condicionada": 0.25,
+      "palabras": 1.0,
+      "wer": 0.2583866621758168
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.25,
+      "condicionada": 0.25,
+      "palabras": 2.0,
+      "wer": 0.2605927921859212
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.25,
+      "condicionada": 0.25,
+      "palabras": 4.0,
+      "wer": 0.2683395082519367
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.25,
+      "condicionada": 0.5,
+      "palabras": -1.0,
+      "wer": 0.2537049511620074
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.25,
+      "condicionada": 0.5,
+      "palabras": 0.0,
+      "wer": 0.2543954193331088
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.25,
+      "condicionada": 0.5,
+      "palabras": 1.0,
+      "wer": 0.25557426743011114
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.25,
+      "condicionada": 0.5,
+      "palabras": 2.0,
+      "wer": 0.2573425395756147
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.25,
+      "condicionada": 0.5,
+      "palabras": 4.0,
+      "wer": 0.2615358706635231
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.25,
+      "condicionada": 1.0,
+      "palabras": -1.0,
+      "wer": 0.257477265072415
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.25,
+      "condicionada": 1.0,
+      "palabras": 0.0,
+      "wer": 0.2581508925564163
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.25,
+      "condicionada": 1.0,
+      "palabras": 1.0,
+      "wer": 0.2588076793533176
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.25,
+      "condicionada": 1.0,
+      "palabras": 2.0,
+      "wer": 0.259498147524419
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.25,
+      "condicionada": 1.0,
+      "palabras": 4.0,
+      "wer": 0.26167059616032334
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.25,
+      "condicionada": 1.5,
+      "palabras": -1.0,
+      "wer": 0.26082856180532166
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.25,
+      "condicionada": 1.5,
+      "palabras": 0.0,
+      "wer": 0.26118221623442234
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.25,
+      "condicionada": 1.5,
+      "palabras": 1.0,
+      "wer": 0.2616032334119232
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.25,
+      "condicionada": 1.5,
+      "palabras": 2.0,
+      "wer": 0.2621084540249242
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.25,
+      "condicionada": 1.5,
+      "palabras": 4.0,
+      "wer": 0.2634051869316268
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.5,
+      "condicionada": 0.0,
+      "palabras": -1.0,
+      "wer": 0.26549343213203097
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.5,
+      "condicionada": 0.0,
+      "palabras": 0.0,
+      "wer": 0.2661502189289323
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.5,
+      "condicionada": 0.0,
+      "palabras": 1.0,
+      "wer": 0.2687436847423375
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.5,
+      "condicionada": 0.0,
+      "palabras": 2.0,
+      "wer": 0.2731391040754463
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.5,
+      "condicionada": 0.0,
+      "palabras": 4.0,
+      "wer": 0.28551700909397104
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.5,
+      "condicionada": 0.25,
+      "palabras": -1.0,
+      "wer": 0.2519703603907039
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.5,
+      "condicionada": 0.25,
+      "palabras": 0.0,
+      "wer": 0.25284607611990567
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.5,
+      "condicionada": 0.25,
+      "palabras": 1.0,
+      "wer": 0.2549511620074099
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.5,
+      "condicionada": 0.25,
+      "palabras": 2.0,
+      "wer": 0.2568373189626137
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.5,
+      "condicionada": 0.25,
+      "palabras": 4.0,
+      "wer": 0.2628494442573257
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.5,
+      "condicionada": 0.5,
+      "palabras": -1.0,
+      "wer": 0.24991579656449983
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.5,
+      "condicionada": 0.5,
+      "palabras": 0.0,
+      "wer": 0.250522061300101
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.5,
+      "condicionada": 0.5,
+      "palabras": 1.0,
+      "wer": 0.2517514314584035
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.5,
+      "condicionada": 0.5,
+      "palabras": 2.0,
+      "wer": 0.25348602222970695
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.5,
+      "condicionada": 0.5,
+      "palabras": 4.0,
+      "wer": 0.2566015493432132
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.5,
+      "condicionada": 1.0,
+      "palabras": -1.0,
+      "wer": 0.2543448972718087
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.5,
+      "condicionada": 1.0,
+      "palabras": 0.0,
+      "wer": 0.2550858875042102
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.5,
+      "condicionada": 1.0,
+      "palabras": 1.0,
+      "wer": 0.2553890198720108
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.5,
+      "condicionada": 1.0,
+      "palabras": 2.0,
+      "wer": 0.25618053216571235
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.5,
+      "condicionada": 1.0,
+      "palabras": 4.0,
+      "wer": 0.25811721118221626
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.5,
+      "condicionada": 1.5,
+      "palabras": -1.0,
+      "wer": 0.257982485685416
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.5,
+      "condicionada": 1.5,
+      "palabras": 0.0,
+      "wer": 0.25836982148871673
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.5,
+      "condicionada": 1.5,
+      "palabras": 1.0,
+      "wer": 0.2588076793533176
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.5,
+      "condicionada": 1.5,
+      "palabras": 2.0,
+      "wer": 0.2593465813405187
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.5,
+      "condicionada": 1.5,
+      "palabras": 4.0,
+      "wer": 0.26062647356012125
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.75,
+      "condicionada": 0.0,
+      "palabras": -1.0,
+      "wer": 0.26881104749073764
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.75,
+      "condicionada": 0.0,
+      "palabras": 0.0,
+      "wer": 0.26921522398113845
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.75,
+      "condicionada": 0.0,
+      "palabras": 1.0,
+      "wer": 0.27047827551364095
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.75,
+      "condicionada": 0.0,
+      "palabras": 2.0,
+      "wer": 0.2727517682721455
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.75,
+      "condicionada": 0.0,
+      "palabras": 4.0,
+      "wer": 0.28196362411586395
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.75,
+      "condicionada": 0.25,
+      "palabras": -1.0,
+      "wer": 0.25287975749410574
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.75,
+      "condicionada": 0.25,
+      "palabras": 0.0,
+      "wer": 0.2538396766588077
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.75,
+      "condicionada": 0.25,
+      "palabras": 1.0,
+      "wer": 0.2550690468171101
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.75,
+      "condicionada": 0.25,
+      "palabras": 2.0,
+      "wer": 0.25717413270461437
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.75,
+      "condicionada": 0.25,
+      "palabras": 4.0,
+      "wer": 0.2619063657797238
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.75,
+      "condicionada": 0.5,
+      "palabras": -1.0,
+      "wer": 0.2509599191647019
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.75,
+      "condicionada": 0.5,
+      "palabras": 0.0,
+      "wer": 0.25119568878410237
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.75,
+      "condicionada": 0.5,
+      "palabras": 1.0,
+      "wer": 0.2525934658134052
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.75,
+      "condicionada": 0.5,
+      "palabras": 2.0,
+      "wer": 0.2538059952846076
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.75,
+      "condicionada": 0.5,
+      "palabras": 4.0,
+      "wer": 0.25700572583361403
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.75,
+      "condicionada": 1.0,
+      "palabras": -1.0,
+      "wer": 0.25316604917480634
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.75,
+      "condicionada": 1.0,
+      "palabras": 0.0,
+      "wer": 0.2537386325362075
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.75,
+      "condicionada": 1.0,
+      "palabras": 1.0,
+      "wer": 0.2544627820815089
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.75,
+      "condicionada": 1.0,
+      "palabras": 2.0,
+      "wer": 0.2554058605591108
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.75,
+      "condicionada": 1.0,
+      "palabras": 4.0,
+      "wer": 0.25702256652071404
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.75,
+      "condicionada": 1.5,
+      "palabras": -1.0,
+      "wer": 0.2570394072078141
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.75,
+      "condicionada": 1.5,
+      "palabras": 0.0,
+      "wer": 0.25737622094981477
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.75,
+      "condicionada": 1.5,
+      "palabras": 1.0,
+      "wer": 0.2576961940047154
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.75,
+      "condicionada": 1.5,
+      "palabras": 2.0,
+      "wer": 0.2582856180532166
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 0.75,
+      "condicionada": 1.5,
+      "palabras": 4.0,
+      "wer": 0.2595486695857191
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.0,
+      "condicionada": 0.0,
+      "palabras": -1.0,
+      "wer": 0.2759346581340519
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.0,
+      "condicionada": 0.0,
+      "palabras": 0.0,
+      "wer": 0.2759178174469518
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.0,
+      "condicionada": 0.0,
+      "palabras": 1.0,
+      "wer": 0.2769619400471539
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.0,
+      "condicionada": 0.0,
+      "palabras": 2.0,
+      "wer": 0.2786291680700573
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.0,
+      "condicionada": 0.0,
+      "palabras": 4.0,
+      "wer": 0.28427079824856855
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.0,
+      "condicionada": 0.25,
+      "palabras": -1.0,
+      "wer": 0.25803300774671606
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.0,
+      "condicionada": 0.25,
+      "palabras": 0.0,
+      "wer": 0.25803300774671606
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.0,
+      "condicionada": 0.25,
+      "palabras": 1.0,
+      "wer": 0.2591276524082183
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.0,
+      "condicionada": 0.25,
+      "palabras": 2.0,
+      "wer": 0.2604580666891209
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.0,
+      "condicionada": 0.25,
+      "palabras": 4.0,
+      "wer": 0.26428090266082854
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.0,
+      "condicionada": 0.5,
+      "palabras": -1.0,
+      "wer": 0.25318288986190635
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.0,
+      "condicionada": 0.5,
+      "palabras": 0.0,
+      "wer": 0.2536544291007073
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.0,
+      "condicionada": 0.5,
+      "palabras": 1.0,
+      "wer": 0.25410912765240823
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.0,
+      "condicionada": 0.5,
+      "palabras": 2.0,
+      "wer": 0.2550690468171101
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.0,
+      "condicionada": 0.5,
+      "palabras": 4.0,
+      "wer": 0.25781407881441565
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.0,
+      "condicionada": 1.0,
+      "palabras": -1.0,
+      "wer": 0.25338497810710675
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.0,
+      "condicionada": 1.0,
+      "palabras": 0.0,
+      "wer": 0.2535533849781071
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.0,
+      "condicionada": 1.0,
+      "palabras": 1.0,
+      "wer": 0.25421017177500843
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.0,
+      "condicionada": 1.0,
+      "palabras": 2.0,
+      "wer": 0.25500168406871
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.0,
+      "condicionada": 1.0,
+      "palabras": 4.0,
+      "wer": 0.25707308858201416
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.0,
+      "condicionada": 1.5,
+      "palabras": -1.0,
+      "wer": 0.2559447625463119
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.0,
+      "condicionada": 1.5,
+      "palabras": 0.0,
+      "wer": 0.2562478949141125
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.0,
+      "condicionada": 1.5,
+      "palabras": 1.0,
+      "wer": 0.2566520714045133
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.0,
+      "condicionada": 1.5,
+      "palabras": 2.0,
+      "wer": 0.25727517682721457
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.0,
+      "condicionada": 1.5,
+      "palabras": 4.0,
+      "wer": 0.2586392724823173
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.5,
+      "condicionada": 0.0,
+      "palabras": -1.0,
+      "wer": 0.28811047490737623
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.5,
+      "condicionada": 0.0,
+      "palabras": 0.0,
+      "wer": 0.2876389356685753
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.5,
+      "condicionada": 0.0,
+      "palabras": 1.0,
+      "wer": 0.2881946783428764
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.5,
+      "condicionada": 0.0,
+      "palabras": 2.0,
+      "wer": 0.28891882788817785
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.5,
+      "condicionada": 0.0,
+      "palabras": 4.0,
+      "wer": 0.2918491074435837
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.5,
+      "condicionada": 0.25,
+      "palabras": -1.0,
+      "wer": 0.2709329740653419
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.5,
+      "condicionada": 0.25,
+      "palabras": 0.0,
+      "wer": 0.2711519029976423
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.5,
+      "condicionada": 0.25,
+      "palabras": 1.0,
+      "wer": 0.27118558437184237
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.5,
+      "condicionada": 0.25,
+      "palabras": 2.0,
+      "wer": 0.27212866284944426
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.5,
+      "condicionada": 0.25,
+      "palabras": 4.0,
+      "wer": 0.2735601212529471
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.5,
+      "condicionada": 0.5,
+      "palabras": -1.0,
+      "wer": 0.2613169417312226
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.5,
+      "condicionada": 0.5,
+      "palabras": 0.0,
+      "wer": 0.2611990569215224
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.5,
+      "condicionada": 0.5,
+      "palabras": 1.0,
+      "wer": 0.26146850791512294
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.5,
+      "condicionada": 0.5,
+      "palabras": 2.0,
+      "wer": 0.2619063657797238
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.5,
+      "condicionada": 0.5,
+      "palabras": 4.0,
+      "wer": 0.26353991242842706
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.5,
+      "condicionada": 1.0,
+      "palabras": -1.0,
+      "wer": 0.25592792185921187
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.5,
+      "condicionada": 1.0,
+      "palabras": 0.0,
+      "wer": 0.2560963287302122
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.5,
+      "condicionada": 1.0,
+      "palabras": 1.0,
+      "wer": 0.2562478949141125
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.5,
+      "condicionada": 1.0,
+      "palabras": 2.0,
+      "wer": 0.2568373189626137
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.5,
+      "condicionada": 1.0,
+      "palabras": 4.0,
+      "wer": 0.25843718423711687
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.5,
+      "condicionada": 1.5,
+      "palabras": -1.0,
+      "wer": 0.2566520714045133
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.5,
+      "condicionada": 1.5,
+      "palabras": 0.0,
+      "wer": 0.25676995621421356
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.5,
+      "condicionada": 1.5,
+      "palabras": 1.0,
+      "wer": 0.25717413270461437
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.5,
+      "condicionada": 1.5,
+      "palabras": 2.0,
+      "wer": 0.2576793533176154
+    },
+    {
+      "ngrama": 0.75,
+      "llm": 1.5,
+      "condicionada": 1.5,
+      "palabras": 4.0,
+      "wer": 0.25867295385651734
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.0,
+      "condicionada": 0.0,
+      "palabras": -1.0,
+      "wer": 0.2796564499831593
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.0,
+      "condicionada": 0.0,
+      "palabras": 1.0,
+      "wer": 0.28406871000336814
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.0,
+      "condicionada": 0.0,
+      "palabras": 2.0,
+      "wer": 0.28937352643987874
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.0,
+      "condicionada": 0.0,
+      "palabras": 4.0,
+      "wer": 0.30478275513640957
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.0,
+      "condicionada": 0.25,
+      "palabras": -1.0,
+      "wer": 0.2603738632536208
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.0,
+      "condicionada": 0.25,
+      "palabras": 0.0,
+      "wer": 0.26136746379252274
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.0,
+      "condicionada": 0.25,
+      "palabras": 1.0,
+      "wer": 0.2628494442573257
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.0,
+      "condicionada": 0.25,
+      "palabras": 2.0,
+      "wer": 0.2652576625126305
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.0,
+      "condicionada": 0.25,
+      "palabras": 4.0,
+      "wer": 0.27258336140114514
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.0,
+      "condicionada": 0.5,
+      "palabras": -1.0,
+      "wer": 0.2575783091950152
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.0,
+      "condicionada": 0.5,
+      "palabras": 0.0,
+      "wer": 0.2583024587403166
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.0,
+      "condicionada": 0.5,
+      "palabras": 1.0,
+      "wer": 0.25948130683731896
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.0,
+      "condicionada": 0.5,
+      "palabras": 2.0,
+      "wer": 0.26108117211182214
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.0,
+      "condicionada": 0.5,
+      "palabras": 4.0,
+      "wer": 0.2645503536544291
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.0,
+      "condicionada": 1.0,
+      "palabras": -1.0,
+      "wer": 0.26000336813742003
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.0,
+      "condicionada": 1.0,
+      "palabras": 0.0,
+      "wer": 0.26040754462782084
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.0,
+      "condicionada": 1.0,
+      "palabras": 1.0,
+      "wer": 0.26098012798922193
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.0,
+      "condicionada": 1.0,
+      "palabras": 2.0,
+      "wer": 0.26167059616032334
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.0,
+      "condicionada": 1.0,
+      "palabras": 4.0,
+      "wer": 0.2637083192994274
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.0,
+      "condicionada": 1.5,
+      "palabras": -1.0,
+      "wer": 0.26263051532502524
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.0,
+      "condicionada": 1.5,
+      "palabras": 0.0,
+      "wer": 0.2630515325025261
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.0,
+      "condicionada": 1.5,
+      "palabras": 1.0,
+      "wer": 0.26343886830582686
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.0,
+      "condicionada": 1.5,
+      "palabras": 2.0,
+      "wer": 0.26392724823172786
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.0,
+      "condicionada": 1.5,
+      "palabras": 4.0,
+      "wer": 0.2649545301448299
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.25,
+      "condicionada": 0.0,
+      "palabras": -1.0,
+      "wer": 0.27078140788144156
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.25,
+      "condicionada": 0.0,
+      "palabras": 0.0,
+      "wer": 0.27140451330414284
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.25,
+      "condicionada": 0.0,
+      "palabras": 1.0,
+      "wer": 0.27388009430784777
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.25,
+      "condicionada": 0.0,
+      "palabras": 2.0,
+      "wer": 0.277484001347255
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.25,
+      "condicionada": 0.0,
+      "palabras": 4.0,
+      "wer": 0.2911923206466824
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.25,
+      "condicionada": 0.25,
+      "palabras": -1.0,
+      "wer": 0.2550522061300101
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.25,
+      "condicionada": 0.25,
+      "palabras": 0.0,
+      "wer": 0.2558100370495116
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.25,
+      "condicionada": 0.25,
+      "palabras": 1.0,
+      "wer": 0.25700572583361403
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.25,
+      "condicionada": 0.25,
+      "palabras": 2.0,
+      "wer": 0.2593465813405187
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.25,
+      "condicionada": 0.25,
+      "palabras": 4.0,
+      "wer": 0.26611653755473225
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.25,
+      "condicionada": 0.5,
+      "palabras": -1.0,
+      "wer": 0.2522061300101044
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.25,
+      "condicionada": 0.5,
+      "palabras": 0.0,
+      "wer": 0.253014482990906
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.25,
+      "condicionada": 0.5,
+      "palabras": 1.0,
+      "wer": 0.2539070394072078
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.25,
+      "condicionada": 0.5,
+      "palabras": 2.0,
+      "wer": 0.25532165712361066
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.25,
+      "condicionada": 0.5,
+      "palabras": 4.0,
+      "wer": 0.2592455372179185
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.25,
+      "condicionada": 1.0,
+      "palabras": -1.0,
+      "wer": 0.2559447625463119
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.25,
+      "condicionada": 1.0,
+      "palabras": 0.0,
+      "wer": 0.2563152576625126
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.25,
+      "condicionada": 1.0,
+      "palabras": 1.0,
+      "wer": 0.2571572920175143
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.25,
+      "condicionada": 1.0,
+      "palabras": 2.0,
+      "wer": 0.2576793533176154
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.25,
+      "condicionada": 1.0,
+      "palabras": 4.0,
+      "wer": 0.25981812057931963
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.25,
+      "condicionada": 1.5,
+      "palabras": -1.0,
+      "wer": 0.25906028965981814
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.25,
+      "condicionada": 1.5,
+      "palabras": 0.0,
+      "wer": 0.2592286965308185
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.25,
+      "condicionada": 1.5,
+      "palabras": 1.0,
+      "wer": 0.25961603233411923
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.25,
+      "condicionada": 1.5,
+      "palabras": 2.0,
+      "wer": 0.26007073088582017
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.25,
+      "condicionada": 1.5,
+      "palabras": 4.0,
+      "wer": 0.2612158976086224
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.5,
+      "condicionada": 0.0,
+      "palabras": -1.0,
+      "wer": 0.2714381946783429
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.5,
+      "condicionada": 0.0,
+      "palabras": 0.0,
+      "wer": 0.2707140451330414
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.5,
+      "condicionada": 0.0,
+      "palabras": 1.0,
+      "wer": 0.27142135399124284
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.5,
+      "condicionada": 0.0,
+      "palabras": 2.0,
+      "wer": 0.27382957224654764
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.5,
+      "condicionada": 0.0,
+      "palabras": 4.0,
+      "wer": 0.28324351633546646
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.5,
+      "condicionada": 0.25,
+      "palabras": -1.0,
+      "wer": 0.2551700909397103
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.5,
+      "condicionada": 0.25,
+      "palabras": 0.0,
+      "wer": 0.2557089929269114
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.5,
+      "condicionada": 0.25,
+      "palabras": 1.0,
+      "wer": 0.25666891209161335
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.5,
+      "condicionada": 0.25,
+      "palabras": 2.0,
+      "wer": 0.2588918827888178
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.5,
+      "condicionada": 0.25,
+      "palabras": 4.0,
+      "wer": 0.2631862579993264
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.5,
+      "condicionada": 0.5,
+      "palabras": -1.0,
+      "wer": 0.2518861569552038
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.5,
+      "condicionada": 0.5,
+      "palabras": 0.0,
+      "wer": 0.2524082182553048
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.5,
+      "condicionada": 0.5,
+      "palabras": 1.0,
+      "wer": 0.2533176153587066
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.5,
+      "condicionada": 0.5,
+      "palabras": 2.0,
+      "wer": 0.2545806668912092
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.5,
+      "condicionada": 0.5,
+      "palabras": 4.0,
+      "wer": 0.25833614011451667
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.5,
+      "condicionada": 1.0,
+      "palabras": -1.0,
+      "wer": 0.25451330414280904
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.5,
+      "condicionada": 1.0,
+      "palabras": 0.0,
+      "wer": 0.25511956887841025
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.5,
+      "condicionada": 1.0,
+      "palabras": 1.0,
+      "wer": 0.25577635567531154
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.5,
+      "condicionada": 1.0,
+      "palabras": 2.0,
+      "wer": 0.256500505220613
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.5,
+      "condicionada": 1.0,
+      "palabras": 4.0,
+      "wer": 0.25813405186931626
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.5,
+      "condicionada": 1.5,
+      "palabras": -1.0,
+      "wer": 0.25762883125631525
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.5,
+      "condicionada": 1.5,
+      "palabras": 0.0,
+      "wer": 0.2579656449983159
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.5,
+      "condicionada": 1.5,
+      "palabras": 1.0,
+      "wer": 0.25826877736611653
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.5,
+      "condicionada": 1.5,
+      "palabras": 2.0,
+      "wer": 0.25875715729201754
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.5,
+      "condicionada": 1.5,
+      "palabras": 4.0,
+      "wer": 0.2601549343213203
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.75,
+      "condicionada": 0.0,
+      "palabras": -1.0,
+      "wer": 0.27652408218255303
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.75,
+      "condicionada": 0.0,
+      "palabras": 0.0,
+      "wer": 0.27628831256315256
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.75,
+      "condicionada": 0.0,
+      "palabras": 1.0,
+      "wer": 0.27667564836645336
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.75,
+      "condicionada": 0.0,
+      "palabras": 2.0,
+      "wer": 0.2776692489053553
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.75,
+      "condicionada": 0.0,
+      "palabras": 4.0,
+      "wer": 0.28386662175816774
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.75,
+      "condicionada": 0.25,
+      "palabras": -1.0,
+      "wer": 0.25821825530481646
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.75,
+      "condicionada": 0.25,
+      "palabras": 0.0,
+      "wer": 0.25803300774671606
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.75,
+      "condicionada": 0.25,
+      "palabras": 1.0,
+      "wer": 0.2589255641630179
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.75,
+      "condicionada": 0.25,
+      "palabras": 2.0,
+      "wer": 0.2603738632536208
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.75,
+      "condicionada": 0.25,
+      "palabras": 4.0,
+      "wer": 0.26374200067362746
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.75,
+      "condicionada": 0.5,
+      "palabras": -1.0,
+      "wer": 0.25348602222970695
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.75,
+      "condicionada": 0.5,
+      "palabras": 0.0,
+      "wer": 0.25348602222970695
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.75,
+      "condicionada": 0.5,
+      "palabras": 1.0,
+      "wer": 0.2542606938363085
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.75,
+      "condicionada": 0.5,
+      "palabras": 2.0,
+      "wer": 0.25503536544291006
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.75,
+      "condicionada": 0.5,
+      "palabras": 4.0,
+      "wer": 0.25831929942741666
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.75,
+      "condicionada": 1.0,
+      "palabras": -1.0,
+      "wer": 0.2538565173459077
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.75,
+      "condicionada": 1.0,
+      "palabras": 0.0,
+      "wer": 0.25422701246210844
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.75,
+      "condicionada": 1.0,
+      "palabras": 1.0,
+      "wer": 0.25471539238800944
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.75,
+      "condicionada": 1.0,
+      "palabras": 2.0,
+      "wer": 0.2557931963624116
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.75,
+      "condicionada": 1.0,
+      "palabras": 4.0,
+      "wer": 0.2575614685079151
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.75,
+      "condicionada": 1.5,
+      "palabras": -1.0,
+      "wer": 0.2565510272819131
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.75,
+      "condicionada": 1.5,
+      "palabras": 0.0,
+      "wer": 0.25697204445941396
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.75,
+      "condicionada": 1.5,
+      "palabras": 1.0,
+      "wer": 0.25730885820141464
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.75,
+      "condicionada": 1.5,
+      "palabras": 2.0,
+      "wer": 0.25771303469181545
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 0.75,
+      "condicionada": 1.5,
+      "palabras": 4.0,
+      "wer": 0.2590434489727181
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.0,
+      "condicionada": 0.0,
+      "palabras": -1.0,
+      "wer": 0.28354664870326707
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.0,
+      "condicionada": 0.0,
+      "palabras": 0.0,
+      "wer": 0.28302458740316605
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.0,
+      "condicionada": 0.0,
+      "palabras": 1.0,
+      "wer": 0.28312563152576625
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.0,
+      "condicionada": 0.0,
+      "palabras": 2.0,
+      "wer": 0.2837992590097676
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.0,
+      "condicionada": 0.0,
+      "palabras": 4.0,
+      "wer": 0.28736948467497475
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.0,
+      "condicionada": 0.25,
+      "palabras": -1.0,
+      "wer": 0.2635735938026271
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.0,
+      "condicionada": 0.25,
+      "palabras": 0.0,
+      "wer": 0.2635735938026271
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.0,
+      "condicionada": 0.25,
+      "palabras": 1.0,
+      "wer": 0.2636914786123274
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.0,
+      "condicionada": 0.25,
+      "palabras": 2.0,
+      "wer": 0.2642472212866285
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.0,
+      "condicionada": 0.25,
+      "palabras": 4.0,
+      "wer": 0.2670427753452341
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.0,
+      "condicionada": 0.5,
+      "palabras": -1.0,
+      "wer": 0.25676995621421356
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.0,
+      "condicionada": 0.5,
+      "palabras": 0.0,
+      "wer": 0.25678679690131356
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.0,
+      "condicionada": 0.5,
+      "palabras": 1.0,
+      "wer": 0.25727517682721457
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.0,
+      "condicionada": 0.5,
+      "palabras": 2.0,
+      "wer": 0.25803300774671606
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.0,
+      "condicionada": 0.5,
+      "palabras": 4.0,
+      "wer": 0.25961603233411923
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.0,
+      "condicionada": 1.0,
+      "palabras": -1.0,
+      "wer": 0.2543954193331088
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.0,
+      "condicionada": 1.0,
+      "palabras": 0.0,
+      "wer": 0.2547659144493095
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.0,
+      "condicionada": 1.0,
+      "palabras": 1.0,
+      "wer": 0.2549511620074099
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.0,
+      "condicionada": 1.0,
+      "palabras": 2.0,
+      "wer": 0.255506904681711
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.0,
+      "condicionada": 1.0,
+      "palabras": 4.0,
+      "wer": 0.25740990232401484
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.0,
+      "condicionada": 1.5,
+      "palabras": -1.0,
+      "wer": 0.2567531155271135
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.0,
+      "condicionada": 1.5,
+      "palabras": 0.0,
+      "wer": 0.2569383630852139
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.0,
+      "condicionada": 1.5,
+      "palabras": 1.0,
+      "wer": 0.25737622094981477
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.0,
+      "condicionada": 1.5,
+      "palabras": 2.0,
+      "wer": 0.2580666891209161
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.0,
+      "condicionada": 1.5,
+      "palabras": 4.0,
+      "wer": 0.258992926911418
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.5,
+      "condicionada": 0.0,
+      "palabras": -1.0,
+      "wer": 0.2941731222633883
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.5,
+      "condicionada": 0.0,
+      "palabras": 0.0,
+      "wer": 0.29307847760188616
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.5,
+      "condicionada": 0.0,
+      "palabras": 1.0,
+      "wer": 0.2928090266082856
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.5,
+      "condicionada": 0.0,
+      "palabras": 2.0,
+      "wer": 0.2932300437857865
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.5,
+      "condicionada": 0.0,
+      "palabras": 4.0,
+      "wer": 0.29493095318288987
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.5,
+      "condicionada": 0.25,
+      "palabras": -1.0,
+      "wer": 0.2763556753115527
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.5,
+      "condicionada": 0.25,
+      "palabras": 0.0,
+      "wer": 0.2756483664533513
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.5,
+      "condicionada": 0.25,
+      "palabras": 1.0,
+      "wer": 0.27558100370495114
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.5,
+      "condicionada": 0.25,
+      "palabras": 2.0,
+      "wer": 0.2762041091276524
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.5,
+      "condicionada": 0.25,
+      "palabras": 4.0,
+      "wer": 0.27731559447625465
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.5,
+      "condicionada": 0.5,
+      "palabras": -1.0,
+      "wer": 0.26561131694173123
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.5,
+      "condicionada": 0.5,
+      "palabras": 0.0,
+      "wer": 0.2651397777029303
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.5,
+      "condicionada": 0.5,
+      "palabras": 1.0,
+      "wer": 0.2651060963287302
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.5,
+      "condicionada": 0.5,
+      "palabras": 2.0,
+      "wer": 0.26551027281913103
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.5,
+      "condicionada": 0.5,
+      "palabras": 4.0,
+      "wer": 0.26641966992253285
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.5,
+      "condicionada": 1.0,
+      "palabras": -1.0,
+      "wer": 0.25791512293701585
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.5,
+      "condicionada": 1.0,
+      "palabras": 0.0,
+      "wer": 0.2579488043112159
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.5,
+      "condicionada": 1.0,
+      "palabras": 1.0,
+      "wer": 0.2582856180532166
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.5,
+      "condicionada": 1.0,
+      "palabras": 2.0,
+      "wer": 0.25855506904681713
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.5,
+      "condicionada": 1.0,
+      "palabras": 4.0,
+      "wer": 0.25976759851801956
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.5,
+      "condicionada": 1.5,
+      "palabras": -1.0,
+      "wer": 0.2576793533176154
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.5,
+      "condicionada": 1.5,
+      "palabras": 0.0,
+      "wer": 0.2578477601886157
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.5,
+      "condicionada": 1.5,
+      "palabras": 1.0,
+      "wer": 0.25816773324351633
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.5,
+      "condicionada": 1.5,
+      "palabras": 2.0,
+      "wer": 0.2583866621758168
+    },
+    {
+      "ngrama": 1.0,
+      "llm": 1.5,
+      "condicionada": 1.5,
+      "palabras": 4.0,
+      "wer": 0.25948130683731896
+    }
+  ],
+  "modelo": {
+    "base": "Qwen/Qwen2.5-3B",
+    "revision": "3aab1f1954e9cc14eb9509a215f9e5ca08227a9b",
+    "commit": "3aab1f1954e9cc14eb9509a215f9e5ca08227a9b"
+  },
+  "adaptador": "checkpoints/lineaA/llm_qwen3b/e8866dpm/mejor_val",
+  "pliegues_sesion": 2,
+  "nbest": 100,
+  "firma": "abf1ef70579c1363de5955c4b1c81944ba0c5b16d6141029d001467c386ba259",
+  "config": {
+    "experimento": {
+      "nombre": "lineaA_reordenamiento_qwen3b",
+      "seed": 0
+    },
+    "nbest": "data/lineaA/nbest_trigrama_v1",
+    "pares": "data/lineaA/pares_ajuste_cruzado_v1",
+    "decodificador": "configs/final/decodificador_llm_lora.yaml",
+    "adaptador": "checkpoints/lineaA/llm_qwen3b/e8866dpm/mejor_val",
+    "puntuaciones": {
+      "llm": true,
+      "condicionada": true
+    },
+    "texto_llm": {
+      "mayuscula_inicial": true,
+      "punto_final": true
+    },
+    "batch_size": 32,
+    "rejilla": {
+      "ngrama": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "llm": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0,
+        1.5
+      ],
+      "condicionada": [
+        0.0,
+        0.25,
+        0.5,
+        1.0,
+        1.5
+      ],
+      "palabras": [
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        4.0
+      ]
+    },
+    "pliegues_sesion": 2,
+    "bootstrap": {
+      "remuestreos": 10000,
+      "confianza": 0.95,
+      "semilla": 20261127
+    },
+    "ejecucion": {
+      "dispositivo": "cuda",
+      "hilos_cpu": 2,
+      "bf16": true
+    },
+    "salida": "runs/lineaA/reordenamiento_qwen3b",
+    "tabla": "docs/resultados/lineaA_reordenamiento_qwen3b",
+    "wandb": {
+      "proyecto": "tiiac-2026",
+      "entidad": null,
+      "modo": "online",
+      "directorio": "runs/tracking"
+    }
+  },
+  "config_sha256": "ddfce024512b363490a9c054bfd61121807c938a79a1c991215ee38dfa99994e",
+  "listas_manifest_sha256": "3ec6dd0bc2e3a4732205bdb7e0d170b5e1a711125fc48d83cd6cabe3cae99447",
+  "wandb_run_id": "hmcz4t1f"
+}
