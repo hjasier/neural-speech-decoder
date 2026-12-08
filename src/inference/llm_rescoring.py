@@ -115,6 +115,17 @@ def candidate_scores(
     return llm, conditional
 
 
+def combined_scores(
+    candidates: Sequence[Any], llm: Sequence[float], conditional: Sequence[float], weights: dict[str, float],
+) -> list[float]:
+    """Puntuación combinada por candidata: acústica + ngrama + llm + condicionada + palabras."""
+    if not candidates or len(llm) != len(candidates) or len(conditional) != len(candidates):
+        raise ValueError("Cada candidata necesita sus dos puntuaciones del LLM.")
+    return [candidate.acoustic_score + weights["ngrama"] * candidate.language_score + weights["llm"] * llm_score
+            + weights["condicionada"] * conditional_score + weights["palabras"] * len(word_tokens(candidate.sentence))
+            for candidate, llm_score, conditional_score in zip(candidates, llm, conditional, strict=True)]
+
+
 def choose_candidate(
     candidates: Sequence[Any], llm: Sequence[float], conditional: Sequence[float], weights: dict[str, float],
 ) -> int:
@@ -123,9 +134,5 @@ def choose_candidate(
     Misma combinación que CandidateTable: acústica + ngrama·trigrama + llm·LLM
     + condicionada·adaptador + palabras·número de palabras.
     """
-    if not candidates or len(llm) != len(candidates) or len(conditional) != len(candidates):
-        raise ValueError("Cada candidata necesita sus dos puntuaciones del LLM.")
-    scores = [candidate.acoustic_score + weights["ngrama"] * candidate.language_score + weights["llm"] * llm_score
-              + weights["condicionada"] * conditional_score + weights["palabras"] * len(word_tokens(candidate.sentence))
-              for candidate, llm_score, conditional_score in zip(candidates, llm, conditional, strict=True)]
+    scores = combined_scores(candidates, llm, conditional, weights)
     return max(range(len(scores)), key=lambda index: (scores[index], -index))

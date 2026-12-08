@@ -175,6 +175,10 @@ def test_one_stream_feeds_four_columns_with_their_searches(tmp_path: Path, monke
         assert systems["ensamblado"]["text"] == "blank 2.7 clase 1"
         assert systems["ensamblado"]["phones"] == ["B"]
         assert systems["ensamblado_llm"]["text"] == "la del llm" and systems["ensamblado_llm"]["chosen"] == 1
+        assert systems["ensamblado_llm"]["top_candidates"] == [
+            {"rank": 2, "sentence": "la del llm", "score": 4.0, "chosen": True},
+            {"rank": 1, "sentence": "blank 2.7 clase 1", "score": 0.0, "chosen": False},
+        ]
         assert scored == [(["blank 2.7 clase 1", "la del llm"], "B")]
         assert sorted(search["blank_penalty"] for search in language.started) == [0.69, 2.7, 2.7]
         # Todas las GRU reciben la normalización de la frase (modo rodante).

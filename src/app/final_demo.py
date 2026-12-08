@@ -30,7 +30,7 @@ from src.app.speech_replay import DemoSamples, ReplaySample
 from src.data.speech import BIN_SECONDS
 from src.inference.ctc import IncrementalCTC
 from src.inference.ensemble import average_log_probabilities
-from src.inference.llm_rescoring import candidate_scores, choose_candidate
+from src.inference.llm_rescoring import candidate_scores, choose_candidate, combined_scores
 from src.inference.speech import OnlineSpeechDecoder
 from src.inference.trigram import TrigramDecoder
 
@@ -104,13 +104,26 @@ class MultiInbox(StreamInbox):
         """Progreso común (la cadena más lenta) y el texto de cada columna."""
         state = super().snapshot()
         state["split"] = self.split
-        state["systems"] = {name: {**column, "phones": list(column["phones"])} for name, column in self.columns.items()}
+        state["systems"] = {
+            name: {**column, "phones": list(column["phones"]),
+                   "top_candidates": None if column["top_candidates"] is None else list(column["top_candidates"])}
+            for name, column in self.columns.items()
+        }
         return state
 
 
 def _column(title: str, detail: str, status: str = "decoding") -> dict[str, Any]:
     return {"title": title, "detail": detail, "text": "", "phones": [], "status": status, "processed_bins": 0,
-            "packet_ms": 0.0, "processing_ms": 0.0, "llm_ms": None, "candidates": None, "chosen": None}
+            "packet_ms": 0.0, "processing_ms": 0.0, "llm_ms": None, "candidates": None, "chosen": None,
+            "top_candidates": None}
+
+
+def _top_candidates(candidates: Any, scores: list[float], chosen: int, limit: int = 5) -> list[dict[str, Any]]:
+    order = sorted(range(len(scores)), key=lambda index: (-scores[index], index))[:limit]
+    if 0 not in order and candidates:
+        order = [*order[:-1], 0]
+    return [{"rank": index + 1, "sentence": candidates[index].sentence, "score": round(float(scores[index]), 2),
+             "chosen": index == chosen} for index in order]
 
 
 class FinalDemoController:
@@ -316,8 +329,10 @@ class FinalDemoController:
             llm, conditional = candidate_scores(rescorer.model, rescorer.tokenizer,
                                                 [candidate.sentence for candidate in candidates], phone_text,
                                                 rescorer.spec, rescorer.data, rescorer.device)
+            scores = combined_scores(candidates, llm, conditional, rescorer.weights)
             chosen = choose_candidate(candidates, llm, conditional, rescorer.weights)
             self._set(flow, column, text=candidates[chosen].sentence, status="finished", chosen=chosen,
+                      top_candidates=_top_candidates(candidates, scores, chosen),
                       llm_ms=(perf_counter() - started) * 1000,
                       phones=[symbols[phone] for phone in phones])
         except Exception:
