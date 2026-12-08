@@ -10,6 +10,10 @@ Réplica causal en PyTorch de **Willett et al. (2023), A high-performance speech
 <!-- TODO: sustituir por el GIF de la demo final -->
 <img width="800" height="301" alt="demo" src="https://github.com/user-attachments/assets/152dc1bc-5ef9-4c01-ad6e-8561a39be824" />
 
+<img width="704" height="360" alt="ezgif-14beffe256c47bf8" src="https://github.com/user-attachments/assets/ad3cf1ff-691c-42aa-a8d6-20b9fdd9a1f1" />
+
+
+
 ## Resultados principales (test T12, 880 frases)
 
 Todas las decisiones de diseño se tomaron en validación (5 semillas, intervalos de confianza del 95 % por bootstrap pareado) y los cuatro sistemas finales se evaluaron **una única vez** en test, de forma estrictamente causal en bloques de 80 ms:
