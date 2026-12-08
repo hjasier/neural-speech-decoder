@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Decodificación causal de habla — Entrega final</title>
+  <link rel="stylesheet" href="vendor/reveal/dist/reset.css">
+  <link rel="stylesheet" href="vendor/reveal/dist/reveal.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- ============================================================
+           SLIDE 1 / 5 · El reto, punto de partida y 3 preguntas
+           ============================================================ -->
+      <section class="slide" data-slide="1">
+        <header class="slide-head">
+          <h1>Decodificación causal de habla intracortical</h1>
+          <div class="slide-counter" aria-label="Diapositiva 1 de 5">01 <span>/ 05</span></div>
+        </header>
+
+        <div class="s1-body">
+          <div class="s1-top">
+            <div class="pipe-box">
+              <div class="pipe-row">
+                <div class="pipe-node">
+                  <div class="pipe-title">Área 6v (T12)</div>
+                  <div class="pipe-sub">Bloques de 80 ms</div>
+                </div>
+                <svg class="pipe-arrow" viewBox="0 0 44 26" aria-hidden="true">
+                  <path class="flow-line" d="M2 13 H38"/>
+                  <path d="M31 6 L39 13 L31 20"/>
+                </svg>
+                <div class="pipe-node accent">
+                  <div class="pipe-title">GRU + CTC</div>
+                  <div class="pipe-sub">41 clases fonémicas</div>
+                </div>
+                <svg class="pipe-arrow" viewBox="0 0 44 26" aria-hidden="true">
+                  <path class="flow-line" d="M2 13 H38"/>
+                  <path d="M31 6 L39 13 L31 20"/>
+                </svg>
+                <div class="pipe-node">
+                  <div class="pipe-title">Lenguaje</div>
+                  <div class="pipe-sub">Trigrama + LLM</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="gap-box">
+              <div class="gap-item">
+                <div class="gap-meta">
+                  <strong>Willett et al. (2023)</strong>
+                  <span class="val blue">23,8 % WER</span>
+                </div>
+                <div class="gap-track"><div class="gap-fill blue" data-width="56.7%"></div></div>
+                <div class="gap-note">En directo · 10.850 frases · vocabulario de 125.000 palabras</div>
+              </div>
+
+              <div class="gap-item">
+                <div class="gap-meta">
+                  <strong>Réplica inicial (E1)</strong>
+                  <span class="val orange">37,95 % WER</span>
+                </div>
+                <div class="gap-track"><div class="gap-fill orange" data-width="90.4%"></div></div>
+                <div class="gap-note">Validación · normalización fija · 19 sesiones · 1 semilla</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="q-grid">
+            <article class="q-card fragment rise" data-fragment-index="0">
+              <div class="q-num">01</div>
+              <h2>Estabilizar y exprimir la red</h2>
+              <p>¿Qué causaba la brecha de 14 puntos y cuánto mejora el modelo causal?</p>
+            </article>
+
+            <article class="q-card fragment rise" data-fragment-index="1">
+              <div class="q-num">02</div>
+              <h2>Integrar un LLM moderno</h2>
+              <p>¿Sustituir al trigrama o reordenar sus hipótesis con Qwen2.5-3B + LoRA?</p>
+            </article>
+
+            <article class="q-card fragment rise" data-fragment-index="2">
+              <div class="q-num">03</div>
+              <h2>Transferir a otro usuario</h2>
+              <p>¿Sirve lo aprendido en T12 para mejorar o calibrar rápido a T15?</p>
+            </article>
+          </div>
+        </div>
+
+        <aside class="notes">
+          50 segundos. Presentar el problema en bloques de 80 ms y la brecha entre el 23,8 % del paper y nuestro 37,95 % de la E1.
+          Presentar las tres preguntas que guían la entrega final (validación con 5 semillas y test sellado una sola vez).
+        </aside>
+      </section>
+
+      <!-- ============================================================
+           SLIDE 2 / 5 · Decodificador acústico y búsqueda (val T12)
+           ============================================================ -->
+      <section class="slide" data-slide="2">
+        <header class="slide-head">
+          <h1>La señal pesa más que la arquitectura (val T12)</h1>
+          <div class="slide-counter" aria-label="Diapositiva 2 de 5">02 <span>/ 05</span></div>
+        </header>
+
+        <div class="s2-body">
+          <div class="bars-panel" id="s2-bars">
+            <div class="ref-line" id="s2-ref" aria-hidden="true">
+              <div class="ref-tag">No causal por bloque: 26,53 %</div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-label">Normalización fija<small>como en la E1 (24 sesiones)</small></div>
+              <div class="bar-track">
+                <div class="bar-fill orange" data-width="93.1%"></div>
+              </div>
+              <div class="bar-val orange">39,12 %</div>
+            </div>
+
+            <div class="bar-row fragment rise" data-fragment-index="0" data-trigger="s2-rodante">
+              <div class="bar-label">Normalización rodante<small>causal · suelo 10 % en desviación</small></div>
+              <div class="bar-track">
+                <div class="bar-fill blue" data-width="67.1%">−10,92 pts</div>
+              </div>
+              <div class="bar-val">28,20 %</div>
+            </div>
+
+            <div class="bar-row fragment rise" data-fragment-index="1">
+              <div class="bar-label">+ 20.001 pasos<small>doble de entrenamiento</small></div>
+              <div class="bar-track">
+                <div class="bar-fill blue2" data-width="64.3%">−1,21</div>
+              </div>
+              <div class="bar-val">26,99 %</div>
+            </div>
+
+            <div class="bar-row fragment rise" data-fragment-index="2">
+              <div class="bar-label">+ Búsqueda ajustada<small>penalización blank: log 2 → log 15</small></div>
+              <div class="bar-track">
+                <div class="bar-fill blue2" data-width="62.9%">−0,59</div>
+              </div>
+              <div class="bar-val">26,40 %</div>
+            </div>
+
+            <div class="bar-row fragment rise" data-fragment-index="3">
+              <div class="bar-label">+ Ensamblado (×5)<small>media de log-probabilidades</small></div>
+              <div class="bar-track">
+                <div class="bar-fill green" data-width="60.1%">−1,18 pareado</div>
+              </div>
+              <div class="bar-val green">25,23 %</div>
+            </div>
+          </div>
+
+          <div class="s2-side">
+            <div class="info-card warn fragment rise" data-fragment-index="1">
+              <h3>Descartados en validación</h3>
+              <p>Probados por separado sobre la réplica causal:</p>
+              <div class="pill-list">
+                <div class="pill-row"><span>Enmascarado temporal</span><strong>29,93 %</strong></div>
+                <div class="pill-row"><span>Layer norm tras GRU</span><strong>28,89 %</strong></div>
+              </div>
+            </div>
+
+            <div class="info-card good fragment rise" data-fragment-index="3">
+              <h3>Clave del ensamblado</h3>
+              <p>Con la búsqueda original <strong>empeora (+1,20 pts)</strong>. Solo gana al subir la penalización del <em>blank</em> a log 15.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="notes">
+          1 minuto. Recalcar que con la misma red, corregir la deriva intradiaria con normalización rodante baja casi 11 puntos
+          y se queda a 1,7 puntos del método no causal por bloque. Luego 20k pasos, descartar enmascarado y layer norm,
+          grid search en el blank del trigrama y el hallazgo clave del ensamblado.
+        </aside>
+      </section>
+
+      <!-- ============================================================
+           SLIDE 3 / 5 · LLM: animación de sustitución → complemento
+           ============================================================ -->
+      <section class="slide" data-slide="3">
+        <header class="slide-head">
+          <h1>Integrar un LLM: ¿sustituir o complementar al trigrama?</h1>
+          <div class="slide-counter" aria-label="Diapositiva 3 de 5">03 <span>/ 05</span></div>
+        </header>
+
+        <div class="s3-stage-wrap" id="s3-root" data-stage="0">
+          <!-- Escenario animado del pipeline -->
+          <div class="s3-stage">
+            <div class="s3-mode-tag" id="s3-mode-tag">Punto de partida · Cadena clásica</div>
+
+            <!-- Nodo 1: GRU + CTC (siempre a la izquierda) -->
+            <div class="s3-node s3-gru">
+              <div class="s3-node-title">GRU + CTC</div>
+              <div class="s3-node-sub" id="s3-gru-sub">Probabilidades</div>
+            </div>
+
+            <!-- Flecha 1 -->
+            <svg class="s3-conn s3-conn-1" viewBox="0 0 110 30" aria-hidden="true">
+              <path class="s3-flow" d="M4 15 H98"/>
+              <path class="s3-tip" d="M90 8 L100 15 L90 22"/>
+            </svg>
+
+            <!-- Nodo Trigrama (se eleva/tacha en stage 1 y vuelve en stage 2) -->
+            <div class="s3-node s3-trigram">
+              <div class="s3-x-badge" aria-hidden="true">✕</div>
+              <div class="s3-node-title">Trigrama</div>
+              <div class="s3-node-sub" id="s3-tri-sub">1 frase final</div>
+            </div>
+
+            <!-- Abanico animado de 100 propuestas (aparece en stage 2+) -->
+            <div class="s3-fan" aria-hidden="true">
+              <svg class="s3-fan-lines" viewBox="0 0 92 140">
+                <path d="M2 70 C36 70, 48 18, 88 18"/>
+                <path d="M2 70 C36 70, 48 44, 88 44"/>
+                <path d="M2 70 C36 70, 48 70, 88 70" class="best-line"/>
+                <path d="M2 70 C36 70, 48 96, 88 96"/>
+                <path d="M2 70 C36 70, 48 122, 88 122"/>
+              </svg>
+              <div class="s3-proposals">
+                <div class="s3-prop-head">100 propuestas</div>
+                <div class="s3-prop-line"></div>
+                <div class="s3-prop-line best"></div>
+                <div class="s3-prop-line short"></div>
+                <div class="s3-prop-line"></div>
+              </div>
+            </div>
+
+            <!-- Nodo LLM con icono robot SVG (entra en hueco en stage 1; se mueve detrás en stage 2) -->
+            <div class="s3-node s3-llm">
+              <svg class="s3-robot" viewBox="0 0 48 48" aria-hidden="true">
+                <line x1="24" y1="5" x2="24" y2="12"/>
+                <circle cx="24" cy="4" r="2.6"/>
+                <rect x="9" y="12" width="30" height="24" rx="7"/>
+                <circle cx="18.5" cy="23" r="2.7" class="eye"/>
+                <circle cx="29.5" cy="23" r="2.7" class="eye"/>
+                <path d="M18 30 H30"/>
+                <line x1="5" y1="21" x2="9" y2="21"/>
+                <line x1="39" y1="21" x2="43" y2="21"/>
+              </svg>
+              <div class="s3-llm-text">
+                <div class="s3-node-title" id="s3-llm-title">LLM</div>
+                <div class="s3-node-sub" id="s3-llm-sub">T5 / Qwen2.5-3B</div>
+              </div>
+            </div>
+
+            <!-- Flecha final -->
+            <svg class="s3-conn s3-conn-out" viewBox="0 0 90 30" aria-hidden="true">
+              <path class="s3-flow" d="M4 15 H78"/>
+              <path class="s3-tip" d="M70 8 L80 15 L70 22"/>
+            </svg>
+
+            <!-- Nodo salida -->
+            <div class="s3-node s3-out">
+              <div class="s3-node-title" id="s3-out-title">Texto</div>
+              <div class="s3-node-sub" id="s3-out-sub">28,20 % WER</div>
+            </div>
+          </div>
+
+          <!-- Panel inferior dinámico: cambia según el paso -->
+          <div class="s3-panels">
+            <!-- Panel 0: Punto de partida -->
+            <div class="s3-panel s3-panel-0">
+              <div class="s3-intro-strip">
+                <div class="s3-intro-stat">28,20 % <span>WER val (trigrama)</span></div>
+                <p>El trigrama solo ve ventanas de 3 palabras y no entiende el sentido global de la frase. Primera idea: <strong>quitarlo y poner un LLM directamente</strong>.</p>
+              </div>
+            </div>
+
+            <!-- Panel 1: Intento 1 (sustituir al trigrama -> no funciona) -->
+            <div class="s3-panel s3-panel-1">
+              <div class="s3-res-card fail">
+                <div class="s3-res-bars">
+                  <div class="llm-bar-row">
+                    <span>Trigrama (referencia)</span>
+                    <div class="llm-track"><div class="llm-fill muted" data-s3-bar="1" data-width="70.5%"></div></div>
+                    <strong>28,20 %</strong>
+                  </div>
+                  <div class="llm-bar-row">
+                    <span>T5 directo (200k sintéticos)</span>
+                    <div class="llm-track"><div class="llm-fill orange" data-s3-bar="1" data-width="89.3%"></div></div>
+                    <strong style="color:var(--orange)">35,72 %</strong>
+                  </div>
+                  <div class="llm-bar-row">
+                    <span>Qwen2.5-3B + LoRA directo</span>
+                    <div class="llm-track"><div class="llm-fill orange" data-s3-bar="1" data-width="92.4%"></div></div>
+                    <strong style="color:var(--orange)">36,97 %</strong>
+                  </div>
+                </div>
+                <div class="s3-res-note fail">
+                  <strong>No funciona</strong>
+                  <p>Al recibir solo la secuencia más probable de fonemas, el LLM pierde las probabilidades de la red y no puede recuperar fonemas dudosos.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 2: Intento 2 (complementar reordenando 100 propuestas -> funciona) -->
+            <div class="s3-panel s3-panel-2">
+              <div class="s3-res-card win">
+                <div class="s3-res-bars">
+                  <div class="llm-bar-row">
+                    <span>Ensamblado (sin LLM)</span>
+                    <div class="llm-track"><div class="llm-fill muted" data-s3-bar="2" data-width="63.1%"></div></div>
+                    <strong>25,23 %</strong>
+                  </div>
+                  <div class="llm-bar-row">
+                    <span>Réplica + Qwen reordenando</span>
+                    <div class="llm-track"><div class="llm-fill blue" data-s3-bar="2" data-width="62.5%"></div></div>
+                    <strong>24,99 %</strong>
+                  </div>
+                  <div class="llm-bar-row">
+                    <span>Ensamblado + Qwen reordenando</span>
+                    <div class="llm-track"><div class="llm-fill green" data-s3-bar="2" data-width="57.5%"></div></div>
+                    <strong style="color:var(--green)">23,00 %</strong>
+                  </div>
+                </div>
+                <div class="s3-res-note win">
+                  <strong>Funciona</strong>
+                  <p>El trigrama conserva la incertidumbre acústica en 100 propuestas y Qwen base + LoRA elige la más coherente con el idioma y los fonemas.</p>
+                </div>
+              </div>
+
+              <div class="oracle-bar s3-oracle" id="s3-oracle">
+                <div class="oracle-title">
+                  Oráculo en las 100 propuestas
+                  <small>Mejor frase ya presente en la salida del trigrama</small>
+                </div>
+                <div class="oracle-track">
+                  <div class="oracle-actual" data-s3-bar="3" data-width="57.5%"></div>
+                  <div class="oracle-fill" data-s3-bar="3" data-width="28.7%"></div>
+                </div>
+                <div class="oracle-num">11,48 %</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Triggers de Reveal.js para avanzar los 3 estados animados -->
+          <span class="fragment s3-trig" data-fragment-index="0" data-s3-step="1" aria-hidden="true"></span>
+          <span class="fragment s3-trig" data-fragment-index="1" data-s3-step="2" aria-hidden="true"></span>
+          <span class="fragment s3-trig" data-fragment-index="2" data-s3-step="3" aria-hidden="true"></span>
+        </div>
+
+        <aside class="notes">
+          1 minuto.
+          Inicio: cadena clásica GRU+CTC → Trigrama → 1 frase (28,20 %). El trigrama solo mira 3 palabras.
+          Clic 1: quitamos el trigrama y ponemos un LLM (T5 / Qwen2.5-3B + LoRA). No funciona (35,72 % y 36,97 %) porque solo ve una secuencia de fonemas y pierde las probabilidades de la red.
+          Clic 2: devolvemos el trigrama, pero le pedimos 100 propuestas en vez de 1 y ponemos el LLM detrás para elegir. Baja al 23,00 % en validación.
+          Clic 3: mostramos el oráculo (11,48 %): la frase buena suele estar ya entre esas 100 propuestas.
+        </aside>
+      </section>
+
+      <!-- ============================================================
+           SLIDE 4 / 5 · Transferencia T15: Acto 1 (control) → Acto 2 (curva)
+           ============================================================ -->
+      <section class="slide" data-slide="4">
+        <header class="slide-head">
+          <h1>Transferencia a T15: el valor de los controles</h1>
+          <div class="slide-counter" aria-label="Diapositiva 4 de 5">04 <span>/ 05</span></div>
+        </header>
+
+        <div class="s4-wrap" id="s4-root" data-stage="0">
+
+          <!-- ACTO 1: Modelo compartido T12 + T15 y el giro del control 20k -->
+          <div class="s4-act s4-act-1">
+            <div class="s4-stage-tag" id="s4-tag-1">Experimento 1 · Modelo compartido T12 + T15</div>
+
+            <div class="s4-act1-grid">
+              <!-- Diagrama animado del tronco compartido -->
+              <div class="s4-arch-box">
+                <div class="s4-arch-title">Mismo tronco GRU, capas de entrada propias</div>
+                <div class="s4-arch-diagram">
+                  <div class="s4-inputs">
+                    <div class="s4-in-node t12">
+                      <strong>T12</strong>
+                      <span>24 sesiones · 256 → 512</span>
+                    </div>
+                    <div class="s4-in-node t15">
+                      <strong>T15</strong>
+                      <span>45 sesiones · 512 canales</span>
+                    </div>
+                  </div>
+
+                  <svg class="s4-merge-svg" viewBox="0 0 110 210" aria-hidden="true">
+                    <path class="s4-merge-line" d="M4 46 C54 46, 54 105, 102 105"/>
+                    <path class="s4-merge-line" d="M4 164 C54 164, 54 105, 102 105"/>
+                    <path class="s4-merge-tip" d="M93 97 L104 105 L93 113"/>
+                  </svg>
+
+                  <div class="s4-trunk">
+                    <strong>Tronco GRU común</strong>
+                    <span>20.001 pasos<br>lotes 50 / 50</span>
+                  </div>
+                </div>
+                <div class="s4-t12-bad" id="s4-t12-bad">
+                  En T12 el PER empeora: <strong>24,81 % → 28,59 %</strong>
+                </div>
+              </div>
+
+              <!-- Tarjeta de barras con el giro del control -->
+              <div class="s4-ctrl-box">
+                <div class="s4-ctrl-head">PER en validación sobre T15</div>
+
+                <div class="s4-bar-item">
+                  <div class="s4-bar-meta">
+                    <span>T15 individual <small>(10.001 pasos · baseline)</small></span>
+                    <strong>25,04 %</strong>
+                  </div>
+                  <div class="s4-track"><div class="s4-fill muted" data-s4-bar="0" data-width="83.5%"></div></div>
+                </div>
+
+                <div class="s4-bar-item" id="s4-shared-row">
+                  <div class="s4-bar-meta">
+                    <span>Compartido T12 + T15 <small>(20.001 pasos)</small></span>
+                    <strong class="shared-val">19,55 %</strong>
+                  </div>
+                  <div class="s4-track"><div class="s4-fill green" id="s4-shared-fill" data-s4-bar="0" data-width="65.2%">−5,49 pts</div></div>
+                </div>
+
+                <div class="s4-bar-item s4-control-row" id="s4-control-row">
+                  <div class="s4-bar-meta">
+                    <span>Control: T15 individual <small>(20.001 pasos · Welch p = 0,29)</small></span>
+                    <strong style="color:var(--blue)">20,20 %</strong>
+                  </div>
+                  <div class="s4-track"><div class="s4-fill blue" data-s4-bar="1" data-width="67.3%">Sin diferencia real</div></div>
+                </div>
+
+                <div class="s4-verdict-box" id="s4-verdict-box">
+                  <strong>El control desmontó el espejismo:</strong> la mejora en T15 venía solo de entrenar el doble de pasos, no de compartir datos con T12.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACTO 2: Resumen 1 línea arriba + Curva de calibración grande -->
+          <div class="s4-act s4-act-2">
+            <div class="s4-summary-pill">
+              <span class="pill-tag">Experimento 1</span>
+              <span>Modelo compartido: sin mejora real en T15 (<strong>19,55 %</strong> vs <strong>20,20 %</strong> control, p = 0,29) y T12 empeora al <strong>28,59 %</strong>.</span>
+            </div>
+
+            <div class="s4-chart-full">
+              <div class="chart-head">
+                <h2>Experimento 2 · ¿Y con pocos datos de un usuario nuevo? (PER val en T15)</h2>
+                <div class="legend">
+                  <span class="leg-item"><i class="leg-dot" style="background:var(--blue)"></i>Desde cero</span>
+                  <span class="leg-item" id="s4-leg-t12" style="opacity:0.35;transition:opacity .45s"><i class="leg-dot" style="background:var(--orange)"></i>Desde tronco T12</span>
+                </div>
+              </div>
+
+              <svg id="calib-svg" class="calib-svg-lg" width="1320" height="400" viewBox="0 0 1320 400" role="img" aria-label="Curva de calibración de T15 desde cero frente a T12"></svg>
+
+              <div class="chart-foot s4-calib-foot" id="s4-calib-foot">
+                <strong>Solo ayuda con 2 o 5 frases al día.</strong> Desde k = 20 el arranque desde T12 se atasca con una pérdida CTC de entrenamiento en torno a ~60 (frente a ~19 desde cero), problema de optimización y no de sobreajuste.
+              </div>
+            </div>
+          </div>
+
+          <!-- Triggers de Reveal.js para avanzar los 3 estados animados -->
+          <span class="fragment s4-trig" data-fragment-index="0" data-s4-step="1" aria-hidden="true"></span>
+          <span class="fragment s4-trig" data-fragment-index="1" data-s4-step="2" aria-hidden="true"></span>
+          <span class="fragment s4-trig" data-fragment-index="2" data-s4-step="3" aria-hidden="true"></span>
+        </div>
+
+        <aside class="notes">
+          1 minuto. Historia en dos actos en orden cronológico:
+          Inicio: modelo compartido T12 + T15 (capas de entrada propias, tronco GRU común en 20k pasos). En T15 el PER cae de 25,04 % a 19,55 %, parece un éxito enorme.
+          Clic 1: el giro del control. Al entrenar T15 solo los mismos 20.001 pasos, da 20,20 % (p = 0,29). La ganancia venía de los pasos, no de compartir datos, y además T12 empeoró al 28,59 %.
+          Clic 2: vale, con muchos datos no ayuda, pero ¿y para calibrar rápido a un usuario nuevo con pocas frases al día? Dibujamos T15 desde cero (79,8 % → 25,5 %).
+          Clic 3: dibujamos arrancar desde T12: ayuda un poco en k = 2 y 5, pero desde k = 20 se estanca en 56–61 % con pérdida de entrenamiento en ~60 vs ~19 (hipótesis: pérdida de plasticidad).
+        </aside>
+      </section>
+
+      <!-- ============================================================
+           SLIDE 5 / 5 · Evaluación única en test, cierre y paso a demo
+           ============================================================ -->
+      <section class="slide" data-slide="5">
+        <header class="slide-head">
+          <h1>Evaluación única en test (880 frases)</h1>
+          <div class="slide-counter" aria-label="Diapositiva 5 de 5">05 <span>/ 05</span></div>
+        </header>
+
+        <div class="s5-body">
+          <div class="test-grid">
+            <article class="test-card">
+              <div class="test-step">Sistema 1</div>
+              <div class="test-name">Réplica causal</div>
+              <div class="test-wer">26,93 %</div>
+              <span class="test-delta neutral">Referencia</span>
+              <div class="test-val">val: 28,20 % · PER: 24,30 %</div>
+            </article>
+
+            <article class="test-card fragment rise" data-fragment-index="0">
+              <div class="test-step">Sistema 2</div>
+              <div class="test-name">20k + búsqueda ajustada</div>
+              <div class="test-wer">25,48 %</div>
+              <span class="test-delta">−1,45 pts</span>
+              <div class="test-val">val: 26,40 % · PER: 22,82 %</div>
+            </article>
+
+            <article class="test-card fragment rise" data-fragment-index="1">
+              <div class="test-step">Sistema 3</div>
+              <div class="test-name">Ensamblado (5 semillas)</div>
+              <div class="test-wer">23,61 %</div>
+              <span class="test-delta">−1,87 pts</span>
+              <div class="test-val">val: 25,23 % · PER: 22,31 %</div>
+            </article>
+
+            <article class="test-card hero fragment rise" data-fragment-index="2">
+              <div class="test-step">Sistema 4</div>
+              <div class="test-name">Ensamblado +<br>Qwen2.5-3B</div>
+              <div class="test-wer">21,66 %</div>
+              <span class="test-delta">−1,95 pts</span>
+              <div class="test-val">val: 23,00 % · IC 95 %: 20,1–23,2 %</div>
+            </article>
+          </div>
+
+          <div class="gain-banner fragment rise" data-fragment-index="2">
+            <div class="gain-big">−5,26 puntos totales en test</div>
+            <div class="gain-sub">IC pareado 95 %: 4,38 a 6,16 · Mismo orden y magnitud que en validación</div>
+          </div>
+
+          <div class="s5-bottom fragment rise" data-fragment-index="3">
+            <div class="close-card">
+              <h3>Limitaciones</h3>
+              <ul>
+                <li>Evaluación <em>offline</em> (no comparable 1:1 con 23,8 % en directo)</li>
+                <li>WER solo en T12 · sin 5-grama por RAM</li>
+                <li>Latencia formal de la demo pendiente</li>
+              </ul>
+            </div>
+
+            <div class="close-card">
+              <h3>Trabajo futuro</h3>
+              <ul>
+                <li>Acercarse al oráculo (11,48 %): 5-grama o LLM mayor</li>
+                <li>Conformer causal o Mamba en la parte acústica</li>
+                <li>Probar LP-FT en la calibración de T15</li>
+              </ul>
+            </div>
+
+            <div class="demo-cta">
+              <div class="demo-pulse"><span class="demo-dot"></span>A continuación</div>
+              <h3>Demo en paralelo</h3>
+              <p>Los 4 sistemas decodificando a la vez en bloques de 80 ms.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="notes">
+          1 min 10 s. Cerrar con la escalera de test sellada (880 frases, evaluada una sola vez): cada mejora es estadísticamente significativa y replica lo visto en validación.
+          Aclarar con honestidad la comparación frente al 23,8 % del paper (menos datos de train pero evaluación offline).
+          Pasar directamente al vídeo/demo de 2-3 minutos con los 4 sistemas en paralelo.
+        </aside>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="vendor/reveal/dist/reveal.js"></script>
+  <script src="vendor/reveal/dist/plugin/notes.js"></script>
+  <script src="deck.js"></script>
+</body>
+</html>
