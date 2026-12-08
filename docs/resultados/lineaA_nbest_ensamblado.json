@@ -1,0 +1,69 @@
+{
+  "split": "val",
+  "test_evaluated": false,
+  "nbest": 100,
+  "busqueda": {
+    "max_active": 7000,
+    "min_active": 200,
+    "beam": 18.0,
+    "lattice_beam": 8.0,
+    "acoustic_scale": 0.8,
+    "blank_skip_threshold": 1.0,
+    "blank_penalty": 2.70805020110221,
+    "length_penalty": 0.0,
+    "nbest": 100
+  },
+  "por_modelo": {
+    "ensamblado": {
+      "frases": 1900,
+      "palabras": 11876,
+      "wer_primera": {
+        "rate": 0.2522734927585045,
+        "low": 0.24168699195728013,
+        "high": 0.26322918151449914,
+        "errors": 2996,
+        "total": 11876,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "wer_oraculo": {
+        "rate": 0.11476928258672954,
+        "low": 0.10674712464480084,
+        "high": 0.12321489889162404,
+        "errors": 1363,
+        "total": 11876,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "candidatas_media": 67.92,
+      "primera_maximiza_suma": 0.7805263157894737
+    }
+  },
+  "files": {
+    "ensamblado.jsonl": "132e60ce5e95f7c85ea6334a2ecdedcf3e903920ab7fdb357c9466e4b20cd5fc"
+  },
+  "config": {
+    "ensamblado": "configs/final/ensamblado.yaml",
+    "busqueda": "ajustada",
+    "nbest": 100,
+    "bootstrap": {
+      "remuestreos": 10000,
+      "confianza": 0.95,
+      "semilla": 20261127
+    },
+    "salida": "data/lineaA/nbest_ensamblado_v1",
+    "pares": "data/lineaA/pares_ensamblado_v1",
+    "tabla": "docs/resultados/lineaA_nbest_ensamblado"
+  },
+  "config_sha256": "0b249f23fd08b273b46a49710c1eff0a3b375b4460858f9bc8d3a25163c7ff7b",
+  "ensamblado_config_sha256": "0811769b6c9eeb1d5eae5cf4b19cdc2d0f84aa7e4a867be1a8aac8533c3d5638",
+  "checkpoints_sha256": {
+    "t12_causal_20k_seed0": "2bfbb8ae8c0fe3593607a6b782a054803107f14a32aa9571d589a6ea982016f4",
+    "t12_causal_20k_seed1": "3c295d2ca89b890932b2c7a0bef97a9aec0d252e883a66a930bf8180b54c4fa4",
+    "t12_causal_20k_seed2": "609ecf8f63745d5405e2e3451ff6c8a51afe175dbc6b9bf758472e56749dd548",
+    "t12_causal_20k_seed3": "1e4b0493e1bdeaab27b606814018154e076a64b1204f20daa86c4316a980090c",
+    "t12_causal_20k_seed4": "d9861b501ec7f07647d6bce2426307c7e8ea44c8fa3c9be2a1811f3be4ea4baf"
+  }
+}

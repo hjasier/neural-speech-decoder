@@ -1,0 +1,293 @@
+{
+  "scope": "val; ensamblado de log-probabilidades medias, sin ajustar nada sobre él",
+  "miembros": [
+    "t12_causal_20k_seed0",
+    "t12_causal_20k_seed1",
+    "t12_causal_20k_seed2",
+    "t12_causal_20k_seed3",
+    "t12_causal_20k_seed4"
+  ],
+  "busquedas": [
+    "partida",
+    "ajustada"
+  ],
+  "frases": 1900,
+  "resultados": {
+    "t12_causal_20k_seed0": {
+      "per": {
+        "rate": 0.22865483773127085,
+        "low": 0.22215245390533095,
+        "high": 0.2350790011817128,
+        "errors": 12062,
+        "total": 52752,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "wer": {
+        "partida": {
+          "rate": 0.26397777029302794,
+          "low": 0.2525674080659872,
+          "high": 0.2750874609150051,
+          "errors": 3135,
+          "total": 11876,
+          "trials": 1900,
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "ajustada": {
+          "rate": 0.25867295385651734,
+          "low": 0.2476735715290833,
+          "high": 0.26961432851288697,
+          "errors": 3072,
+          "total": 11876,
+          "trials": 1900,
+          "confidence": 0.95,
+          "resamples": 10000
+        }
+      }
+    },
+    "t12_causal_20k_seed1": {
+      "per": {
+        "rate": 0.2364080982711556,
+        "low": 0.22986803705048933,
+        "high": 0.24282486226210034,
+        "errors": 12471,
+        "total": 52752,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "wer": {
+        "partida": {
+          "rate": 0.2686931626810374,
+          "low": 0.2573402159906744,
+          "high": 0.2797273869871535,
+          "errors": 3191,
+          "total": 11876,
+          "trials": 1900,
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "ajustada": {
+          "rate": 0.265998652745032,
+          "low": 0.25455758777626786,
+          "high": 0.27730625769760825,
+          "errors": 3159,
+          "total": 11876,
+          "trials": 1900,
+          "confidence": 0.95,
+          "resamples": 10000
+        }
+      }
+    },
+    "t12_causal_20k_seed2": {
+      "per": {
+        "rate": 0.23650288140734,
+        "low": 0.22998769691256715,
+        "high": 0.24280914124067174,
+        "errors": 12476,
+        "total": 52752,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "wer": {
+        "partida": {
+          "rate": 0.2723139104075446,
+          "low": 0.26094210929790684,
+          "high": 0.2836834247156588,
+          "errors": 3234,
+          "total": 11876,
+          "trials": 1900,
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "ajustada": {
+          "rate": 0.26372515998652746,
+          "low": 0.2522796387192367,
+          "high": 0.2753279906440623,
+          "errors": 3132,
+          "total": 11876,
+          "trials": 1900,
+          "confidence": 0.95,
+          "resamples": 10000
+        }
+      }
+    },
+    "t12_causal_20k_seed3": {
+      "per": {
+        "rate": 0.23593418259023355,
+        "low": 0.22943570652565545,
+        "high": 0.24244344230826595,
+        "errors": 12446,
+        "total": 52752,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "wer": {
+        "partida": {
+          "rate": 0.2702088245200404,
+          "low": 0.25895641260690727,
+          "high": 0.28109772014753936,
+          "errors": 3209,
+          "total": 11876,
+          "trials": 1900,
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "ajustada": {
+          "rate": 0.2633041428090266,
+          "low": 0.2522521387028571,
+          "high": 0.2743619862401466,
+          "errors": 3127,
+          "total": 11876,
+          "trials": 1900,
+          "confidence": 0.95,
+          "resamples": 10000
+        }
+      }
+    },
+    "t12_causal_20k_seed4": {
+      "per": {
+        "rate": 0.23428495602062482,
+        "low": 0.22793012162602935,
+        "high": 0.24046189485341252,
+        "errors": 12359,
+        "total": 52752,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "wer": {
+        "partida": {
+          "rate": 0.2741663859885483,
+          "low": 0.2627724784648915,
+          "high": 0.2854853807763664,
+          "errors": 3256,
+          "total": 11876,
+          "trials": 1900,
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "ajustada": {
+          "rate": 0.2684405523745369,
+          "low": 0.2570079719151213,
+          "high": 0.2795749697117838,
+          "errors": 3188,
+          "total": 11876,
+          "trials": 1900,
+          "confidence": 0.95,
+          "resamples": 10000
+        }
+      }
+    },
+    "ensamblado": {
+      "per": {
+        "rate": 0.23119502578101303,
+        "low": 0.2248171370874224,
+        "high": 0.23745713494991186,
+        "errors": 12196,
+        "total": 52752,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "wer": {
+        "partida": {
+          "rate": 0.2819131020545638,
+          "low": 0.2703764527640765,
+          "high": 0.29312722406328184,
+          "errors": 3348,
+          "total": 11876,
+          "trials": 1900,
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "ajustada": {
+          "rate": 0.2522734927585045,
+          "low": 0.2416048087794068,
+          "high": 0.2630162985498758,
+          "errors": 2996,
+          "total": 11876,
+          "trials": 1900,
+          "confidence": 0.95,
+          "resamples": 10000
+        }
+      }
+    }
+  },
+  "semillas": {
+    "per": {
+      "media": 0.23435699120412495,
+      "desviacion": 0.0033098021439633123
+    },
+    "wer": {
+      "partida": {
+        "media": 0.26987201077803974,
+        "desviacion": 0.003893896810297022
+      },
+      "ajustada": {
+        "media": 0.26402829235432806,
+        "desviacion": 0.003627888186593219
+      }
+    }
+  },
+  "diferencia_con_media": {
+    "per": -0.003161965423111923,
+    "wer": {
+      "partida": 0.012041091276524085,
+      "ajustada": -0.01175479959582354
+    }
+  },
+  "config": {
+    "plan": "configs/final/cola_fase2.yaml",
+    "variante": "t12_causal_20k",
+    "semillas": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "split": "val",
+    "evaluacion": "configs/entrenos_online/speech_online_evaluacion.yaml",
+    "lenguaje": "configs/entrenos_online/speech_trigrama.yaml",
+    "busquedas": {
+      "partida": {},
+      "ajustada": {
+        "blank_penalty": 2.70805020110221
+      }
+    },
+    "bootstrap": {
+      "remuestreos": 10000,
+      "confianza": 0.95,
+      "semilla": 20261201
+    },
+    "salida": "runs/final/ensamblado",
+    "tabla": "docs/resultados/t12_final_ensamblado"
+  },
+  "busqueda_base": {
+    "max_active": 7000,
+    "min_active": 200,
+    "beam": 18.0,
+    "lattice_beam": 8.0,
+    "acoustic_scale": 0.8,
+    "blank_skip_threshold": 1.0,
+    "blank_penalty": 0.6931471805599453,
+    "length_penalty": 0.0,
+    "nbest": 1
+  },
+  "results_sha256": "6d907eabb5c18d242da08e0a402822321ac23e21336c1b510fd8a7ad84d838d0",
+  "config_sha256": "0811769b6c9eeb1d5eae5cf4b19cdc2d0f84aa7e4a867be1a8aac8533c3d5638",
+  "language_config_sha256": "6e152961e29eaae9b307583b75f4e22ae91f3e6c4e301619ab3e065e13fdfe18",
+  "checkpoints": {
+    "t12_causal_20k_seed0": "checkpoints/final/t12_causal/t12_causal_20k/seed0/qxext9th/mejor_val.pt",
+    "t12_causal_20k_seed1": "checkpoints/final/t12_causal/t12_causal_20k/seed1/bn2e7fpn/mejor_val.pt",
+    "t12_causal_20k_seed2": "checkpoints/final/t12_causal/t12_causal_20k/seed2/lsjuhfl2/mejor_val.pt",
+    "t12_causal_20k_seed3": "checkpoints/final/t12_causal/t12_causal_20k/seed3/und4h7d0/mejor_val.pt",
+    "t12_causal_20k_seed4": "checkpoints/final/t12_causal/t12_causal_20k/seed4/ig6ap6dq/mejor_val.pt"
+  },
+  "wandb_run_id": "stxy28su"
+}

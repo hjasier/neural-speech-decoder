@@ -1,0 +1,165 @@
+{
+  "best_step": 12000,
+  "best_val_wer_seleccion": 0.3737958908723476,
+  "history": [
+    {
+      "step": 1000,
+      "wer": 0.43282249915796567
+    },
+    {
+      "step": 2000,
+      "wer": 0.3998315931289997
+    },
+    {
+      "step": 3000,
+      "wer": 0.39622768608959247
+    },
+    {
+      "step": 4000,
+      "wer": 0.3851970360390704
+    },
+    {
+      "step": 5000,
+      "wer": 0.38317615358706636
+    },
+    {
+      "step": 6000,
+      "wer": 0.38785786460087573
+    },
+    {
+      "step": 7000,
+      "wer": 0.38502862916807007
+    },
+    {
+      "step": 8000,
+      "wer": 0.37632199393735266
+    },
+    {
+      "step": 9000,
+      "wer": 0.3801448299090603
+    },
+    {
+      "step": 10000,
+      "wer": 0.37738295722465476
+    },
+    {
+      "step": 11000,
+      "wer": 0.37652408218255307
+    },
+    {
+      "step": 12000,
+      "wer": 0.3737958908723476
+    }
+  ],
+  "completed_steps": 12000,
+  "training_seconds": 7011.031138750026,
+  "val": {
+    "split": "val",
+    "num_beams": 4,
+    "wer_agregado": 0.36972044459413944,
+    "errores": 21954,
+    "palabras": 59380,
+    "por_modelo": {
+      "t12_causal_seed0": {
+        "wer": 0.35239137756820477,
+        "errores": 4185,
+        "palabras": 11876,
+        "intervalo": {
+          "rate": 0.35239137756820477,
+          "low": 0.33445743014778034,
+          "high": 0.37495863283414427,
+          "errors": 4185,
+          "total": 11876,
+          "trials": 1900,
+          "confidence": 0.95,
+          "resamples": 10000
+        }
+      },
+      "t12_causal_seed1": {
+        "wer": 0.3686426406197373,
+        "errores": 4378,
+        "palabras": 11876,
+        "intervalo": {
+          "rate": 0.3686426406197373,
+          "low": 0.35555550908888145,
+          "high": 0.38240004657351967,
+          "errors": 4378,
+          "total": 11876,
+          "trials": 1900,
+          "confidence": 0.95,
+          "resamples": 10000
+        }
+      },
+      "t12_causal_seed2": {
+        "wer": 0.3753789154597508,
+        "errores": 4458,
+        "palabras": 11876,
+        "intervalo": {
+          "rate": 0.3753789154597508,
+          "low": 0.35743644806314095,
+          "high": 0.3974258723255006,
+          "errors": 4458,
+          "total": 11876,
+          "trials": 1900,
+          "confidence": 0.95,
+          "resamples": 10000
+        }
+      },
+      "t12_causal_seed3": {
+        "wer": 0.3753789154597508,
+        "errores": 4458,
+        "palabras": 11876,
+        "intervalo": {
+          "rate": 0.3753789154597508,
+          "low": 0.3574981790762221,
+          "high": 0.39698321544249027,
+          "errors": 4458,
+          "total": 11876,
+          "trials": 1900,
+          "confidence": 0.95,
+          "resamples": 10000
+        }
+      },
+      "t12_causal_seed4": {
+        "wer": 0.3768103738632536,
+        "errores": 4475,
+        "palabras": 11876,
+        "intervalo": {
+          "rate": 0.3768103738632536,
+          "low": 0.359190272859304,
+          "high": 0.39908008893558733,
+          "errors": 4475,
+          "total": 11876,
+          "trials": 1900,
+          "confidence": 0.95,
+          "resamples": 10000
+        }
+      }
+    },
+    "media_modelos": 0.36972044459413944,
+    "desviacion_modelos": 0.010195120248329099,
+    "frases_val_con_texto_en_train": 32
+  },
+  "test_evaluated": false,
+  "parametros_entrenables": 29933568,
+  "config_sha256": "0e0edc32cf22293263ce8087d4aef18f1d3646b8277ab3f38bac8976b59aa6d4",
+  "bootstrap": {
+    "remuestreos": 10000,
+    "confianza": 0.95,
+    "semilla": 20261127
+  },
+  "pares_manifest_sha256": "e3d9ea1dabbb976970dac0c97209b1a568461a78ef94d63821b22e752583a112",
+  "pares_files": {
+    "train.jsonl": "afeface5f3c218f9aa87fd93f4f5cb2acf7e09a5447a0eae0ea2581e3ec456f5",
+    "val.jsonl": "e76b27a58d3d436fa63d906d625714490255c679283606221b39f72df626d411"
+  },
+  "pares_sinteticos_manifest_sha256": "0c6a61e92c1bcc25367894d5498f203073389bc0e68d09e72d697ddf93429a2a",
+  "modelo": {
+    "base": "Qwen/Qwen2.5-3B",
+    "revision": "3aab1f1954e9cc14eb9509a215f9e5ca08227a9b",
+    "commit": "3aab1f1954e9cc14eb9509a215f9e5ca08227a9b"
+  },
+  "wandb_run_id": "e8866dpm",
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "torch_version": "2.5.1+cu124"
+}

@@ -31,6 +31,7 @@ sys.path.insert(0, str(ROOT))
 
 from scripts.train_text_decoder import load_config
 from src.data.speech_dataset import file_sha256
+from src.inference.llm_rescoring import load_language_model
 from src.training.bootstrap import bootstrap_rate_interval
 from src.training.nbest_rescoring import (
     WEIGHTS, CandidateTable, conditional_sequence, cross_validated_errors, sequence_log_probs, tune_weights,
@@ -87,24 +88,6 @@ def _signature(spec: dict[str, Any], manifest: dict[str, Any], decoder: dict[str
                "revision": decoder["modelo"]["revision"], "formato": {key: decoder["datos"][key]
                                                                      for key in ("prefijo", "separador")}}
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode("utf-8")).hexdigest()
-
-
-def load_language_model(spec: dict[str, Any], decoder: dict[str, Any], device: torch.device) -> tuple[Any, Any, str | None]:
-    """LLM base en el dtype del perfil, con el adaptador LoRA cargado si se declara."""
-    from transformers import AutoModelForCausalLM, AutoTokenizer
-
-    base, revision = decoder["modelo"]["base"], decoder["modelo"]["revision"]
-    tokenizer = AutoTokenizer.from_pretrained(base, revision=revision)
-    model = AutoModelForCausalLM.from_pretrained(base, revision=revision,
-                                                 torch_dtype=getattr(torch, decoder["modelo"]["dtype"]))
-    commit = getattr(model.config, "_commit_hash", None)
-    if spec["adaptador"] is not None:
-        from peft import PeftModel
-
-        model = PeftModel.from_pretrained(model, spec["adaptador"])
-    if tokenizer.pad_token_id is None:
-        tokenizer.pad_token = tokenizer.eos_token
-    return model.to(device), tokenizer, commit
 
 
 def score_lists(

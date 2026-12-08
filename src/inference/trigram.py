@@ -152,7 +152,11 @@ class TrigramDecoder:
         return self._next_id
 
     def configure(self, search: dict[str, Any]) -> None:
-        """Cambia los parámetros de búsqueda sin recargar el grafo; solo entre frases."""
+        """Cambia la búsqueda sin recargar el grafo; vale para las frases que se abran después.
+
+        Cada frase ya abierta conserva la búsqueda y la penalización de blank con
+        las que empezó, así que pueden convivir frases con búsquedas distintas.
+        """
         self._request({"op": "options", "options": search})
         self.spec = {**self.spec, "busqueda": dict(search)}
 

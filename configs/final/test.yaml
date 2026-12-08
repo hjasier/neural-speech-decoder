@@ -1,0 +1,67 @@
+# Fase 5: evaluación única de test de T12 (880 frases) de los cuatro sistemas
+# fijados el 01/12/2026, antes de abrir test (lista en entrega_final.md).
+#   python scripts/evaluate_test.py --dry-run
+#   python scripts/evaluate_test.py --evaluar-test
+# Al terminar se sella la carpeta de salida y el script no vuelve a evaluar.
+split: test
+# Bloques de 80 ms en CPU, igual que todas las evaluaciones de val.
+evaluacion: configs/entrenos_online/speech_online_evaluacion.yaml
+lenguaje: configs/entrenos_online/speech_trigrama.yaml
+# Cambios sobre la búsqueda de partida del trigrama, como en configs/final/ensamblado.yaml.
+busquedas:
+  partida: {}
+  # Segunda ronda del ajuste en val: blank_penalty log 15 (acoustic_scale 0,8 y beam 18 ya son los de partida).
+  ajustada:
+    blank_penalty: 2.70805020110221
+# Checkpoints elegidos en val por cada entrenamiento de la cola.
+modelos:
+  replica:
+    plan: configs/final/cola_replica.yaml
+    variante: t12_causal
+    semillas: [0, 1, 2, 3, 4]
+  pasos_20k:
+    plan: configs/final/cola_fase2.yaml
+    variante: t12_causal_20k
+    semillas: [0, 1, 2, 3, 4]
+# Cada sistema: un modelo, una búsqueda, si ensambla sus semillas y si reordena
+# con el LLM. Los pesos del LLM son los elegidos en todo val con ese perfil.
+sistemas:
+  - nombre: replica
+    modelo: replica
+    busqueda: partida
+    ensamblado: false
+    reordenamiento: null
+  - nombre: pasos_20k
+    modelo: pasos_20k
+    busqueda: ajustada
+    ensamblado: false
+    reordenamiento: null
+  - nombre: ensamblado
+    modelo: pasos_20k
+    busqueda: ajustada
+    ensamblado: true
+    reordenamiento: null
+  - nombre: ensamblado_llm
+    modelo: pasos_20k
+    busqueda: ajustada
+    ensamblado: true
+    reordenamiento:
+      perfil: configs/final/reordenamiento_llm_ensamblado.yaml
+      pesos: docs/resultados/lineaA_reordenamiento_ensamblado.json
+# Diferencias pareadas declaradas de antemano: [sistema, frente a].
+comparaciones:
+  - [pasos_20k, replica]
+  - [ensamblado, pasos_20k]
+  - [ensamblado_llm, ensamblado]
+  - [ensamblado_llm, replica]
+bootstrap:
+  remuestreos: 10000
+  confianza: 0.95
+  semilla: 20261202
+salida: runs/final/test
+tabla: docs/resultados/t12_final_test
+wandb:
+  proyecto: tiiac-2026
+  entidad: null
+  modo: online
+  directorio: runs/tracking

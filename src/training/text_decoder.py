@@ -22,7 +22,8 @@ from torch.utils.data import DataLoader, WeightedRandomSampler
 
 from src.data.speech_dataset import file_sha256
 from src.training.bootstrap import bootstrap_rate_interval
-from src.training.speech_trigram_evaluation import word_error_counts, word_tokens
+from src.inference.words import target_text
+from src.training.speech_trigram_evaluation import word_error_counts
 from src.utils.seed import crear_generador
 from src.utils.tracking import registrar
 
@@ -61,11 +62,6 @@ def read_pairs(cfg: dict[str, Any]) -> tuple[dict[str, list[dict[str, Any]]], di
             raise ValueError("El manifiesto de pares sintéticos debe listar solo train.jsonl.")
         pairs["sinteticos"] = read_pair_split(root, "train", extra)
     return pairs, manifest
-
-
-def target_text(text: str) -> str:
-    """Texto objetivo con la misma limpieza que el WER: minúsculas y sin puntuación."""
-    return " ".join(word_tokens(text))
 
 
 def is_causal(cfg: dict[str, Any]) -> bool:

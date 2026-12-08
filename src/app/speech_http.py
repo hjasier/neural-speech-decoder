@@ -43,6 +43,7 @@ class StreamInbox:
         self.id = uuid4().hex
         self.session = sample.session
         self.trial_index = sample.trial_index
+        self.normalization = sample.normalization
         self.total_bins = len(sample.raw)
         self.expected_hash = sample.sha256
         self.block_bins = block_bins
@@ -235,7 +236,8 @@ class DemoController:
             neural = words = None
             try:
                 depth = self.decoder.checkpoint.model.num_layers
-                neural = self.decoder.start(flow.session, layers=(depth,))
+                options = {} if flow.normalization is None else {"normalization": flow.normalization}
+                neural = self.decoder.start(flow.session, layers=(depth,), **options)
                 words = self.language.start()
                 while not flow.cancelled.is_set():
                     packet = flow.queue.get()

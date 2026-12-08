@@ -52,7 +52,7 @@ def nbest_spec(path: Path) -> dict[str, Any]:
 
 
 def nbest_rows(
-    language: TrigramDecoder, items: list[dict[str, Any]], job_name: str, seed: int | None,
+    language: TrigramDecoder, items: list[dict[str, Any]], job_name: str, seed: int | None, split: str = "val",
 ) -> list[dict[str, Any]]:
     """Candidatas de cada frase en el orden del WFST, con sus dos puntuaciones."""
     rows = []
@@ -64,7 +64,7 @@ def nbest_rows(
                        "language_score": hypothesis.language_score} for hypothesis in stream.candidates]
         if not candidates:
             candidates = [{"sentence": "", "acoustic_score": 0.0, "language_score": 0.0}]
-        rows.append({"split": "val", "model": job_name, "seed": seed, "session": item["session"],
+        rows.append({"split": split, "model": job_name, "seed": seed, "session": item["session"],
                      "source_trial_index": item["source_trial_index"], "reference_text": item["reference_text"],
                      "candidates": candidates})
     return rows

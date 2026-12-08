@@ -1,32 +1,31 @@
-# Decodificación de habla con señales cerebrales
+# Decodificación causal de habla desde señales cerebrales
 
-Réplica en PyTorch de **Willett et al. (2023), A high-performance speech
-neuroprosthesis**, con las grabaciones del paciente **T12**.
+Réplica causal en PyTorch de **Willett et al. (2023), A high-performance speech neuroprosthesis** sobre los datos públicos de **T12**, ampliada con mejoras del decodificador acústico, reordenamiento con un LLM (**Qwen2.5-3B + LoRA**) y pruebas de transferencia entre participantes con **T15** (Card et al., 2024).
 
-- **Paper:** [A high-performance speech neuroprosthesis](https://doi.org/10.1038/s41586-023-06377-x).
-- **Implementación de referencia:** [speechBCI](https://github.com/fwillett/speechBCI).
-- **Experimentos:** [W&B · tiiac-2026](https://wandb.ai/aaurre-deusto/tiiac-2026).
-- **Autoría:** Asier Aurre.
+- **Paper base:** [A high-performance speech neuroprosthesis](https://doi.org/10.1038/s41586-023-06377-x) · [Implementación oficial (speechBCI)](https://github.com/fwillett/speechBCI)
+- **Experimentos:** [Weights & Biases · tiiac-2026](https://wandb.ai/aaurre-deusto/tiiac-2026)
+- **Resultados y tablas:** [docs/resultados/](docs/resultados/)
+- **Autor:** Asier Aurre
 
+<!-- TODO: sustituir por el GIF de la demo final -->
 <img width="800" height="301" alt="demo" src="https://github.com/user-attachments/assets/152dc1bc-5ef9-4c01-ad6e-8561a39be824" />
 
-## Resultado
+## Resultados principales (test T12, 880 frases)
 
-| Métrica | Paper, habla vocalizada | Réplica causal | Escala de la réplica |
-|---|---:|---:|---|
-| PER, error de fonemas | 19,7 % | 31,90 % | T12, 1.460 frases de validación |
-| WER, error de palabras | 23,8 % | 37,95 % | Mismas frases, con trigrama |
+Todas las decisiones de diseño se tomaron en validación (5 semillas, intervalos de confianza del 95 % por bootstrap pareado) y los cuatro sistemas finales se evaluaron **una única vez** en test, de forma estrictamente causal en bloques de 80 ms:
 
-El sistema decodifica online, por bloques de 80 ms. La llegada de señal se
-simula con grabaciones; el paper la recibe de un implante en uso.
-Estas métricas se calcularon por bloques sobre validación, con otra partición
-y normalización, por lo que las condiciones de evaluación son distintas.
-Resultados y ejecución en los notebooks [12, modelo causal](notebooks/12_entrenamiento_online_colab.ipynb)
-y [13, trigrama](notebooks/13_trigrama_colab.ipynb).
+| Sistema | PER test | WER test | Δ WER pareado [IC 95 %] | WER val |
+|---|---:|---:|---:|---:|
+| 1. Réplica causal (búsqueda original) | 24,30 ± 0,57 % | 26,93 ± 0,74 % | — | 28,20 % |
+| 2. 20.001 pasos + búsqueda ajustada | 22,82 ± 0,34 % | 25,48 ± 0,47 % | −1,45 [−2,04 a −0,88] | 26,40 % |
+| 3. Ensamblado (5 semillas) | 22,31 % | 23,61 % | −1,87 [−2,56 a −1,20] | 25,23 % |
+| **4. Ensamblado + reordenamiento LLM (Qwen2.5-3B)** | **22,31 %** | **21,66 %** | **−1,95 [−2,71 a −1,19]** | **23,00 %** |
+
+En conjunto, el sistema final reduce el WER de test en **5,26 puntos** frente a la réplica (IC 95 %: 4,38 a 6,16). Además, en validación se estudió la traducción directa de fonemas a texto con T5 y Qwen (35,7–37,0 % de WER, por detrás del trigrama) y la transferencia entre T12 y T15 (modelo compartido y curva de calibración para un nuevo usuario).
 
 ## Instalación
 
-Python 3.12.
+Python 3.12:
 
 ```bash
 git clone https://github.com/hjasier/tic_proyecto.git
@@ -36,7 +35,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Para el smoke y la demo, instala también el [runtime CPU del trigrama](docs/instalacion_runtime_trigrama.md).
+Para ejecutar el smoke completo con WFST y la demo con trigrama hace falta también el [runtime CPU del trigrama](docs/instalacion_runtime_trigrama.md).
 
 ## Datos
 
@@ -44,95 +43,64 @@ Para el smoke y la demo, instala también el [runtime CPU del trigrama](docs/ins
 python scripts/get_data.py --dataset speech_2023 --files competitionData.tar.gz
 python scripts/get_phoneme_resources.py --config configs/entrenos_online/speech_online.yaml
 python scripts/prepare_phoneme_labels.py --config configs/entrenos_online/speech_online.yaml
-python scripts/prepare_speech_data.py --config configs/entrenos_online/speech_online.yaml
+python scripts/prepare_speech_data.py --config configs/final/t12_causal.yaml
 ```
 
-El script descarga `competitionData` de [Drive](https://drive.google.com/file/d/1poJhxAJv2G9tcgf-g3CsFH_ej0uX_GsC/view)
-y verifica su SHA-256 antes de descomprimirlo. Son 3,67 GB comprimidos, unos 6,95 GB extraídos y
-2,44 GB de señales preparadas. Licencia CC0 1.0. Se utilizan 19 sesiones:
-5.180 frases para entrenar, 1.460 para validar y 680 reservadas como test.
+`scripts/get_data.py` descarga `competitionData` desde [Drive](https://drive.google.com/file/d/1poJhxAJv2G9tcgf-g3CsFH_ej0uX_GsC/view) (3,67 GB comprimidos, licencia CC0 1.0) y verifica su SHA-256 antes de descomprimirlo. Si Drive bloquea la descarga, el script muestra el enlace directo para dejar el archivo en `data/` y reanudar la verificación.
 
-Si Drive bloquea la descarga, abre los enlaces que muestra el script, deja
-los archivos en `data/` y repite el comando para verificarlos y descomprimirlos.
+La partición final de T12 usa las 24 sesiones públicas: **6.900 frases de entrenamiento, 1.900 de validación y 880 de test** (congelada en `docs/datasets/speech_2023/particion_t12_v2.json`). Para los experimentos de transferencia se añaden las 45 sesiones públicas de **T15** (`scripts/prepare_t15_data.py`, 8.072 train y 1.426 val).
 
 ## Ejecución
 
 ```bash
-# Comprobar la instalación con datos sintéticos.
+# Comprobación rápida en CPU (datos reales de T12, mini-GRU y mini-trigrama)
 python run.py --smoke
 
-# Entrenar el modelo causal
+# Entrenar un modelo causal
 wandb login
-python run.py --config configs/entrenos_online/speech_online.yaml
+python run.py --config configs/final/t12_causal.yaml
 
-# Abrir la demo local en CPU, con los pesos y el trigrama preparados.
-python scripts/demo_speech_http.py
+# Lanzar una cola completa de variantes y semillas (GPU)
+python scripts/run_queue.py --config configs/final/cola_replica.yaml
+
+# Demo final con los 4 sistemas lado a lado (en servidor con GPU, puerto 8767 vía túnel SSH)
+python scripts/demo_final.py
 ```
 
-El [notebook 12](notebooks/12_entrenamiento_online_colab.ipynb) prepara el entorno
-de Colab, entrena y evalúa el modelo. El [13](notebooks/13_trigrama_colab.ipynb)
-prepara el trigrama y su runtime. Los datos y pesos no se incluyen en Git.
-Sus rutas se configuran en los perfiles de la [demo](configs/entrenos_online/speech_demo_http.yaml)
-y del [trigrama](configs/entrenos_online/speech_trigrama_compacto.yaml).
-
-Con el servidor arrancado: [visor](http://127.0.0.1:8766/) y
-[llamadas](http://127.0.0.1:8766/llamada). Las llamadas requieren las dependencias
-de `requirements-llamadas.txt`, FFmpeg con Flite y las claves `LIVEKIT_URL`,
-`LIVEKIT_API_KEY` y `LIVEKIT_API_SECRET` en el `.env` privado.
-La voz del micrófono activa una muestra aleatoria; la respuesta es independiente de lo que se diga.
+Si quieres lanzar el smoke sin descargar T12, usa `TIIAC_SMOKE_DATOS=sinteticos python run.py --smoke`. La demo anterior de un solo modelo en CPU local sigue disponible en `scripts/demo_speech_http.py` (puerto 8766).
 
 ## Estructura
 
 ```text
-configs/       Configuración de modelos y experimentos
-src/data/      Carga, particiones y preparación
-src/models/    GRU y salidas de fonemas
-src/training/  Entrenamiento y evaluación
-src/app/       Visor y llamadas
-scripts/       Descargas y utilidades
-notebooks/     Exploración y ejecuciones en Colab
-tests/         Pruebas
-run.py         Entrada de entrenamiento y evaluación
+configs/       Perfiles YAML de entrenamiento, evaluación, LLM y demo
+src/data/      Carga de T12/T15, particiones y normalización rodante
+src/models/    Arquitectura GRU causal y salidas de fonemas
+src/training/  Entrenamiento, bootstrap y reordenamiento
+src/inference/ Decodificación causal por bloques, ensamblado, trigrama y LLM
+src/app/       Demo final de 4 columnas y visor web
+scripts/       Descargas, preparación, colas, evaluación única en test y demos
+docs/          Memoria final, tablas de resultados y guías
+tests/         Suite de tests unitarios y de integración
+run.py         Punto de entrada principal
 ```
 
-## Reproducibilidad
+## Decisiones clave del diseño
 
-- Semilla en `src/utils/seed.py`, configuración en `configs/` y dependencias fijadas en `requirements.txt`.
-- Modelo causal: **10.001 pasos en 34 min 52 s de bucle**, con validaciones y guardados, en una **A100 de 40 GB**. Run [jaovk23p](https://wandb.ai/aaurre-deusto/tiiac-2026/runs/jaovk23p).
-- Los pesos se seleccionan por PER de validación. El test queda fuera de la selección.
-- La réplica incluye GRU + CTC y trigrama no incluye rescoring con OPT por el momento.
-
-## Decisiones donde el paper no especifica
-
-El paper y su código describen la base del sistema. Aquí se recogen las
-decisiones propias de la adaptación y los cambios respecto a esa base,
-incluidos los que afectan a aspectos que sí están especificados.
-
-| Aspecto | Qué he decidido | Por qué |
+| Aspecto | Decisión | Motivo |
 |---|---|---|
-| Cantidad de datos | El paper usa 10.850 frases de entrenamiento. He usado 19 sesiones, con 6.640 frases antes de separar validación. | Elegí este recorte de datos con la idea de que cupiese en el límite de los recursos |
-| Partición y selección de pesos | De las 6.640 frases, uso 5.180 para entrenar y reservo los últimos bloques de cada sesión, con 1.460 frases, para validar. Elijo los pesos con menor PER en validación y dejo aparte las 680 frases de test. | Así puedo elegir el modelo sin tocar el test, que queda para la evaluación final. Mantengo la misma partición para comparar las variantes con los mismos datos. |
-| Implementación y arquitectura base | He pasado la red de TensorFlow a PyTorch. El modelo causal, que es el de la tabla de resultados y la demo, usa cinco capas GRU de 512 unidades, ventanas de 14 bins y avance de 4, como el modelo online del paper. Las variantes offline de la comparación de capas usan 1.024 unidades y ventanas de 32, como el baseline offline de los autores. | Cada modo sigue la configuración publicada por los autores para ese caso. El modelo de 512 unidades es además el que se ejecuta en la CPU de mi ordenador. |
-| Salidas intermedias | He añadido salidas en las capas 2 y 3, además de la final, con pesos CTC de 0,25/0,25/0,50. También he preparado versiones independientes de dos y tres capas para comparar. | Quería comprobar si podía obtener respuestas más rápidas usando menos capas y cuánta precisión perdería. Son pruebas experimentales, la demo sigue usando el modelo de cinco capas. |
-| Normalización de la señal | Calculo la media y la desviación con los datos de entrenamiento de cada sesión y las guardo con el modelo. | Preferí empezar con una normalización fija para simplificar el sistema y tener primero la demo funcionando. Dejé para más adelante la adaptación a los cambios de la señal durante el día que utiliza el paper. |
-| Memoria durante el entrenamiento | Proceso cada lote de 64 frases en cuatro grupos de 16, acumulando los gradientes antes de actualizar el modelo. | Así puedo entrenar con menos memoria de GPU sin tener que reducir la red ni el tamaño del lote. |
-| Modelo de lenguaje y OPT | Uso la GRU con el trigrama original de 125.000 palabras. Dejo para más adelante el 5-grama y OPT, que el paper utiliza para mejorar el resultado offline. | Quería tener primero la demo funcionando en la CPU de mi ordenador. OPT tiene 6.700 millones de parámetros y añadirlo exige bastante memoria. Además, el resultado online del 23,8 % con el que comparo tampoco utiliza OPT. |
-| RAM del trigrama | Lo he convertido a ConstFst y he cambiado su lectura para cargar en RAM solo las partes que se van usando, sin recortar el modelo. | No podía usar el trigrama original en mi ordenador sin quedarme sin memoria, con mi implementación el archivo puede ocupar más en disco, pero necesita menos RAM para funcionar. |
+| **Partición y test único** | 6.900 train / 1.900 val / 880 test (SHA-256); test sellado tras una única evaluación. | Permite decidir variantes, búsqueda y pesos sin contaminar test y dar una cifra final honesta. |
+| **Normalización rodante** | Estadísticas causales con frases anteriores y suelo mínimo del 10 % de la desviación de train. | Corrige la deriva intradiaria (−11 puntos de WER) y evita divisiones por cero en canales sin actividad. |
+| **LLM como reordenador** | Qwen2.5-3B + LoRA reordenando las 100 mejores frases del trigrama. | En traducción directa pierde las probabilidades acústicas (37 % WER); reordenando baja al 21,66 %. |
+| **Control de pasos en T15** | Baseline individual de T15 a 20.001 pasos junto al modelo compartido T12 + T15. | Evitó atribuir al modelo compartido una mejora que en realidad venía solo de entrenar el doble de pasos. |
 
+## Reproducibilidad y pruebas
 
-
-
-Las dos arquitecturas de referencia se pueden consultar en la
-[configuración online de los autores](https://github.com/fwillett/speechBCI/blob/522a9605ccf0818def80b6fd80007598e790408e/NeuralDecoder/neuralDecoder/configs/model/gru_stack_inputNet.yaml)
-y en su [notebook del baseline offline](https://github.com/fwillett/speechBCI/blob/522a9605ccf0818def80b6fd80007598e790408e/AnalysisExamples/rnn_step2_trainBaselineRNN.ipynb).
-La normalización y OPT se describen en los [métodos suplementarios](docs/41586_2023_6377_MOESM1_ESM.pdf).
-Los cambios de la réplica están en los [perfiles causales](configs/entrenos_online/)
-y en el [conversor del trigrama](scripts/compact_speech_trigram.py).
-
-## Tests
+- Semillas centralizadas en `src/utils/seed.py`, hiperparámetros en `configs/` y dependencias fijadas en `requirements.txt`.
+- Entrenamientos registrados en [W&B · tiiac-2026](https://wandb.ai/aaurre-deusto/tiiac-2026); particiones y checkpoints verificados por SHA-256.
 
 ```bash
 pytest tests/ -q
+python tools/tiiac_check.py .
 ```
 
 ## Uso de IA

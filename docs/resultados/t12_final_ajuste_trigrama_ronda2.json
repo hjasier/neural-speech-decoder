@@ -1,0 +1,333 @@
+{
+  "scope": "ajuste en val; la cifra elegida es optimista hasta evaluarla en test",
+  "criterio": "mínimo WER agregado entre semillas; primera combinación en caso de empate",
+  "trabajos": [
+    "t12_causal_seed0",
+    "t12_causal_seed1",
+    "t12_causal_seed2",
+    "t12_causal_seed3",
+    "t12_causal_seed4"
+  ],
+  "frases_por_trabajo": 1900,
+  "partida": {
+    "acoustic_scale": 0.8,
+    "blank_penalty": 0.6931471805599453,
+    "beam": 18.0
+  },
+  "elegida": {
+    "acoustic_scale": 0.8,
+    "blank_penalty": 2.70805020110221,
+    "beam": 18.0
+  },
+  "wer_partida": 0.2820309868642641,
+  "wer_elegida": 0.26992253283933987,
+  "combinaciones": [
+    {
+      "parametros": {
+        "acoustic_scale": 0.8,
+        "blank_penalty": 0.6931471805599453,
+        "beam": 18.0
+      },
+      "errores": 16747,
+      "palabras": 59380,
+      "wer": 0.2820309868642641,
+      "wer_por_semilla": {
+        "0": 0.2701246210845403,
+        "1": 0.2876389356685753,
+        "2": 0.28502862916807004,
+        "3": 0.283512967329067,
+        "4": 0.2838497810710677
+      },
+      "segundos_busqueda": 805.5102510220604,
+      "partida": true,
+      "elegida": false
+    },
+    {
+      "parametros": {
+        "acoustic_scale": 0.8,
+        "blank_penalty": 1.9459101090932196,
+        "beam": 18.0
+      },
+      "errores": 16095,
+      "palabras": 59380,
+      "wer": 0.2710508588750421,
+      "wer_por_semilla": {
+        "0": 0.26263051532502524,
+        "1": 0.2755978443920512,
+        "2": 0.27248231727854494,
+        "3": 0.27130346918154263,
+        "4": 0.2732401481980465
+      },
+      "segundos_busqueda": 791.4034341868246,
+      "partida": false,
+      "elegida": false
+    },
+    {
+      "parametros": {
+        "acoustic_scale": 0.8,
+        "blank_penalty": 2.302585092994046,
+        "beam": 18.0
+      },
+      "errores": 16074,
+      "palabras": 59380,
+      "wer": 0.2706972044459414,
+      "wer_por_semilla": {
+        "0": 0.26237790501852476,
+        "1": 0.2761030650050522,
+        "2": 0.27248231727854494,
+        "3": 0.2702930279555406,
+        "4": 0.27222970697204446
+      },
+      "segundos_busqueda": 813.0841891763266,
+      "partida": false,
+      "elegida": false
+    },
+    {
+      "parametros": {
+        "acoustic_scale": 0.8,
+        "blank_penalty": 2.70805020110221,
+        "beam": 18.0
+      },
+      "errores": 16028,
+      "palabras": 59380,
+      "wer": 0.26992253283933987,
+      "wer_por_semilla": {
+        "0": 0.2614516672280229,
+        "1": 0.2761030650050522,
+        "2": 0.2719770966655439,
+        "3": 0.26827214550353656,
+        "4": 0.2718086897945436
+      },
+      "segundos_busqueda": 817.3727120200638,
+      "partida": false,
+      "elegida": true
+    },
+    {
+      "parametros": {
+        "acoustic_scale": 0.8,
+        "blank_penalty": 3.091042453358316,
+        "beam": 18.0
+      },
+      "errores": 16116,
+      "palabras": 59380,
+      "wer": 0.27140451330414284,
+      "wer_por_semilla": {
+        "0": 0.26288312563152577,
+        "1": 0.27803974402155607,
+        "2": 0.27357696194004716,
+        "3": 0.26987201077803974,
+        "4": 0.2726507241495453
+      },
+      "segundos_busqueda": 804.4071380097885,
+      "partida": false,
+      "elegida": false
+    },
+    {
+      "parametros": {
+        "acoustic_scale": 1.0,
+        "blank_penalty": 1.9459101090932196,
+        "beam": 18.0
+      },
+      "errores": 16137,
+      "palabras": 59380,
+      "wer": 0.2717581677332435,
+      "wer_por_semilla": {
+        "0": 0.2614516672280229,
+        "1": 0.27618726844055236,
+        "2": 0.27652408218255303,
+        "3": 0.2719770966655439,
+        "4": 0.2726507241495453
+      },
+      "segundos_busqueda": 545.8359126839787,
+      "partida": false,
+      "elegida": false
+    },
+    {
+      "parametros": {
+        "acoustic_scale": 1.0,
+        "blank_penalty": 2.302585092994046,
+        "beam": 18.0
+      },
+      "errores": 16187,
+      "palabras": 59380,
+      "wer": 0.2726002020882452,
+      "wer_por_semilla": {
+        "0": 0.2616200740990232,
+        "1": 0.2786291680700573,
+        "2": 0.2771977096665544,
+        "3": 0.2723981138430448,
+        "4": 0.2731559447625463
+      },
+      "segundos_busqueda": 554.3066079621203,
+      "partida": false,
+      "elegida": false
+    },
+    {
+      "parametros": {
+        "acoustic_scale": 1.0,
+        "blank_penalty": 2.70805020110221,
+        "beam": 18.0
+      },
+      "errores": 16345,
+      "palabras": 59380,
+      "wer": 0.27526103065005053,
+      "wer_por_semilla": {
+        "0": 0.26423038059952847,
+        "1": 0.2819131020545638,
+        "2": 0.2803974402155608,
+        "3": 0.27391377568204783,
+        "4": 0.2758504546985517
+      },
+      "segundos_busqueda": 546.828155429801,
+      "partida": false,
+      "elegida": false
+    },
+    {
+      "parametros": {
+        "acoustic_scale": 1.0,
+        "blank_penalty": 3.091042453358316,
+        "beam": 18.0
+      },
+      "errores": 16452,
+      "palabras": 59380,
+      "wer": 0.2770629841697541,
+      "wer_por_semilla": {
+        "0": 0.2679353317615359,
+        "1": 0.2827551364095655,
+        "2": 0.2801448299090603,
+        "3": 0.27627147187605255,
+        "4": 0.2782081508925564
+      },
+      "segundos_busqueda": 548.3803112930618,
+      "partida": false,
+      "elegida": false
+    },
+    {
+      "parametros": {
+        "acoustic_scale": 1.2,
+        "blank_penalty": 1.9459101090932196,
+        "beam": 18.0
+      },
+      "errores": 16566,
+      "palabras": 59380,
+      "wer": 0.27898282249915796,
+      "wer_por_semilla": {
+        "0": 0.2683563489390367,
+        "1": 0.28208150892556416,
+        "2": 0.28241832266756484,
+        "3": 0.27997642303806,
+        "4": 0.28208150892556416
+      },
+      "segundos_busqueda": 399.46019168314524,
+      "partida": false,
+      "elegida": false
+    },
+    {
+      "parametros": {
+        "acoustic_scale": 1.2,
+        "blank_penalty": 2.302585092994046,
+        "beam": 18.0
+      },
+      "errores": 16595,
+      "palabras": 59380,
+      "wer": 0.27947120242505896,
+      "wer_por_semilla": {
+        "0": 0.2691983832940384,
+        "1": 0.2838497810710677,
+        "2": 0.2826709329740653,
+        "3": 0.2796396092960593,
+        "4": 0.281997305490064
+      },
+      "segundos_busqueda": 395.0789182668086,
+      "partida": false,
+      "elegida": false
+    },
+    {
+      "parametros": {
+        "acoustic_scale": 1.2,
+        "blank_penalty": 2.70805020110221,
+        "beam": 18.0
+      },
+      "errores": 16700,
+      "palabras": 59380,
+      "wer": 0.2812394745705625,
+      "wer_por_semilla": {
+        "0": 0.2700404176490401,
+        "1": 0.28528123947457057,
+        "2": 0.2846076119905692,
+        "3": 0.2825867295385652,
+        "4": 0.28368137420006734
+      },
+      "segundos_busqueda": 396.01087613613345,
+      "partida": false,
+      "elegida": false
+    },
+    {
+      "parametros": {
+        "acoustic_scale": 1.2,
+        "blank_penalty": 3.091042453358316,
+        "beam": 18.0
+      },
+      "errores": 16867,
+      "palabras": 59380,
+      "wer": 0.2840518693162681,
+      "wer_por_semilla": {
+        "0": 0.27298753789154595,
+        "1": 0.2899124284270798,
+        "2": 0.2873021219265746,
+        "3": 0.28393398450656787,
+        "4": 0.28612327382957226
+      },
+      "segundos_busqueda": 392.5517543500755,
+      "partida": false,
+      "elegida": false
+    }
+  ],
+  "config": {
+    "plan": "configs/final/cola_replica.yaml",
+    "variante": "t12_causal",
+    "semillas": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "split": "val",
+    "evaluacion": "configs/entrenos_online/speech_online_evaluacion.yaml",
+    "lenguaje": "configs/entrenos_online/speech_trigrama.yaml",
+    "rejilla": {
+      "acoustic_scale": [
+        0.8,
+        1.0,
+        1.2
+      ],
+      "blank_penalty": [
+        1.9459101090932196,
+        2.302585092994046,
+        2.70805020110221,
+        3.091042453358316
+      ],
+      "beam": [
+        18.0
+      ]
+    },
+    "salida": "runs/final/ajuste_trigrama",
+    "tabla": "docs/resultados/t12_final_ajuste_trigrama_ronda2"
+  },
+  "busqueda_base": {
+    "max_active": 7000,
+    "min_active": 200,
+    "beam": 18.0,
+    "lattice_beam": 8.0,
+    "acoustic_scale": 0.8,
+    "blank_skip_threshold": 1.0,
+    "blank_penalty": 0.6931471805599453,
+    "length_penalty": 0.0,
+    "nbest": 1
+  },
+  "results_sha256": "5bdfe2d48c53a754138a792994d7241273586fdc1a0cd501c164bd8ec95f903a",
+  "config_sha256": "cfb7cbff385d49188dcca6107a82353c3939926c75e3aa96d4caa290ad80c540",
+  "language_config_sha256": "6e152961e29eaae9b307583b75f4e22ae91f3e6c4e301619ab3e065e13fdfe18",
+  "wandb_run_id": "x2knad8w"
+}

@@ -1,0 +1,179 @@
+{
+  "split": "val",
+  "test_evaluated": false,
+  "nbest": 100,
+  "busqueda": {
+    "max_active": 7000,
+    "min_active": 200,
+    "beam": 18.0,
+    "lattice_beam": 8.0,
+    "acoustic_scale": 0.8,
+    "blank_skip_threshold": 1.0,
+    "blank_penalty": 0.6931471805599453,
+    "length_penalty": 0.0,
+    "nbest": 100
+  },
+  "por_modelo": {
+    "t12_causal_seed0": {
+      "frases": 1900,
+      "palabras": 11876,
+      "wer_primera": {
+        "rate": 0.2701246210845403,
+        "low": 0.25892364311701294,
+        "high": 0.28155188340178217,
+        "errors": 3208,
+        "total": 11876,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "wer_oraculo": {
+        "rate": 0.12622094981475243,
+        "low": 0.11791545479193184,
+        "high": 0.13492671925135213,
+        "errors": 1499,
+        "total": 11876,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "candidatas_media": 70.77473684210527,
+      "primera_maximiza_suma": 0.7752631578947369
+    },
+    "t12_causal_seed1": {
+      "frases": 1900,
+      "palabras": 11876,
+      "wer_primera": {
+        "rate": 0.2876389356685753,
+        "low": 0.2762239803485066,
+        "high": 0.2990760668005922,
+        "errors": 3416,
+        "total": 11876,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "wer_oraculo": {
+        "rate": 0.13565173459077132,
+        "low": 0.12688764969944452,
+        "high": 0.1447152063063755,
+        "errors": 1611,
+        "total": 11876,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "candidatas_media": 74.32263157894737,
+      "primera_maximiza_suma": 0.7742105263157895
+    },
+    "t12_causal_seed2": {
+      "frases": 1900,
+      "palabras": 11876,
+      "wer_primera": {
+        "rate": 0.28502862916807004,
+        "low": 0.2734942369904637,
+        "high": 0.2970731455659929,
+        "errors": 3385,
+        "total": 11876,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "wer_oraculo": {
+        "rate": 0.1343886830582688,
+        "low": 0.12567618980573003,
+        "high": 0.14338656811489303,
+        "errors": 1596,
+        "total": 11876,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "candidatas_media": 74.22736842105263,
+      "primera_maximiza_suma": 0.7726315789473684
+    },
+    "t12_causal_seed3": {
+      "frases": 1900,
+      "palabras": 11876,
+      "wer_primera": {
+        "rate": 0.283512967329067,
+        "low": 0.2720479995740398,
+        "high": 0.2952200530444392,
+        "errors": 3367,
+        "total": 11876,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "wer_oraculo": {
+        "rate": 0.13455708992926912,
+        "low": 0.12585404932035704,
+        "high": 0.143788617939904,
+        "errors": 1598,
+        "total": 11876,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "candidatas_media": 74.51578947368421,
+      "primera_maximiza_suma": 0.7757894736842105
+    },
+    "t12_causal_seed4": {
+      "frases": 1900,
+      "palabras": 11876,
+      "wer_primera": {
+        "rate": 0.2838497810710677,
+        "low": 0.2726206557313079,
+        "high": 0.29550788613639956,
+        "errors": 3371,
+        "total": 11876,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "wer_oraculo": {
+        "rate": 0.13480970023576963,
+        "low": 0.12627753565850966,
+        "high": 0.14376929215513118,
+        "errors": 1601,
+        "total": 11876,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "candidatas_media": 74.52263157894737,
+      "primera_maximiza_suma": 0.7626315789473684
+    }
+  },
+  "files": {
+    "t12_causal_seed0.jsonl": "3d3dcff91fbea7d2ef11f1858620b585aaf611ee015a8fb332b2ebdf27e84bc2",
+    "t12_causal_seed1.jsonl": "8d38f67cf28ea6cd0cbf477617b461bf3c1337d4d74bd1b88f4e6f108345e45e",
+    "t12_causal_seed2.jsonl": "2e156927bda463e71ab2bbe912fa0855828540924992f11ffc74471627078c8e",
+    "t12_causal_seed3.jsonl": "0734d4b808e2d1b7dd7b6efc05cc26bf0ea9b850d82524207ee44cca205b5bbb",
+    "t12_causal_seed4.jsonl": "afd94cb74cfdfd162d26e01248eb8989e083d5e67b0b509ff37578e5aa3611dd"
+  },
+  "config": {
+    "plan": "configs/final/cola_replica.yaml",
+    "variante": "t12_causal",
+    "semillas": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "split": "val",
+    "evaluacion": "configs/entrenos_online/speech_online_evaluacion.yaml",
+    "lenguaje": "configs/entrenos_online/speech_trigrama.yaml",
+    "nbest": 100,
+    "bootstrap": {
+      "remuestreos": 10000,
+      "confianza": 0.95,
+      "semilla": 20261127
+    },
+    "salida": "data/lineaA/nbest_trigrama_v1",
+    "tabla": "docs/resultados/lineaA_nbest_trigrama"
+  },
+  "config_sha256": "f0f5a2648fb261df97c6b14ca493feacb75073745ce4c182813a7e1f6d159037",
+  "language_config_sha256": "6e152961e29eaae9b307583b75f4e22ae91f3e6c4e301619ab3e065e13fdfe18"
+}

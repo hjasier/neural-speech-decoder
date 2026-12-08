@@ -1,0 +1,114 @@
+{
+  "corpus": {
+    "nombre": "openwebtext",
+    "url": "https://huggingface.co/datasets/Skylion007/openwebtext/resolve/79d93d786212f7344586290adb811d4ae6a1762c/plain_text/train-00000-of-00080.parquet",
+    "archivo": "data/lineaA/corpus/openwebtext/train-00000-of-00080.parquet",
+    "sha256": "caed9f4b7053d7cd4d1a13ce9ec9224d84a3bba1f11579193562a7e31ebe656e",
+    "columna": "text",
+    "timeout_descarga": 60
+  },
+  "spec": {
+    "corpus": {
+      "nombre": "openwebtext",
+      "url": "https://huggingface.co/datasets/Skylion007/openwebtext/resolve/79d93d786212f7344586290adb811d4ae6a1762c/plain_text/train-00000-of-00080.parquet",
+      "archivo": "data/lineaA/corpus/openwebtext/train-00000-of-00080.parquet",
+      "sha256": "caed9f4b7053d7cd4d1a13ce9ec9224d84a3bba1f11579193562a7e31ebe656e",
+      "columna": "text",
+      "timeout_descarga": 60
+    },
+    "frases": {
+      "min_palabras": 3,
+      "max_palabras": 18,
+      "max_fonemas": 100,
+      "maximo": 200000
+    },
+    "etiquetas": "configs/final/t12_causal.yaml",
+    "excluir": "data/speech_2023/fonemas_final_v2",
+    "errores": "data/lineaA/pares_ajuste_cruzado_v1",
+    "semilla": 20261127,
+    "procesos": 8,
+    "comprobacion_frases": 5000,
+    "ejemplos": 5,
+    "salida": "data/lineaA/pares_sinteticos_v1",
+    "tabla": "docs/resultados/lineaA_pares_sinteticos"
+  },
+  "spec_sha256": "bdfaecb35acff75b1134aec374dcc49e6f8d257e3ea1ec67c170ae1e91e44cff",
+  "conteos": {
+    "documentos": 100173,
+    "frases": 4348113,
+    "descartada_caracteres": 2379430,
+    "descartada_longitud": 810866,
+    "descartada_texto_t12": 633,
+    "descartada_repetida": 43212,
+    "candidatas_unicas": 1113972,
+    "descartada_fonemas": 4536,
+    "pares": 200000
+  },
+  "comprobacion": {
+    "pares_reales": 6900,
+    "per_real": 0.24198033440759073,
+    "per_ruido_referencias_reales": 0.22663233154975765,
+    "frases_sinteticas_medidas": 5000,
+    "per_sinteticos": 0.23013998800737326
+  },
+  "ejemplos": [
+    {
+      "split": "train",
+      "source": "openwebtext",
+      "phones": "AE N SIL F ER SIL HH AE Z SIL B IH N SIL R EH JH IH S T ER D SIL IH N SIL DH AH SIL K EY S SIL",
+      "reference_phones": "AE N SIL F ER SIL HH AE Z SIL B IH N SIL R EH JH IH S T ER D SIL IH N SIL DH AH SIL K EY S SIL",
+      "reference_text": "An FIR has been registered in the case.",
+      "model": "sintetico",
+      "seed": null,
+      "fold": null
+    },
+    {
+      "split": "train",
+      "source": "openwebtext",
+      "phones": "T IY SIL ER L T OW SIL K TH UW P Z SIL P IY SIL CH OY N T SIL DH EY SIL IY Z IY S N L T UH SIL D IH N AA IH JH SIL M AH T SIL M AH S R IY AW AH Z AE V AH L JH K AH N Z SIL UW SIL HH S SIL AA B AW T SIL N AH SIL AH M P AY N IY SIL N EY N T AH S AH NG SIL",
+      "reference_phones": "SH IY SIL AO L S OW SIL K L EY M D SIL SH IY SIL S AY N D SIL DH AH SIL R IY L IY S SIL B IH K AO Z SIL T EH N ER IH S SIL M EY D SIL M IH S R EH P R IH Z EH N T EY SH AH N Z SIL T UW SIL HH ER SIL AH B AW T SIL DH AH SIL K AH M P AH N IY SIL D AW N S AY Z IH NG SIL",
+      "reference_text": "She also claimed she signed the release because Tenaris made misrepresentations to her about the company downsizing.",
+      "model": "sintetico",
+      "seed": null,
+      "fold": null
+    },
+    {
+      "split": "train",
+      "source": "openwebtext",
+      "phones": "DH AH T SIL G IH V Z SIL EH N D ER T AH D SIL B EY S AH S SIL T UW SIL W IY DH D AH AO SIL T IH Z SIL G IH L T K SIL P IY SIL HH IH S SIL AH T N IY SIL S EH D SIL",
+      "reference_phones": "DH AE T SIL G IH V Z SIL AE N D ER S AH N SIL B EY S AH S SIL T UW SIL W IH DH D R AO SIL HH IH Z SIL G IH L T IY SIL P L IY SIL HH IH Z SIL AH T ER N IY SIL S EH D SIL",
+      "reference_text": "That gives Anderson basis to withdraw his guilty plea, his attorney said.",
+      "model": "sintetico",
+      "seed": null,
+      "fold": null
+    },
+    {
+      "split": "train",
+      "source": "openwebtext",
+      "phones": "DH AH SIL AY Z IY AH SIL AA V SIL AH SIL L UW M SIL N IH T SIL P EH R SIL AH V SIL M IY SIL D EY N Z SIL S AW N D AH D SIL K R T B IY M L IY SIL P IY L IH NG SIL K UW SIL M EY SIL",
+      "reference_phones": "DH AH SIL AY D IY AH SIL AH V SIL AH SIL L UW M SIL N IH T SIL P EH R SIL AH V SIL M EH R IY SIL JH EY N Z SIL S AW N D AH D SIL IH K S T R IY M L IY SIL AH P IY L IH NG SIL T UW SIL M IY SIL",
+      "reference_text": "The idea of a loom knit pair of Mary Janes sounded extremely appealing to me.",
+      "model": "sintetico",
+      "seed": null,
+      "fold": null
+    },
+    {
+      "split": "train",
+      "source": "openwebtext",
+      "phones": "IH N SIL DH AY SIL HH T EY SIL HH AE P AH IH SH AH N SIL D IH D SIL M OW SIL CH D P IH W AH T SIL ER AH N SIL IH D AY D OW SIL",
+      "reference_phones": "IH N SIL DH AY SIL HH OW L IY SIL HH AE B AH T EY SH AH N SIL D IH D SIL M AY SIL S P IH R AH T SIL W AH N S SIL R IH Z AY D SIL",
+      "reference_text": "In Thy holy habitation, did my spirit once reside?",
+      "model": "sintetico",
+      "seed": null,
+      "fold": null
+    }
+  ],
+  "pares_errores_manifest_sha256": "e3d9ea1dabbb976970dac0c97209b1a568461a78ef94d63821b22e752583a112",
+  "pares_errores_files": {
+    "train.jsonl": "afeface5f3c218f9aa87fd93f4f5cb2acf7e09a5447a0eae0ea2581e3ec456f5",
+    "val.jsonl": "e76b27a58d3d436fa63d906d625714490255c679283606221b39f72df626d411"
+  },
+  "files": {
+    "train.jsonl": "07506bade01351cb78b947cf037ef1718e6fea7da00ab5f81bf0c7a719c38963"
+  }
+}

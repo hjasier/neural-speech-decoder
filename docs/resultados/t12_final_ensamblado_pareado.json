@@ -1,0 +1,207 @@
+{
+  "frases": 1900,
+  "miembros": [
+    "t12_causal_20k_seed0",
+    "t12_causal_20k_seed1",
+    "t12_causal_20k_seed2",
+    "t12_causal_20k_seed3",
+    "t12_causal_20k_seed4"
+  ],
+  "bootstrap": {
+    "remuestreos": 10000,
+    "confianza": 0.95,
+    "semilla": 20261201
+  },
+  "diferencias": {
+    "PER": {
+      "media de semillas": {
+        "difference": -0.0031619654231119063,
+        "low": -0.005192943806155344,
+        "high": -0.0011645417351517139,
+        "negative_fraction": 0.9993,
+        "references": 5,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "t12_causal_20k_seed0": {
+        "difference": 0.00254018804974219,
+        "low": -0.0004786292487944806,
+        "high": 0.00559343069951419,
+        "negative_fraction": 0.0517,
+        "references": 1,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "t12_causal_20k_seed1": {
+        "difference": -0.005213072490142554,
+        "low": -0.008314166085239919,
+        "high": -0.0022290331967701436,
+        "negative_fraction": 0.9993,
+        "references": 1,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "t12_causal_20k_seed2": {
+        "difference": -0.005307855626326964,
+        "low": -0.008137545745286748,
+        "high": -0.0024182922359925045,
+        "negative_fraction": 0.9999,
+        "references": 1,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "t12_causal_20k_seed3": {
+        "difference": -0.0047391568092205036,
+        "low": -0.007776079535723055,
+        "high": -0.001710968567225031,
+        "negative_fraction": 0.999,
+        "references": 1,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "t12_causal_20k_seed4": {
+        "difference": -0.003089930239611768,
+        "low": -0.00590945692489002,
+        "high": -0.00020800173608834216,
+        "negative_fraction": 0.9825,
+        "references": 1,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      }
+    },
+    "WER partida": {
+      "media de semillas": {
+        "difference": 0.012041091276524082,
+        "low": 0.007042884907344049,
+        "high": 0.0169995504087968,
+        "negative_fraction": 0.0,
+        "references": 5,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "t12_causal_20k_seed0": {
+        "difference": 0.01793533176153587,
+        "low": 0.011231039526958175,
+        "high": 0.024726748973605318,
+        "negative_fraction": 0.0,
+        "references": 1,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "t12_causal_20k_seed1": {
+        "difference": 0.01321993937352644,
+        "low": 0.00649343894850261,
+        "high": 0.01991864737367129,
+        "negative_fraction": 0.0,
+        "references": 1,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "t12_causal_20k_seed2": {
+        "difference": 0.009599191647019199,
+        "low": 0.0031351882787059556,
+        "high": 0.016165546789420823,
+        "negative_fraction": 0.0015,
+        "references": 1,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "t12_causal_20k_seed3": {
+        "difference": 0.011704277534523409,
+        "low": 0.005055132561114042,
+        "high": 0.0183325729765862,
+        "negative_fraction": 0.0001,
+        "references": 1,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "t12_causal_20k_seed4": {
+        "difference": 0.007746716066015493,
+        "low": 0.0008287809420067038,
+        "high": 0.014496499151345585,
+        "negative_fraction": 0.0135,
+        "references": 1,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      }
+    },
+    "WER ajustada": {
+      "media de semillas": {
+        "difference": -0.011754799595823501,
+        "low": -0.01626045991032932,
+        "high": -0.00724324667262154,
+        "negative_fraction": 1.0,
+        "references": 5,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "t12_causal_20k_seed0": {
+        "difference": -0.006399461098012799,
+        "low": -0.013061473549785735,
+        "high": 0.00025349668917653266,
+        "negative_fraction": 0.9682,
+        "references": 1,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "t12_causal_20k_seed1": {
+        "difference": -0.01372515998652745,
+        "low": -0.020337581288530252,
+        "high": -0.007262331798055523,
+        "negative_fraction": 1.0,
+        "references": 1,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "t12_causal_20k_seed2": {
+        "difference": -0.011451667228022903,
+        "low": -0.017734533242062322,
+        "high": -0.005115218249482041,
+        "negative_fraction": 0.9999,
+        "references": 1,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "t12_causal_20k_seed3": {
+        "difference": -0.011030650050522062,
+        "low": -0.01718450094711672,
+        "high": -0.004588226607524828,
+        "negative_fraction": 0.9997,
+        "references": 1,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "t12_causal_20k_seed4": {
+        "difference": -0.016167059616032334,
+        "low": -0.022279706275033378,
+        "high": -0.010139690039014958,
+        "negative_fraction": 1.0,
+        "references": 1,
+        "trials": 1900,
+        "confidence": 0.95,
+        "resamples": 10000
+      }
+    }
+  },
+  "results_sha256": "6d907eabb5c18d242da08e0a402822321ac23e21336c1b510fd8a7ad84d838d0",
+  "config_sha256": "0811769b6c9eeb1d5eae5cf4b19cdc2d0f84aa7e4a867be1a8aac8533c3d5638",
+  "split": "val",
+  "test_evaluado": false
+}

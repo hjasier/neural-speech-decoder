@@ -65,6 +65,8 @@ def test_paired_difference_against_the_mean_of_several_systems() -> None:
     totals = [10, 10]
     result = paired_rate_difference([1, 1], [[2, 2], [0, 0]], totals, **OPTIONS)
     assert result["difference"] == pytest.approx(0.0) and result["references"] == 2
+    both_sides = paired_rate_difference([[1, 1], [3, 3]], [[2, 2], [0, 0]], totals, **OPTIONS)
+    assert both_sides["difference"] == pytest.approx(0.1) and both_sides["systems"] == 2
     with pytest.raises(ValueError):
         paired_rate_difference([1, 1], [[2, 2, 2]], totals, **OPTIONS)
     with pytest.raises(ValueError):

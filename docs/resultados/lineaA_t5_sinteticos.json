@@ -1,0 +1,244 @@
+{
+  "best_step": 11000,
+  "best_val_wer_seleccion": 0.3613001010441226,
+  "history": [
+    {
+      "step": 500,
+      "wer": 0.5418491074435837
+    },
+    {
+      "step": 1000,
+      "wer": 0.429504883799259
+    },
+    {
+      "step": 1500,
+      "wer": 0.4199562142135399
+    },
+    {
+      "step": 2000,
+      "wer": 0.3919669922532839
+    },
+    {
+      "step": 2500,
+      "wer": 0.3932974065341866
+    },
+    {
+      "step": 3000,
+      "wer": 0.38920511956887843
+    },
+    {
+      "step": 3500,
+      "wer": 0.3816604917480633
+    },
+    {
+      "step": 4000,
+      "wer": 0.3900808352980802
+    },
+    {
+      "step": 4500,
+      "wer": 0.3731054227012462
+    },
+    {
+      "step": 5000,
+      "wer": 0.38091950151566184
+    },
+    {
+      "step": 5500,
+      "wer": 0.38588750421017176
+    },
+    {
+      "step": 6000,
+      "wer": 0.37426743011114855
+    },
+    {
+      "step": 6500,
+      "wer": 0.37697878073425395
+    },
+    {
+      "step": 7000,
+      "wer": 0.37024250589424046
+    },
+    {
+      "step": 7500,
+      "wer": 0.3718423711687437
+    },
+    {
+      "step": 8000,
+      "wer": 0.3757494105759515
+    },
+    {
+      "step": 8500,
+      "wer": 0.3692994274166386
+    },
+    {
+      "step": 9000,
+      "wer": 0.36606601549343215
+    },
+    {
+      "step": 9500,
+      "wer": 0.3683395082519367
+    },
+    {
+      "step": 10000,
+      "wer": 0.3676995621421354
+    },
+    {
+      "step": 10500,
+      "wer": 0.3656449983159313
+    },
+    {
+      "step": 11000,
+      "wer": 0.3613001010441226
+    },
+    {
+      "step": 11500,
+      "wer": 0.3636072751768272
+    },
+    {
+      "step": 12000,
+      "wer": 0.36652071404513303
+    },
+    {
+      "step": 12500,
+      "wer": 0.36222633883462446
+    },
+    {
+      "step": 13000,
+      "wer": 0.3641461771640283
+    },
+    {
+      "step": 13500,
+      "wer": 0.36492084877062986
+    },
+    {
+      "step": 14000,
+      "wer": 0.36173795890872346
+    },
+    {
+      "step": 14500,
+      "wer": 0.3622937015830246
+    },
+    {
+      "step": 15000,
+      "wer": 0.3627315594476255
+    },
+    {
+      "step": 15500,
+      "wer": 0.36342202761872683
+    },
+    {
+      "step": 16000,
+      "wer": 0.36236106433142473
+    }
+  ],
+  "completed_steps": 16000,
+  "training_seconds": 2664.9870345690288,
+  "val": {
+    "split": "val",
+    "num_beams": 4,
+    "wer_agregado": 0.3572414954530145,
+    "errores": 21213,
+    "palabras": 59380,
+    "por_modelo": {
+      "t12_causal_seed0": {
+        "wer": 0.34026608285618054,
+        "errores": 4041,
+        "palabras": 11876,
+        "intervalo": {
+          "rate": 0.34026608285618054,
+          "low": 0.32776785611618336,
+          "high": 0.35316489175349147,
+          "errors": 4041,
+          "total": 11876,
+          "trials": 1900,
+          "confidence": 0.95,
+          "resamples": 10000
+        }
+      },
+      "t12_causal_seed1": {
+        "wer": 0.3579488043112159,
+        "errores": 4251,
+        "palabras": 11876,
+        "intervalo": {
+          "rate": 0.3579488043112159,
+          "low": 0.34540233329877007,
+          "high": 0.37089068545405596,
+          "errors": 4251,
+          "total": 11876,
+          "trials": 1900,
+          "confidence": 0.95,
+          "resamples": 10000
+        }
+      },
+      "t12_causal_seed2": {
+        "wer": 0.3611485348602223,
+        "errores": 4289,
+        "palabras": 11876,
+        "intervalo": {
+          "rate": 0.3611485348602223,
+          "low": 0.34880957024497977,
+          "high": 0.3740410172097845,
+          "errors": 4289,
+          "total": 11876,
+          "trials": 1900,
+          "confidence": 0.95,
+          "resamples": 10000
+        }
+      },
+      "t12_causal_seed3": {
+        "wer": 0.36940047153923883,
+        "errores": 4387,
+        "palabras": 11876,
+        "intervalo": {
+          "rate": 0.36940047153923883,
+          "low": 0.35497869423498357,
+          "high": 0.3845382174681183,
+          "errors": 4387,
+          "total": 11876,
+          "trials": 1900,
+          "confidence": 0.95,
+          "resamples": 10000
+        }
+      },
+      "t12_causal_seed4": {
+        "wer": 0.3574435836982149,
+        "errores": 4245,
+        "palabras": 11876,
+        "intervalo": {
+          "rate": 0.3574435836982149,
+          "low": 0.34501254220209004,
+          "high": 0.3697986577181208,
+          "errors": 4245,
+          "total": 11876,
+          "trials": 1900,
+          "confidence": 0.95,
+          "resamples": 10000
+        }
+      }
+    },
+    "media_modelos": 0.3572414954530144,
+    "desviacion_modelos": 0.010627928004876318,
+    "frases_val_con_texto_en_train": 32
+  },
+  "test_evaluated": false,
+  "config_sha256": "54fb6067200d1736a8cf27f35bd98a7fc7758354a671f4227a5cc4fac0f6e5fb",
+  "bootstrap": {
+    "remuestreos": 10000,
+    "confianza": 0.95,
+    "semilla": 20261127
+  },
+  "pares_manifest_sha256": "e3d9ea1dabbb976970dac0c97209b1a568461a78ef94d63821b22e752583a112",
+  "pares_files": {
+    "train.jsonl": "afeface5f3c218f9aa87fd93f4f5cb2acf7e09a5447a0eae0ea2581e3ec456f5",
+    "val.jsonl": "e76b27a58d3d436fa63d906d625714490255c679283606221b39f72df626d411"
+  },
+  "pares_sinteticos_manifest_sha256": "0c6a61e92c1bcc25367894d5498f203073389bc0e68d09e72d697ddf93429a2a",
+  "modelo": {
+    "base": "google/flan-t5-base",
+    "revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+    "commit": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2"
+  },
+  "wandb_run_id": "3lkzzuit",
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "torch_version": "2.5.1+cu124"
+}
